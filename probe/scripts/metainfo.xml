@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaInformation>
+  <Attribute id="Package:ID" value="fenderscaleassistant.probe"/>
+  <Attribute id="Package:Name" value="FenderScaleProbe Script"/>
+  <Attribute id="Package:Version" value="0.2.0"/>
+  <Attribute id="Package:Vendor" value="FenderScaleAssistant"/>
+</MetaInformation>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skin>
+  <Overlays>
+    <Overlay target="FsaSkinSelfCheck" source="FsaOwnOverlayCheck"/>
+    <Overlay target="skin://hostapp/Engine/MusicScalePanel" source="FsaScalePanelControl"/>
+    <Overlay target="skin://hostapp/Engine/MusicScalePanelContent" source="FsaScalePanelControl"/>
+    <Overlay target="skin://hostapp/Engine/MusicEditor.VerticalScale" source="FsaVerticalScale"/>
+    <Overlay target="skin://studioapp/Engine/MusicScalePanel" source="FsaScalePanelControl"/>
+    <Overlay target="skin://studioapp/Engine/MusicScalePanelContent" source="FsaScalePanelControl"/>
+    <Overlay target="skin://studioapp/Engine/MusicEditor.VerticalScale" source="FsaVerticalScale"/>
+  </Overlays>
+  <Resources>
+    <Image name="FsaKeyAtlas" url="key-probe.png"/>
+    <ImagePart name="FsaWhiteKey" image="FsaKeyAtlas" size="0,0,64,93" frames="normal mouseover pressed" tile="tile-xy" margin="38,5,5,15"/>
+    <ImagePart name="FsaBlackKey" image="FsaKeyAtlas" size="64,0,41,48" frames="normal mouseover pressed" tile="tile-xy" margin="35,5,5,5"/>
+    <ImagePart name="FsaRootKey" image="FsaKeyAtlas" size="105,0,64,93" frames="normal mouseover pressed"/>
+    <ImagePart name="FsaScaleKey" image="FsaKeyAtlas" size="169,0,64,93" frames="normal mouseover pressed"/>
+  </Resources>
+  <Styles>
+    <Style name="FsaPitchProbe">
+      <Font name="textfont" size="9"/>
+      <Metric name="minfontsize" value="8"/>
+      <Metric name="textoffset" value="5"/>
+      <Color name="textcolor" color="#000000"/>
+      <Color name="backcolor" color="#111111"/>
+      <Color name="border" color="#111111"/>
+      <Color name="whitekey" color="#E0C020"/>
+      <Color name="blackkey" color="#00BACF"/>
+      <Color name="scalemark" color="#E12894"/>
+      <Image name="whitekey" image="FsaWhiteKey"/>
+      <Image name="blackkey" image="FsaBlackKey"/>
+      <Image name="rootkey" image="FsaRootKey"/>
+      <Image name="scalekey" image="FsaScaleKey"/>
+    </Style>
+  </Styles>
+  <Forms>
+    <Form name="FsaSkinParseCheck" title="Fender Scale Skin Parse Check" width="310" height="74">
+      <Label title="FSA retained theme parsed" size="12,10,286,36"/>
+    </Form>
+    <Form name="FsaSkinSelfCheck" title="Fender Scale Skin Probe" width="300" height="74">
+      <Label title="FSA package theme loaded" size="12,10,276,36"/>
+    </Form>
+    <Form name="FsaOwnOverlayCheck" title="Fender Scale Skin Probe" width="310" height="74">
+      <Label title="FSA own form overlay active" size="12,10,286,36"/>
+    </Form>
+    <Form name="FsaScalePanelControl" title="Scale" width="300" height="74" attach="left right vfit">
+      <Label title="FSA native Scale Panel form" size="12,10,276,36"/>
+    </Form>
+    <Form name="FsaVerticalScale" datatarget="pitchDataTarget" width="96" height="160" attach="all">
+      <Horizontal attach="all">
+        <Label title="FSA" width="26" height="28" attach="top"/>
+        <Variant name="drumMode" attach="all">
+          <View name="VerticalScale" size="0,0,65,160" attach="all" style="FsaPitchProbe"/>
+          <View name="DrumScale" size="0,0,65,160" attach="all" style="skin://hostapp/Engine/DrumPitchScale"/>
+        </Variant>
+      </Horizontal>
+    </Form>
+  </Forms>
+</Skin>

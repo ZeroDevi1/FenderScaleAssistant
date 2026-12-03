@@ -1,0 +1,5843 @@
+﻿{
+  "schemaVersion": 2,
+  "capturedAt": "2026-12-03T08:22:37.491Z",
+  "nodes": {
+    "context": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 3,
+          "members": [
+            {
+              "name": "editor",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "isArgumentDialog",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "parameters",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 1,
+          "memberCount": 4,
+          "members": [
+            {
+              "name": "getArguments",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isSilentMode",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "restore",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "runDialog",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 8,
+          "members": [
+            {
+              "name": "contains",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "countAttributes",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getAttribute",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getAttributeName",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getAttributeValue",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "newQueueIterator",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "queueAttribute",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "setAttribute",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 3,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 4,
+          "memberCount": 12,
+          "members": [
+            {
+              "name": "__defineGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__defineSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__proto__",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "constructor",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "hasOwnProperty",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isPrototypeOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "propertyIsEnumerable",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toLocaleString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "valueOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "scale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleRoot": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleType": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleMask": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "trackScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scalePanel": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleController": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleDegrees": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchVisibility": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snapToScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleSnap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleGuides": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteColoringScheme": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "whiteKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "blackKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "rootNote": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "keyboardView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pianoKeyboard": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "controller": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "view": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameters": {
+          "status": "descriptor-found",
+          "hasProperty": true,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameterList": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "findParameter": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "invalidate": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "redraw": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicPitchScaleManager": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "PitchScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicScalePanelContent": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "VerticalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "TimeLineView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        }
+      },
+      "prototypeEnd": "null"
+    },
+    "context.editor": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 7,
+          "members": [
+            {
+              "name": "cursorInfo",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "environment",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "loopFollowsSelection",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "model",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "quantize",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "selection",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "snapper",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 1,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 2,
+          "memberCount": 2,
+          "members": [
+            {
+              "name": "dragVelocity",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "strokeEvents",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 3,
+          "memberCount": 5,
+          "members": [
+            {
+              "name": "canPaintRegion",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "findEventRegion",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "paintRegion",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "sizeRegionLeft",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "sizeRegionRight",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 4,
+          "memberCount": 24,
+          "members": [
+            {
+              "name": "beginPreview",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "canDrawFigureAt",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "canPaintAt",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "dragTimeSegment",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "drawFigure",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "editDataOffset",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "findAdjacentItem",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "findItems",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "findTimeSegment",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getSelectionRange",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getTimeSelectionOffset",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isInSameTimeZone",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "newTimeSegment",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "newTimeSegmentSprite",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "paintEvents",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "pixelToTime",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "pixelToVertical",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "setEditCursorToSelection",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "sizeAdjacent",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "sizeLeft",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "sizeRight",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "sizeTimeSegment",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "split",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "timeToPixel",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "scale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleRoot": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleType": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleMask": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "trackScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scalePanel": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleController": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleDegrees": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchVisibility": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snapToScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleSnap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleGuides": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteColoringScheme": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "whiteKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "blackKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "rootNote": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "keyboardView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pianoKeyboard": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "controller": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "view": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameters": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameterList": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "findParameter": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "invalidate": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "redraw": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicPitchScaleManager": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "PitchScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicScalePanelContent": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "VerticalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "TimeLineView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        }
+      },
+      "prototypeEnd": "limit-or-cycle"
+    },
+    "context.editor.environment": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 8,
+          "members": [
+            {
+              "name": "actionSelection",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "activeEditor",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "focusItem",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "focusItemPropertyEditor",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "mainEditor",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "name",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "parent",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "title",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 1,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 1,
+          "members": [
+            {
+              "name": "runEditTask",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 4,
+          "memberCount": 2,
+          "members": [
+            {
+              "name": "findParameter",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "interpretCommand",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "scale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleRoot": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleType": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleMask": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "trackScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scalePanel": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleController": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleDegrees": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchVisibility": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snapToScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleSnap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleGuides": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteColoringScheme": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "whiteKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "blackKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "rootNote": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "keyboardView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pianoKeyboard": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "controller": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "view": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameters": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameterList": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "findParameter": {
+          "status": "descriptor-found",
+          "hasProperty": true,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "invalidate": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "redraw": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicPitchScaleManager": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "PitchScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicScalePanelContent": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "VerticalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "TimeLineView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        }
+      },
+      "prototypeEnd": "limit-or-cycle"
+    },
+    "context.editor.model": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 1,
+          "members": [
+            {
+              "name": "musicalScale",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 1,
+          "memberCount": 1,
+          "members": [
+            {
+              "name": "synchronizeEnvelopeSelection",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 4,
+          "memberCount": 1,
+          "members": [
+            {
+              "name": "selectAllOnTrack",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "scale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleRoot": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleType": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleMask": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": true,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "trackScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scalePanel": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleController": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleDegrees": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchVisibility": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snapToScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleSnap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleGuides": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteColoringScheme": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "whiteKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "blackKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "rootNote": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "keyboardView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pianoKeyboard": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "controller": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "view": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameters": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameterList": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "findParameter": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "invalidate": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "redraw": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicPitchScaleManager": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "PitchScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicScalePanelContent": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "VerticalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "TimeLineView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        }
+      },
+      "prototypeEnd": "limit-or-cycle"
+    },
+    "context.editor.activeRegion": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 22,
+          "members": [
+            {
+              "name": "color",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "endTime",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "envelopes",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "hasLauncherContext",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "hasLength",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "isEditLocked",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "isMuted",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "isStretchable",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "isTimeLocked",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "length",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "lengthTime",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "name",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "offset",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "offset",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "parent",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "parentLayer",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "start",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "startTime",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "syncPoint",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "syncPointEnabled",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "timeContext",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "timeFormat",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 1,
+          "memberCount": 4,
+          "members": [
+            {
+              "name": "createSequenceIterator",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getLyricsForNote",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getSoundVariationAtTime",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getSoundVariationForNote",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 4,
+          "memberCount": 0,
+          "members": []
+        }
+      ],
+      "candidates": {
+        "scale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleRoot": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleType": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleMask": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "trackScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scalePanel": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleController": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleDegrees": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchVisibility": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snapToScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleSnap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleGuides": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteColoringScheme": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "whiteKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "blackKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "rootNote": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "keyboardView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pianoKeyboard": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "controller": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "view": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameters": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameterList": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "findParameter": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "invalidate": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "redraw": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicPitchScaleManager": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "PitchScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicScalePanelContent": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "VerticalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "TimeLineView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        }
+      },
+      "prototypeEnd": "limit-or-cycle"
+    },
+    "context.musicalScale": {
+      "type": "undefined",
+      "prototypes": [],
+      "candidates": {}
+    },
+    "context.editor.model.musicalScale": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 2,
+          "members": [
+            {
+              "name": "name",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "rootNote",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 1,
+          "memberCount": 6,
+          "members": [
+            {
+              "name": "contains",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "hasInterval",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isSnapped",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "setInterval",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "setIntervals",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "snapPitch",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 2,
+          "members": [
+            {
+              "name": "loadFromFile",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "saveToFile",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 3,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 4,
+          "memberCount": 12,
+          "members": [
+            {
+              "name": "__defineGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__defineSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__proto__",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "constructor",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "hasOwnProperty",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isPrototypeOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "propertyIsEnumerable",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toLocaleString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "valueOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "scale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleRoot": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleType": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleMask": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "trackScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scalePanel": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleController": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleDegrees": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchVisibility": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snapToScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleSnap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleGuides": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteColoringScheme": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "whiteKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "blackKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "rootNote": {
+          "status": "descriptor-found",
+          "hasProperty": true,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        }
+      },
+      "prototypeEnd": "null"
+    },
+    "Host": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 16,
+          "members": [
+            {
+              "name": "Classes",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Console",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Engine",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "FileTypes",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "GUI",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Graphics",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "IO",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Interfaces",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Locales",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Objects",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Results",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Security",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Services",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Settings",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Signals",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "SystemInfo",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 1,
+          "memberCount": 8,
+          "members": [
+            {
+              "name": "Attributes",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "DateTime",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "UID",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "Url",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getPlatform",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "release",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "retain",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "sleep",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 12,
+          "members": [
+            {
+              "name": "__defineGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__defineSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__proto__",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "constructor",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "hasOwnProperty",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isPrototypeOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "propertyIsEnumerable",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toLocaleString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "valueOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {},
+      "prototypeEnd": "null"
+    },
+    "Host.studioapp": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 3,
+          "members": [
+            {
+              "name": "name",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "parent",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "title",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 1,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 2,
+          "memberCount": 2,
+          "members": [
+            {
+              "name": "findParameter",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "interpretCommand",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 3,
+          "memberCount": 1,
+          "members": [
+            {
+              "name": "find",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 4,
+          "memberCount": 0,
+          "members": []
+        }
+      ],
+      "candidates": {
+        "noteEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "keyboardView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pianoKeyboard": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "controller": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "view": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameters": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameterList": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "findParameter": {
+          "status": "descriptor-found",
+          "hasProperty": true,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "invalidate": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "redraw": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicPitchScaleManager": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "PitchScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicScalePanelContent": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "VerticalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "TimeLineView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        }
+      },
+      "prototypeEnd": "limit-or-cycle"
+    },
+    "Host.Objects": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 1,
+          "memberCount": 5,
+          "members": [
+            {
+              "name": "getObjectByID",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getObjectByName",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getObjectByUrl",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "registerObject",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "unregisterObject",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 12,
+          "members": [
+            {
+              "name": "__defineGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__defineSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__proto__",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "constructor",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "hasOwnProperty",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isPrototypeOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "propertyIsEnumerable",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toLocaleString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "valueOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {},
+      "prototypeEnd": "null"
+    },
+    "object://studioapp/DocumentManager/ActiveDocument/Editor/MusicEditor": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 3,
+          "members": [
+            {
+              "name": "name",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "parent",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "title",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 1,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 4,
+          "memberCount": 0,
+          "members": []
+        }
+      ],
+      "candidates": {
+        "scale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleRoot": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleType": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleMask": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "trackScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scalePanel": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleController": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleDegrees": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchVisibility": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snapToScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "scaleSnap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "showScaleGuides": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteColoringScheme": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "whiteKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "blackKeyColor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "rootNote": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "snap": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "noteEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "keyboardView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pianoKeyboard": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "controller": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "view": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameters": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameterList": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "findParameter": {
+          "status": "descriptor-found",
+          "hasProperty": true,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "invalidate": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "redraw": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicPitchScaleManager": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "PitchScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicScalePanelContent": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "VerticalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "TimeLineView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        }
+      },
+      "prototypeEnd": "limit-or-cycle"
+    },
+    "Host.Classes": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 1,
+          "memberCount": 3,
+          "members": [
+            {
+              "name": "createInstance",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getClassDescription",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "newIterator",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 4,
+          "memberCount": 12,
+          "members": [
+            {
+              "name": "__defineGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__defineSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__proto__",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "constructor",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "hasOwnProperty",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isPrototypeOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "propertyIsEnumerable",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toLocaleString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "valueOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {},
+      "prototypeEnd": "null"
+    },
+    "Host.Services": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 1,
+          "memberCount": 1,
+          "members": [
+            {
+              "name": "getInstance",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 12,
+          "members": [
+            {
+              "name": "__defineGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__defineSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__proto__",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "constructor",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "hasOwnProperty",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isPrototypeOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "propertyIsEnumerable",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toLocaleString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "valueOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {},
+      "prototypeEnd": "null"
+    },
+    "Host.GUI": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 8,
+          "members": [
+            {
+              "name": "Alerts",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Clipboard",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Commands",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Configuration",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Constants",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Desktop",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Help",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "Themes",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 1,
+          "memberCount": 10,
+          "members": [
+            {
+              "name": "addIdleTask",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "alert",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "ask",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "flushUpdates",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "keyStateToString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "openUrl",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "removeIdleTask",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "runDialog",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "runDialogWithParameters",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "showFile",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 12,
+          "members": [
+            {
+              "name": "__defineGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__defineSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__proto__",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "constructor",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "hasOwnProperty",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isPrototypeOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "propertyIsEnumerable",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toLocaleString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "valueOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "activeWindow": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "getActiveWindow": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "getApplicationWindow": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        }
+      },
+      "prototypeEnd": "null"
+    },
+    "Host.GUI.Desktop": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 1,
+          "memberCount": 3,
+          "members": [
+            {
+              "name": "closeModalWindows",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "closeTopModal",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "getApplicationWindow",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 12,
+          "members": [
+            {
+              "name": "__defineGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__defineSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__proto__",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "constructor",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "hasOwnProperty",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isPrototypeOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "propertyIsEnumerable",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toLocaleString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "valueOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "activeWindow": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "getActiveWindow": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "getApplicationWindow": {
+          "status": "descriptor-found",
+          "hasProperty": true,
+          "depth": 0,
+          "descriptor": {
+            "kind": "data",
+            "type": "function",
+            "writable": true
+          }
+        }
+      },
+      "prototypeEnd": "null"
+    },
+    "Host.GUI.Desktop.getApplicationWindow()": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 1,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 3,
+          "members": [
+            {
+              "name": "close",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "popupContextMenu",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "showPlatformInformation",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 4,
+          "memberCount": 0,
+          "members": []
+        }
+      ],
+      "candidates": {
+        "noteEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "musicEditor": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "keyboardView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pitchView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "pianoKeyboard": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "controller": {
+          "status": "descriptor-found",
+          "hasProperty": true,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "view": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameters": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "parameterList": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "findParameter": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "invalidate": {
+          "status": "descriptor-found",
+          "hasProperty": true,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "redraw": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicPitchScaleManager": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "PitchScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "MusicScalePanelContent": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "VerticalScale": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        },
+        "TimeLineView": {
+          "status": "descriptor-found",
+          "hasProperty": false,
+          "depth": 0,
+          "descriptor": {
+            "kind": "accessor",
+            "getter": true,
+            "setter": true
+          }
+        }
+      },
+      "prototypeEnd": "limit-or-cycle"
+    },
+    "Host.GUI.Commands": {
+      "type": "object",
+      "prototypes": [
+        {
+          "depth": 0,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 1,
+          "memberCount": 14,
+          "members": [
+            {
+              "name": "addHandler",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "assignKey",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "beginTransaction",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "deferCommand",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "endTransaction",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "findCommand",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "interpretCommand",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "lookupBindings",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "lookupKeyEvent",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "newCategoryIterator",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "newCommandIterator",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "registerCommand",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "removeHandler",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "unregisterCommand",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        },
+        {
+          "depth": 2,
+          "memberCount": 0,
+          "members": []
+        },
+        {
+          "depth": 3,
+          "memberCount": 12,
+          "members": [
+            {
+              "name": "__defineGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__defineSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupGetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__lookupSetter__",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "__proto__",
+              "descriptor": {
+                "kind": "accessor",
+                "getter": true,
+                "setter": true
+              }
+            },
+            {
+              "name": "constructor",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "hasOwnProperty",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "isPrototypeOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "propertyIsEnumerable",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toLocaleString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "toString",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            },
+            {
+              "name": "valueOf",
+              "descriptor": {
+                "kind": "data",
+                "type": "function",
+                "writable": true
+              }
+            }
+          ]
+        }
+      ],
+      "candidates": {},
+      "prototypeEnd": "null"
+    }
+  },
+  "membership": {
+    "contextScale": {
+      "status": "scale-unavailable"
+    },
+    "modelScale": {
+      "status": "read",
+      "pitchClasses": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        11
+      ]
+    }
+  },
+  "scaleState": {
+    "rootNote": {
+      "status": "read",
+      "value": 7
+    },
+    "rootControl": {
+      "status": "parameter-unavailable",
+      "type": "null"
+    },
+    "rootControlOnChild": {
+      "status": "found",
+      "value": {
+        "status": "read",
+        "value": 7
+      },
+      "display": {
+        "status": "read",
+        "value": "G"
+      }
+    },
+    "scaleControl": {
+      "status": "parameter-unavailable",
+      "type": "null"
+    },
+    "snap": {
+      "status": "parameter-unavailable",
+      "type": "null"
+    },
+    "snapOnChild": {
+      "status": "found",
+      "value": {
+        "status": "read",
+        "value": 0
+      },
+      "display": {
+        "status": "read",
+        "value": "0"
+      }
+    },
+    "pitchVisibility": {
+      "status": "parameter-unavailable",
+      "type": "null"
+    },
+    "pitchVisibilityOnChild": {
+      "status": "found",
+      "value": {
+        "status": "read",
+        "value": 0
+      },
+      "display": {
+        "status": "read",
+        "value": "全部"
+      }
+    },
+    "noteColor": {
+      "status": "parameter-unavailable",
+      "type": "null"
+    },
+    "noteColorInConfiguration": {
+      "status": "read",
+      "value": 2
+    }
+  }
+}

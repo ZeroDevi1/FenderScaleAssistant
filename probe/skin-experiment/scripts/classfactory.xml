@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClassFactory>
+  <ScriptClass classID="{A9FEE04D-1A94-4069-AC08-06BAB676D46C}"
+    category="EditTask" subCategory="MusicEdit" name="Fender Scale Skin Probe"
+    sourceFile="SkinProbe.js" functionName="createFenderScaleSkinProbe">
+    <Attribute id="menuGroup" value="Scripts"/>
+    <Attribute id="commandCategory" value="Musical Functions"/>
+  </ScriptClass>
+</ClassFactory>

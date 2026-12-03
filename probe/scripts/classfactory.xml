@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClassFactory>
+  <ScriptClass classID="{3599E2F1-6101-4171-9D60-8223728DAF67}"
+    category="EditTask" subCategory="MusicEdit" name="Fender Scale Probe"
+    sourceFile="FenderScaleProbe.js" functionName="createFenderScaleProbe">
+    <Attribute id="menuGroup" value="Scripts"/>
+    <Attribute id="commandCategory" value="Musical Functions"/>
+  </ScriptClass>
+</ClassFactory>

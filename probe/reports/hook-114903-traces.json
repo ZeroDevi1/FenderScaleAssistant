@@ -1,0 +1,811 @@
+{
+ "hostBuild": "8.2.0.114903",
+ "hostBinarySha256": "2dd8ee290e7016d9c1ceaa64f74be7ebacdaf015c0a9b0222ef7b02f198783c0",
+ "observedImageBase": "0x140000000",
+ "pitchClassTable": [
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  1,
+  0
+ ],
+ "overrideMidiPitch": 65,
+ "uiThread": 30812,
+ "nativeScale": "C Major",
+ "nativeSnap": false,
+ "recordedRuns": {
+  "keyboardObservation": {
+   "status": "detached",
+   "restored": true,
+   "hits": {
+    "keyboard-paint": {
+     "storedHitCount": 8,
+     "sample": [
+      {
+       "caller_rva": "0x10b9c6b"
+      },
+      {
+       "caller_rva": "0x10b9c6b"
+      },
+      {
+       "caller_rva": "0x10b9c6b"
+      }
+     ],
+     "callerRvas": [
+      "0x10b9c6b"
+     ]
+    },
+    "keyboard-white-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    },
+    "keyboard-black-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    },
+    "timeline-render-candidate": {
+     "storedHitCount": 7,
+     "sample": [
+      {
+       "caller_rva": "0x10bc42f"
+      },
+      {
+       "caller_rva": "0x10e2b68"
+      },
+      {
+       "caller_rva": "0x10bc42f"
+      }
+     ],
+     "callerRvas": [
+      "0x10bc42f",
+      "0x10e2b68"
+     ]
+    }
+   }
+  },
+  "keyboardOverride": {
+   "status": "detached",
+   "restored": true,
+   "f3Overrides": {
+    "keyboard-white-pass": 5,
+    "keyboard-black-pass": 5
+   },
+   "hits": {
+    "keyboard-paint": {
+     "storedHitCount": 0,
+     "sample": []
+    },
+    "keyboard-white-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    },
+    "keyboard-black-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    },
+    "timeline-render-candidate": {
+     "storedHitCount": 0,
+     "sample": []
+    }
+   }
+  },
+  "gridObservation": {
+   "status": "detached",
+   "restored": true,
+   "f3Overrides": {
+    "keyboard-white-pass": 0,
+    "keyboard-black-pass": 0,
+    "grid-fill-decision": 0
+   },
+   "hits": {
+    "grid-paint": {
+     "storedHitCount": 4,
+     "sample": [
+      {
+       "caller_rva": "0x10bc347"
+      },
+      {
+       "caller_rva": "0x10bc347"
+      },
+      {
+       "caller_rva": "0x10bc347"
+      }
+     ],
+     "callerRvas": [
+      "0x10bc347"
+     ]
+    },
+    "grid-classifier": {
+     "storedHitCount": 96,
+     "observedPitchRange": [
+      50,
+      81
+     ],
+     "sample": [
+      {
+       "pitch": 50,
+       "class_index": 2,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 51,
+       "class_index": 3,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 52,
+       "class_index": 4,
+       "table_rva": "0x18a5c28"
+      }
+     ],
+     "firstF3Sample": {
+      "pitch": 65,
+      "class_index": 5,
+      "table_rva": "0x18a5c28"
+     }
+    },
+    "grid-fill-decision": {
+     "storedHitCount": 96,
+     "observedPitchRange": [
+      50,
+      81
+     ],
+     "sample": [
+      {
+       "pitch": 50,
+       "fill": 1,
+       "rect": [
+        0,
+        244,
+        1200,
+        251
+       ]
+      },
+      {
+       "pitch": 51,
+       "fill": 0,
+       "rect": [
+        0,
+        236,
+        1200,
+        244
+       ]
+      },
+      {
+       "pitch": 52,
+       "fill": 1,
+       "rect": [
+        0,
+        228,
+        1200,
+        236
+       ]
+      }
+     ],
+     "firstF3Sample": {
+      "pitch": 65,
+      "fill": 1,
+      "rect": [
+       0,
+       124,
+       1200,
+       132
+      ]
+     }
+    },
+    "grid-fill": {
+     "storedHitCount": 76,
+     "observedPitchRange": [
+      50,
+      81
+     ],
+     "sample": [
+      {
+       "pitch": 50
+      },
+      {
+       "pitch": 52
+      },
+      {
+       "pitch": 53
+      }
+     ],
+     "firstF3Sample": {
+      "pitch": 65
+     }
+    }
+   }
+  },
+  "gridOverride": {
+   "status": "detached",
+   "restored": true,
+   "f3Overrides": {
+    "keyboard-white-pass": 0,
+    "keyboard-black-pass": 0,
+    "grid-fill-decision": 4
+   },
+   "hits": {
+    "grid-paint": {
+     "storedHitCount": 0,
+     "sample": []
+    },
+    "grid-classifier": {
+     "storedHitCount": 0,
+     "sample": []
+    },
+    "grid-fill-decision": {
+     "storedHitCount": 96,
+     "observedPitchRange": [
+      50,
+      81
+     ],
+     "sample": [
+      {
+       "pitch": 50,
+       "fill": 1,
+       "rect": [
+        0,
+        244,
+        1200,
+        251
+       ]
+      },
+      {
+       "pitch": 51,
+       "fill": 0,
+       "rect": [
+        0,
+        236,
+        1200,
+        244
+       ]
+      },
+      {
+       "pitch": 52,
+       "fill": 1,
+       "rect": [
+        0,
+        228,
+        1200,
+        236
+       ]
+      }
+     ],
+     "firstF3Sample": {
+      "pitch": 65,
+      "fill": 1,
+      "rect": [
+       0,
+       124,
+       1200,
+       132
+      ]
+     }
+    },
+    "grid-fill": {
+     "storedHitCount": 0,
+     "sample": []
+    }
+   }
+  },
+  "combinedOverride": {
+   "status": "detached",
+   "restored": true,
+   "f3Overrides": {
+    "keyboard-white-pass": 16,
+    "keyboard-black-pass": 16,
+    "grid-fill-decision": 9
+   },
+   "hits": {
+    "grid-fill-decision": {
+     "storedHitCount": 96,
+     "observedPitchRange": [
+      50,
+      81
+     ],
+     "sample": [
+      {
+       "pitch": 50,
+       "fill": 1,
+       "rect": [
+        0,
+        244,
+        1200,
+        251
+       ]
+      },
+      {
+       "pitch": 51,
+       "fill": 0,
+       "rect": [
+        0,
+        236,
+        1200,
+        244
+       ]
+      },
+      {
+       "pitch": 52,
+       "fill": 1,
+       "rect": [
+        0,
+        228,
+        1200,
+        236
+       ]
+      }
+     ],
+     "firstF3Sample": {
+      "pitch": 65,
+      "fill": 1,
+      "rect": [
+       0,
+       124,
+       1200,
+       132
+      ]
+     }
+    },
+    "keyboard-white-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    },
+    "keyboard-black-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    }
+   }
+  },
+  "combinedPaint": {
+   "status": "detached",
+   "restored": true,
+   "f3Overrides": {
+    "keyboard-white-pass": 8,
+    "keyboard-black-pass": 8,
+    "grid-fill-decision": 5
+   },
+   "hits": {
+    "grid-fill-decision": {
+     "storedHitCount": 96,
+     "observedPitchRange": [
+      50,
+      81
+     ],
+     "sample": [
+      {
+       "pitch": 50,
+       "fill": 1,
+       "rect": [
+        0,
+        244,
+        1200,
+        251
+       ]
+      },
+      {
+       "pitch": 51,
+       "fill": 0,
+       "rect": [
+        0,
+        236,
+        1200,
+        244
+       ]
+      },
+      {
+       "pitch": 52,
+       "fill": 1,
+       "rect": [
+        0,
+        228,
+        1200,
+        236
+       ]
+      }
+     ],
+     "firstF3Sample": {
+      "pitch": 65,
+      "fill": 1,
+      "rect": [
+       0,
+       124,
+       1200,
+       132
+      ]
+     }
+    },
+    "keyboard-white-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    },
+    "keyboard-black-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    }
+   }
+  },
+  "combinedDrag": {
+   "status": "detached",
+   "restored": true,
+   "f3Overrides": {
+    "keyboard-white-pass": 3,
+    "keyboard-black-pass": 3,
+    "grid-fill-decision": 1
+   },
+   "hits": {
+    "grid-fill-decision": {
+     "storedHitCount": 54,
+     "observedPitchRange": [
+      39,
+      92
+     ],
+     "sample": [
+      {
+       "pitch": 39,
+       "fill": 0,
+       "rect": [
+        0,
+        419,
+        1200,
+        424
+       ]
+      },
+      {
+       "pitch": 40,
+       "fill": 1,
+       "rect": [
+        0,
+        411,
+        1200,
+        419
+       ]
+      },
+      {
+       "pitch": 41,
+       "fill": 1,
+       "rect": [
+        0,
+        403,
+        1200,
+        411
+       ]
+      }
+     ],
+     "firstF3Sample": {
+      "pitch": 65,
+      "fill": 1,
+      "rect": [
+       0,
+       211,
+       1200,
+       219
+      ]
+     }
+    },
+    "keyboard-white-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    },
+    "keyboard-black-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    }
+   }
+  },
+  "combinedDragRetry": {
+   "status": "detached",
+   "restored": true,
+   "f3Overrides": {
+    "keyboard-white-pass": 5,
+    "keyboard-black-pass": 5,
+    "grid-fill-decision": 1
+   },
+   "hits": {
+    "grid-fill-decision": {
+     "storedHitCount": 54,
+     "observedPitchRange": [
+      39,
+      92
+     ],
+     "sample": [
+      {
+       "pitch": 39,
+       "fill": 0,
+       "rect": [
+        0,
+        419,
+        1200,
+        424
+       ]
+      },
+      {
+       "pitch": 40,
+       "fill": 1,
+       "rect": [
+        0,
+        411,
+        1200,
+        419
+       ]
+      },
+      {
+       "pitch": 41,
+       "fill": 1,
+       "rect": [
+        0,
+        403,
+        1200,
+        411
+       ]
+      }
+     ],
+     "firstF3Sample": {
+      "pitch": 65,
+      "fill": 1,
+      "rect": [
+       0,
+       211,
+       1200,
+       219
+      ]
+     }
+    },
+    "keyboard-white-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    },
+    "keyboard-black-pass": {
+     "storedHitCount": 48,
+     "observedPitchRange": [
+      80,
+      127
+     ],
+     "sample": [
+      {
+       "pitch": 127,
+       "class_index": 7,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 126,
+       "class_index": 6,
+       "table_rva": "0x18a5c28"
+      },
+      {
+       "pitch": 125,
+       "class_index": 5,
+       "table_rva": "0x18a5c28"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

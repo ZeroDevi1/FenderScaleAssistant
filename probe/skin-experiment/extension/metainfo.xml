@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaInformation>
+  <Attribute id="Package:ID" value="fenderscaleassistant.skinprobe"/>
+  <Attribute id="Package:Name" value="FenderScale Skin Probe"/>
+  <Attribute id="Package:Description" value="Temporary native form replacement experiment"/>
+  <Attribute id="Package:Version" value="0.1.3.0"/>
+  <Attribute id="Package:Vendor" value="FenderScaleAssistant"/>
+</MetaInformation>
