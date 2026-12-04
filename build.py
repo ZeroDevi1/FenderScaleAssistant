@@ -119,9 +119,25 @@ def build_scripts_package(output_dir: Path) -> Path:
     return pkg_out
 
 
+def build_release_zip(output_dir: Path, version: str) -> Path:
+    zip_name = f"FenderScaleAssistant-{version}-win64-StudioPro-8.2.0.114903.zip"
+    zip_path = output_dir.parent / zip_name
+    with ZipFile(zip_path, "w", compression=ZIP_DEFLATED) as zf:
+        for file_path in sorted(output_dir.rglob("*")):
+            if file_path.is_file():
+                arcname = Path(EXT_ID) / file_path.relative_to(output_dir)
+                zf.write(file_path, arcname.as_posix())
+        for extra in ("README.md", "scripts/install.ps1", "scripts/uninstall.ps1"):
+            extra_path = ROOT / extra
+            if extra_path.exists():
+                zf.write(extra_path, extra)
+    return zip_path
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="构建 Fender Scale Assistant 扩展包")
     parser.add_argument("--scripts-only", action="store_true", help="仅重新打包脚本与 Skin，不编译原生 DLL")
+    parser.add_argument("--release-zip", metavar="VERSION", help="同时生成可上传 GitHub Release 的二进制压缩包（如 v0.1.0）")
     args = parser.parse_args()
 
     output_dir = ROOT / "dist" / EXT_ID
@@ -135,6 +151,12 @@ def main() -> int:
     pkg_path = build_scripts_package(output_dir)
     print(f"[ok] Scripts:    {pkg_path}")
     print(f"     SHA-256:    {sha256_file(pkg_path)}")
+
+    if args.release_zip:
+        zip_path = build_release_zip(output_dir, args.release_zip)
+        print(f"[ok] ReleaseZip: {zip_path}")
+        print(f"     SHA-256:    {sha256_file(zip_path)}")
+
     print(f"[done] 扩展输出目录: {output_dir}")
     return 0
 

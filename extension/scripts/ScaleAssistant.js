@@ -47,7 +47,7 @@ function readState() {
                 if (!line) continue;
                 var idx = line.indexOf("=");
                 if (idx < 0) continue;
-                var key = line.slice(0, idx).trim();
+                var key = line.slice(0, idx).replace(/^\uFEFF/, "").trim();
                 var val = line.slice(idx + 1).trim();
                 if (key === "schema") {
                     var parsedSchema = parseInt(val, 10);

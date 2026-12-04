@@ -16,9 +16,9 @@ constexpr uintptr_t kRvaDrawGrid = 0x10D2650;          // PitchScaleModel::drawG
 constexpr uintptr_t kRvaDrawGridSnapCheck = 0x10D28F2; // drawGrid 内部 snap 分支签名点
 constexpr uintptr_t kRvaDrawKeyboard = 0x111EB10;      // KeyboardRenderer::draw
 constexpr uintptr_t kRvaDrawKeySnapCheck = 0x11202EA;  // drawKey 内部 snap 标记分支签名点
-constexpr uintptr_t kRvaDrawMusicBg = 0x10BC280;       // MusicTimeLine::drawBackground (vtable+0xF0)
-constexpr uintptr_t kRvaDrawVertGrid = 0x10E12A0;      // TimeLineView::drawVerticalGrid (vtable+0xF8)
-constexpr uintptr_t kRvaMusicTimeLineVtable = 0x1814B68;
+constexpr uintptr_t kRvaDrawMusicBg = 0x10BC280;       // MusicTimeLine::drawBackground (vtable+0x158)
+constexpr uintptr_t kRvaDrawVertGrid = 0x10E12A0;      // TimeLineView::drawVerticalGrid (vtable+0x160)
+constexpr uintptr_t kRvaMusicTimeLineVtable = 0x1814B00;
 
 // 对象字段偏移（来自 0x10BC280、0x10D2650、0x10E0F30、0x10E12A0、0x111EB10）
 constexpr size_t kPitchScaleModelScaleOffset = 0xF8;   // MusicalScale* 指针

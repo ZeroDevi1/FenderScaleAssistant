@@ -37,7 +37,15 @@ HANDLE g_watcherThread = nullptr;
 std::mutex g_logMutex;
 
 std::string Trim(const std::string& s) {
-    const size_t first = s.find_first_not_of(" \t\r\n");
+    size_t start = 0;
+    // 剥离 Studio Pro Host.IO.createTextFile 写入的 UTF-8 BOM
+    if (s.size() >= 3 &&
+        static_cast<unsigned char>(s[0]) == 0xEF &&
+        static_cast<unsigned char>(s[1]) == 0xBB &&
+        static_cast<unsigned char>(s[2]) == 0xBF) {
+        start = 3;
+    }
+    const size_t first = s.find_first_not_of(" \t\r\n", start);
     if (first == std::string::npos) {
         return {};
     }

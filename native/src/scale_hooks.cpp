@@ -39,7 +39,7 @@ InlineHook g_drawGridHook;
 InlineHook g_drawKeyboardHook;
 InlineHook g_drawMusicBgHook;
 InlineHook g_drawVertGridHook;
-uintptr_t g_musicTimeLineVtable = 0;
+std::atomic<uintptr_t> g_musicTimeLineVtable{0};
 std::atomic<bool> g_hooksActive{false};
 std::atomic<int> g_activeDetourCalls{0};
 
@@ -92,45 +92,45 @@ void WriteU32(uint8_t* dst, size_t offset, uint32_t value) noexcept {
     std::memcpy(dst + offset, &value, sizeof(value));
 }
 
-// 构造旧版 Cubase 风格的浅色钢琴卷帘调色板（保留宿主原结构中的线宽、画笔标记与计数）
+// 构造旧版 Cubase 风格的浅色钢琴卷帘调色板（按 Cubase 实拍像素采样调校，保留宿主原线宽与计数）
 void ApplyCubaseLightColors(uint8_t* palette, LightPaletteKind kind) noexcept {
-    uint32_t blackRow = MakeAbgr(216, 216, 216); // #D8D8D8 黑键 / 调外行
-    uint32_t whiteRow = MakeAbgr(238, 238, 238); // #EEEEEE 白键 / 调内行
-    uint32_t gridNormal = MakeAbgr(0, 0, 0, 0x22);
-    uint32_t gridBeat = MakeAbgr(0, 0, 0, 0x3C);
-    uint32_t gridBar = MakeAbgr(0, 0, 0, 0x6E);
+    uint32_t blackRow = MakeAbgr(206, 206, 206); // #CECECE 黑键 / 调外行
+    uint32_t whiteRow = MakeAbgr(230, 230, 230); // #E6E6E6 白键 / 调内行
+    uint32_t gridNormal = MakeAbgr(0, 0, 0, 0x19); // 细分量化线 (~#CFCFCF on #E6E6E6)
+    uint32_t gridBeat = MakeAbgr(0, 0, 0, 0x2E);   // 拍线 (~#BCBCBC on #E6E6E6)
+    uint32_t gridBar = MakeAbgr(0, 0, 0, 0x4E);    // 小节线 (~#A0A0A0 on #E6E6E6)
 
     switch (kind) {
     case LightPaletteKind::kActive:
         break;
     case LightPaletteKind::kActiveLoop:
-        // 循环区附加极淡的冷蓝灰，便于辨认循环范围
-        blackRow = MakeAbgr(208, 214, 222);
-        whiteRow = MakeAbgr(230, 236, 243);
+        // 循环区附加柔和冷蓝灰，便于辨认循环边界
+        blackRow = MakeAbgr(200, 207, 216);
+        whiteRow = MakeAbgr(223, 229, 236);
         break;
     case LightPaletteKind::kInactive:
-        blackRow = MakeAbgr(202, 202, 202);
-        whiteRow = MakeAbgr(222, 222, 222);
-        gridNormal = MakeAbgr(0, 0, 0, 0x1B);
-        gridBeat = MakeAbgr(0, 0, 0, 0x30);
-        gridBar = MakeAbgr(0, 0, 0, 0x56);
+        blackRow = MakeAbgr(192, 192, 192);
+        whiteRow = MakeAbgr(214, 214, 214);
+        gridNormal = MakeAbgr(0, 0, 0, 0x14);
+        gridBeat = MakeAbgr(0, 0, 0, 0x26);
+        gridBar = MakeAbgr(0, 0, 0, 0x40);
         break;
     case LightPaletteKind::kInactiveLoop:
-        blackRow = MakeAbgr(196, 202, 210);
-        whiteRow = MakeAbgr(216, 222, 230);
-        gridNormal = MakeAbgr(0, 0, 0, 0x1B);
-        gridBeat = MakeAbgr(0, 0, 0, 0x30);
-        gridBar = MakeAbgr(0, 0, 0, 0x56);
+        blackRow = MakeAbgr(186, 193, 202);
+        whiteRow = MakeAbgr(208, 215, 224);
+        gridNormal = MakeAbgr(0, 0, 0, 0x14);
+        gridBeat = MakeAbgr(0, 0, 0, 0x26);
+        gridBar = MakeAbgr(0, 0, 0, 0x40);
         break;
     case LightPaletteKind::kOutside:
     case LightPaletteKind::kNone:
     default:
         // Part 范围之外略暗一档，保持编辑边界清晰
-        blackRow = MakeAbgr(190, 192, 196);
-        whiteRow = MakeAbgr(206, 208, 212);
-        gridNormal = MakeAbgr(0, 0, 0, 0x16);
-        gridBeat = MakeAbgr(0, 0, 0, 0x28);
-        gridBar = MakeAbgr(0, 0, 0, 0x4A);
+        blackRow = MakeAbgr(182, 184, 188);
+        whiteRow = MakeAbgr(198, 200, 204);
+        gridNormal = MakeAbgr(0, 0, 0, 0x12);
+        gridBeat = MakeAbgr(0, 0, 0, 0x20);
+        gridBar = MakeAbgr(0, 0, 0, 0x38);
         break;
     }
 
@@ -145,12 +145,12 @@ uint32_t LightHorizontalLineBaseColor(LightPaletteKind kind) noexcept {
     // drawGrid 对该基色分别减去 ~4（普通音高线）和 ~11（八度/主音分隔线）
     switch (kind) {
     case LightPaletteKind::kActive:
-        return MakeAbgr(188, 188, 188); // 普通线 #B8B8B8，八度线 #B0B0B0
+        return MakeAbgr(194, 194, 194); // 普通线 #BEBEBE，八度/主音线 #B6B6B6
     case LightPaletteKind::kActiveLoop:
-        return MakeAbgr(180, 186, 194);
+        return MakeAbgr(186, 192, 200);
     case LightPaletteKind::kInactive:
     case LightPaletteKind::kInactiveLoop:
-        return MakeAbgr(178, 178, 178);
+        return MakeAbgr(180, 180, 180);
     case LightPaletteKind::kOutside:
     case LightPaletteKind::kNone:
     default:
@@ -314,6 +314,14 @@ void DetourDrawMusicBackground(void* musicTimeLine, void* drawContext) {
         return;
     }
 
+    // 0x10BC280 仅由 MusicTimeLine 使用，运行时直接记录其真实 vtable 供垂直网格 Hook 精确过滤
+    if (musicTimeLine) {
+        const uintptr_t observed = *reinterpret_cast<const uintptr_t*>(musicTimeLine);
+        if (observed != 0 && g_musicTimeLineVtable.load(std::memory_order_relaxed) != observed) {
+            g_musicTimeLineVtable.store(observed, std::memory_order_release);
+        }
+    }
+
     if (StateSync::IsLightRollEnabled()) {
         ScopedLightPalette lightPalette(musicTimeLine, drawContext, true);
         origFn(musicTimeLine, drawContext);
@@ -330,8 +338,9 @@ void DetourDrawVertGrid(void* timeLineView, void* drawContext) {
     }
 
     // drawVerticalGrid 为多个 TimeLine 视图共享，严格按 MusicTimeLine vtable 过滤，不影响力度轨/编曲轨
-    if (StateSync::IsLightRollEnabled() && timeLineView && g_musicTimeLineVtable != 0 &&
-        *reinterpret_cast<const uintptr_t*>(timeLineView) == g_musicTimeLineVtable) {
+    const uintptr_t expectedVtable = g_musicTimeLineVtable.load(std::memory_order_acquire);
+    if (StateSync::IsLightRollEnabled() && timeLineView && expectedVtable != 0 &&
+        *reinterpret_cast<const uintptr_t*>(timeLineView) == expectedVtable) {
         ScopedLightPalette lightPalette(timeLineView, drawContext, false);
         origFn(timeLineView, drawContext);
     } else {
@@ -463,7 +472,9 @@ bool ScaleHooks::Install() {
         return false;
     }
 
-    g_musicTimeLineVtable = reinterpret_cast<uintptr_t>(imageBase + kRvaMusicTimeLineVtable);
+    g_musicTimeLineVtable.store(
+        reinterpret_cast<uintptr_t>(imageBase + kRvaMusicTimeLineVtable),
+        std::memory_order_release);
 
     if (!g_drawGridHook.Install(
             imageBase + kRvaDrawGrid,

@@ -106,19 +106,17 @@
                 <CheckBox name="snap" style="skin://hostapp/Shared/CheckBoxNorm" width="25" height="25" options="hidefocus immediate" attach="right"/>
               </Horizontal>
             </using>
-            <Space height="2" attach="left right"/>
+            <Space height="4" attach="left right"/>
             <using controller="object://FenderScaleAssistant">
-              <Horizontal width="182" attach="left right" margin="0" spacing="1" options="unifysizes">
-                <Toggle name="followScale" title="Guide" height="24"
-                  tooltip="Scale Assistant: follow scale on grid &amp; keyboard (off by default; chromatic input stays free)"
-                  style="skin://hostapp/Shared/ButtonBoxNorm" attach="left right"/>
-                <Toggle name="rootMark" title="Root" height="24"
-                  tooltip="Scale Assistant: show root key left-edge marker"
-                  style="skin://hostapp/Shared/ButtonBoxNorm" attach="left right"/>
-                <Toggle name="lightRoll" title="Light" height="24"
-                  tooltip="Scale Assistant: classic Cubase light piano roll grid"
-                  style="skin://hostapp/Shared/ButtonBoxNorm" attach="left right"/>
-              </Horizontal>
+              <define title="Scale Guide" param="followScale" tooltip="Follow scale on piano roll &amp; keyboard (off by default; chromatic mouse input stays free)" type="CheckBox">
+                <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+              </define>
+              <define title="Root Marker" param="rootMark" tooltip="Show root key left-edge marker when Scale Guide is enabled" type="CheckBox">
+                <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+              </define>
+              <define title="Light Piano Roll" param="lightRoll" tooltip="Classic Cubase light piano roll grid" type="CheckBox">
+                <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+              </define>
             </using>
           </Vertical>
         </Variant>
