@@ -2,6 +2,6 @@
 <MetaInformation>
   <Attribute id="Package:ID" value="fenderscaleassistant.scaleassistant"/>
   <Attribute id="Package:Name" value="Fender Scale Assistant Scripts"/>
-  <Attribute id="Package:Version" value="1.0.0"/>
+  <Attribute id="Package:Version" value="0.4.0"/>
   <Attribute id="Package:Vendor" value="FenderScaleAssistant"/>
 </MetaInformation>

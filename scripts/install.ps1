@@ -33,6 +33,6 @@ Copy-Item -Path $srcDir -Destination $targetDir -Recurse -Force
 Write-Host "[ok] 已安装 Fender Scale Assistant 至: $targetDir" -ForegroundColor Green
 Write-Host "下一步："
 Write-Host "  1. 启动 Studio Pro 8，打开任意 MIDI Part 的钢琴卷帘 (Piano View)。"
-Write-Host "  2. 在左侧检查器或顶部 Scale 面板指定调式（如 D Major），保持 Snap to Scale 关闭。"
-Write-Host "  3. 默认关闭，按需点击左侧检查器 'Guide' / 'Root' / 'Light' 或顶部 Scale 面板 'Follow Scale' / 'Root Mark' / 'Light Roll' 开关（亦支持 操作 -> Scripts 与 键盘快捷键）。"
+Write-Host "  2. 在左侧检查器或顶部 Scale 面板指定调式（如 D Major），保持宿主原生 吸附到音阶 关闭。"
+Write-Host "  3. 音阶引导默认关闭，按需勾选左侧检查器 '跟随调式' / '主音标记'；钢琴卷帘浅色主题在 选项 -> 常规 -> 外观 中选择；变速保持播放线小节在 选项 -> 高级 -> 编辑 中设置。"
 Write-Host "  4. 日志位置: $env:APPDATA\Fender\Studio Pro 8\FenderScaleAssistant.log"

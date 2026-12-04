@@ -1,18 +1,224 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Skin>
+  <Externals>
+    <External name="@Main.*"/>
+    <External name="Standard.*"/>
+    <External name="PresonusUI"/>
+    <External name="StandardUI"/>
+  </Externals>
+
+  <Imports>
+    <Import url="@musicshared"/>
+  </Imports>
+
+  <Resources>
+    <ShapeImage name="FsaRowButtonBgImg" url="FsaRowButtonBgShape" frames="embedded"/>
+    <ShapeImage name="FsaCompactButtonBgImg" url="FsaCompactButtonBgShape" frames="embedded"/>
+    <ShapeImage name="FsaTierGreenImg" url="FsaTierGreenShape"/>
+    <ShapeImage name="FsaTierGoldImg" url="FsaTierGoldShape"/>
+    <ShapeImage name="FsaTierAmberImg" url="FsaTierAmberShape"/>
+    <ShapeImage name="FsaProxRadarImg" url="FsaProxRadarShape"/>
+    <ShapeImage name="FsaCofWheelImg" url="FsaCofWheelShape"/>
+  </Resources>
+
+  <Shapes>
+    <!-- 20 行紧凑列表行悬停/按下高亮（原生 @Main 配色，零横向边距畸变） -->
+    <Shape name="FsaRowButtonBgShape" style="scale">
+      <Shape name="normal" size="0,0,556,24">
+        <Line start="8,23" end="548,23" Pen.color="@Main.ChordSelectorBackcolor" Pen.width="1"/>
+      </Shape>
+      <Shape name="mouseover" size="0,0,556,24">
+        <Rectangle size="2,1,552,22" style="fill" Brush.color="@Main.ChordSelectorButtonHighlightColor" radius="4"/>
+      </Shape>
+      <Shape name="normalOn" size="0,0,556,24">
+        <Rectangle size="2,1,552,22" style="fill" Brush.color="@Main.ActiveColor" radius="4"/>
+      </Shape>
+      <Shape name="disabled"/>
+    </Shape>
+
+    <!-- 邻近弧形节点 & 五度圈扇区按钮高亮（紧凑 1px 内边距，适配小尺寸按钮） -->
+    <Shape name="FsaCompactButtonBgShape" style="scale">
+      <Shape name="normal"/>
+      <Shape name="mouseover" size="0,0,64,64">
+        <Rectangle size="1,1,62,62" style="fill" Brush.color="@Main.ChordSelectorSectorHighlightColor" radius="4"/>
+      </Shape>
+      <Shape name="normalOn" size="0,0,64,64">
+        <Rectangle size="1,1,62,62" style="fill" Brush.color="@Main.ActiveColor" radius="4"/>
+      </Shape>
+      <Shape name="disabled"/>
+    </Shape>
+
+    <!-- Cubase 风格左侧亲密度色条（绿 / 橄榄金 / 琥珀） -->
+    <Shape name="FsaTierGreenShape" size="0,0,4,14">
+      <Rectangle size="0,0,4,14" style="fill" Brush.color="#5E9E56" radius="2"/>
+    </Shape>
+    <Shape name="FsaTierGoldShape" size="0,0,4,14">
+      <Rectangle size="0,0,4,14" style="fill" Brush.color="#B6A448" radius="2"/>
+    </Shape>
+    <Shape name="FsaTierAmberShape" size="0,0,4,14">
+      <Rectangle size="0,0,4,14" style="fill" Brush.color="#C28344" radius="2"/>
+    </Shape>
+
+    <!-- 同心弧和声邻近雷达底图（580x196，三层同心椭圆弧从底部原点向外辐射） -->
+    <Shape name="FsaProxRadarShape" size="0,0,580,196">
+      <Rectangle size="0,0,580,196" style="fill" Brush.color="@Main.ChordSelectorSectionColor" radius="8"/>
+      <Ellipse size="10,8,560,364" style="fill stroke" Brush.color="@Main.OuterRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Ellipse size="76,56,428,268" style="fill stroke" Brush.color="@Main.InnerRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Ellipse size="152,108,276,164" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ActiveColor" Pen.width="1"/>
+    </Shape>
+
+    <!-- 360° 真圆双环五度圈底图（236x236：外圈大调 + 内圈关系小调 + 12 放射线 + 顶部三扇区主调高亮射线） -->
+    <Shape name="FsaCofWheelShape" size="0,0,236,236">
+      <Ellipse size="2,2,232,232" style="fill stroke" Brush.color="@Main.OuterRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Ellipse size="40,40,156,156" style="fill stroke" Brush.color="@Main.InnerRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="108,81" end="88,6" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="128,81" end="148,6" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="155,108" end="230,88" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="155,128" end="230,148" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="145,145" end="200,200" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="128,155" end="148,230" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="108,155" end="88,230" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="91,145" end="36,200" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="81,128" end="6,148" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="81,108" end="6,88" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <!-- 顶部 11/12/1 点钟方向调内 6 核心和弦扇区边界线 -->
+      <Line start="145,91" end="200,36" Pen.color="@Main.ActiveColor" Pen.width="2"/>
+      <Line start="91,91" end="36,36" Pen.color="@Main.ActiveColor" Pen.width="2"/>
+      <Ellipse size="80,80,76,76" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ActiveColor" Pen.width="1"/>
+    </Shape>
+  </Shapes>
+
+  <Styles>
+    <Style name="FsaRowButtonStyle">
+      <Metric name="buttonstyle" value="1"/>
+      <Image name="background" image="FsaRowButtonBgImg"/>
+    </Style>
+    <Style name="FsaCompactButtonStyle">
+      <Metric name="buttonstyle" value="1"/>
+      <Font name="textfont" themeid="StandardUI" size="11"/>
+      <Image name="background" image="FsaCompactButtonBgImg"/>
+      <Color name="textcolor" color="@Main.LabelColorSecondary"/>
+      <Color name="textcolor.on" color="@Main.LabelColorNoInvert"/>
+      <Color name="textcolor.mouseover" color="@Main.LabelColorPrimary"/>
+    </Style>
+    <Style name="FsaProxRadarStyle">
+      <Image name="background" image="FsaProxRadarImg"/>
+    </Style>
+    <Style name="FsaCofWheelStyle">
+      <Image name="background" image="FsaCofWheelImg"/>
+    </Style>
+    <Style name="FsaRefBadgeLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="12"/>
+      <Color name="textcolor" color="@Main.LabelColorPrimary"/>
+      <Align name="textalign" align="center vcenter"/>
+      <Metric name="scaletext.maxfont" value="12"/>
+    </Style>
+    <Style name="FsaListChordLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="12"/>
+      <Color name="textcolor" color="@Main.LabelColorPrimary"/>
+      <Align name="textalign" align="left vcenter"/>
+      <Metric name="scaletext.maxfont" value="12"/>
+    </Style>
+    <Style name="FsaListFormulaLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11"/>
+      <Color name="textcolor" color="@Main.LabelColorSecondary"/>
+      <Align name="textalign" align="left vcenter"/>
+    </Style>
+    <Style name="FsaListRoleLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10"/>
+      <Color name="textcolor" color="@Main.LabelColorSecondary"/>
+      <Align name="textalign" align="right vcenter"/>
+    </Style>
+    <Style name="FsaSubHintLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10"/>
+      <Color name="textcolor" color="@Main.LabelColorSecondary"/>
+      <Align name="textalign" align="left vcenter"/>
+    </Style>
+    <Style name="FsaProxNodeLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11"/>
+      <Color name="textcolor" color="@Main.LabelColorPrimary"/>
+      <Align name="textalign" align="center vcenter"/>
+      <Metric name="scaletext.maxfont" value="11"/>
+    </Style>
+    <Style name="FsaProxOuterLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11"/>
+      <Color name="textcolor" color="@Main.LabelColorSecondary"/>
+      <Align name="textalign" align="center vcenter"/>
+      <Metric name="scaletext.maxfont" value="11"/>
+    </Style>
+    <Style name="FsaWheelMajCoreLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="12"/>
+      <Color name="textcolor" color="@Main.LabelColorPrimary"/>
+      <Align name="textalign" align="center vcenter"/>
+      <Metric name="scaletext.maxfont" value="12"/>
+    </Style>
+    <Style name="FsaWheelTonicLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="12"/>
+      <Color name="textcolor" color="@Main.ActiveColor"/>
+      <Align name="textalign" align="center vcenter"/>
+      <Metric name="scaletext.maxfont" value="12"/>
+    </Style>
+    <Style name="FsaWheelMajLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11"/>
+      <Color name="textcolor" color="@Main.LabelColorSecondary"/>
+      <Align name="textalign" align="center vcenter"/>
+      <Metric name="scaletext.maxfont" value="11"/>
+    </Style>
+    <Style name="FsaWheelMinCoreLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10"/>
+      <Color name="textcolor" color="@Main.LabelColorPrimary"/>
+      <Align name="textalign" align="center vcenter"/>
+      <Metric name="scaletext.maxfont" value="10"/>
+    </Style>
+    <Style name="FsaWheelMinLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10"/>
+      <Color name="textcolor" color="@Main.LabelColorSecondary"/>
+      <Align name="textalign" align="center vcenter"/>
+      <Metric name="scaletext.maxfont" value="10"/>
+    </Style>
+    <Style name="FsaCofHubLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11"/>
+      <Color name="textcolor" color="@Main.LabelColorPrimary"/>
+      <Align name="textalign" align="center vcenter"/>
+      <Metric name="scaletext.maxfont" value="11"/>
+    </Style>
+    <Style name="FsaCofDiaDegLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10"/>
+      <Color name="textcolor" color="@Main.ActiveColor"/>
+      <Align name="textalign" align="center vcenter"/>
+    </Style>
+  </Styles>
+
   <Overlays>
     <Overlay target="skin://hostapp/Engine/MusicScalePanelContent" source="FsaMusicScalePanelContent"/>
     <Overlay target="skin://studioapp/Engine/MusicScalePanelContent" source="FsaMusicScalePanelContent"/>
     <Overlay target="skin://hostapp/Engine/MusicEditorInspectorContent" source="FsaMusicEditorInspectorContent"/>
     <Overlay target="skin://studioapp/Engine/MusicEditorInspectorContent" source="FsaMusicEditorInspectorContent"/>
+    <Overlay target="skin://hostapp/CCL/ColorSchemeOption.Score" source="FsaColorSchemeOptionScore"/>
+    <Overlay target="skin://studioapp/CCL/ColorSchemeOption.Score" source="FsaColorSchemeOptionScore"/>
+    <Overlay target="skin://hostapp/EditingOptionsContent" source="FsaEditingOptionsContent"/>
+    <Overlay target="skin://studioapp/EditingOptionsContent" source="FsaEditingOptionsContent"/>
+    <Overlay target="skin://hostapp/Engine/ChordInspectorContent" source="FsaChordInspectorContent"/>
+    <Overlay target="skin://studioapp/Engine/ChordInspectorContent" source="FsaChordInspectorContent"/>
+    <Overlay target="skin://hostapp/Engine/ChordSelector" source="FsaChordSelector"/>
+    <Overlay target="skin://studioapp/Engine/ChordSelector" source="FsaChordSelector"/>
   </Overlays>
+
   <Forms>
-    <!-- 保留 Studio Pro 8.2.0 Build 114903 原生 MusicScalePanelContent 全部控件，并新增带状态指示的开关 -->
+    <!-- ======================================================================== -->
+    <!-- 1. 顶部 Scale 面板（保留原生全部控件，新增 Cubase 风格进阶音阶助理控制条） -->
+    <!-- ======================================================================== -->
     <Form name="FsaMusicScalePanelContent" style="skin://hostapp/Shared/PanelBackground">
+      <Variant name="object://FenderScaleAssistant/langZh" attach="all">
+        <View name="FsaMusicScalePanelContentEn" attach="all"/>
+        <View name="FsaMusicScalePanelContentZh" attach="all"/>
+      </Variant>
+    </Form>
+
+    <Form name="FsaMusicScalePanelContentEn" style="skin://hostapp/Shared/PanelBackground">
       <Horizontal margin="0" spacing="0" attach="left right">
         <Space attach="left right"/>
-
-        <Horizontal size="0,10" margin="0" spacing="20">
+        <Horizontal size="0,10" margin="0" spacing="16">
           <using controller="MusicalScale">
             <Flexbox>
               <Horizontal margin="0" spacing="1" options="unifysizes">
@@ -29,7 +235,6 @@
                 <View name="Claviature" width="150" attach="top bottom" style="skin://hostapp/Engine/Claviature"/>
                 <Button name="reset" title="Reset" attach="top bottom" style="skin://hostapp/Engine/ScaleResetButton"/>
               </Horizontal>
-
               <View name="FsaRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
             </Flexbox>
           </using>
@@ -37,20 +242,32 @@
           <using controller="object://FenderScaleAssistant">
             <Flexbox>
               <Vertical margin="0" spacing="1" options="unifysizes">
-                <Label title="Scale Assistant" attach="left right" height="24" style="skin://hostapp/Engine/PanelGroupLabel" options="colorize"/>
+                <Horizontal margin="0" spacing="1" height="24" attach="left right">
+                  <Label title="Scale Assistant" width="108" height="24" style="skin://hostapp/Engine/PanelGroupLabel" options="colorize"/>
+                  <SelectBox name="scaleSource" tooltip="Reference scale source (Host / Locked / Chord Track)" width="112" attach="top bottom" style="skin://hostapp/Shared/PanelSelectBox"/>
+                  <Variant name="isCustomScaleMode" attach="top bottom">
+                    <Null/>
+                    <Horizontal margin="0" spacing="1" attach="top bottom">
+                      <SelectBox name="customRoot" tooltip="Locked Root" width="46" attach="top bottom" style="skin://hostapp/Shared/PanelSelectBox"/>
+                      <SelectBox name="customScale" tooltip="Locked Scale" width="128" attach="top bottom" style="skin://hostapp/Shared/PanelSelectBox"/>
+                    </Horizontal>
+                  </Variant>
+                </Horizontal>
                 <Horizontal margin="0" spacing="1" attach="left right" options="unifysizes">
-                  <Toggle name="followScale" height="24" title="Follow Scale"
-                    tooltip="Toggle keyboard &amp; background guide following scale (off by default; chromatic mouse input stays enabled)"
-                    sizelimits="96,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
-                  <Toggle name="rootMark" height="24" title="Root Mark"
-                    tooltip="Toggle root key left-edge marker when Follow Scale is enabled"
-                    sizelimits="80,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
-                  <Toggle name="lightRoll" height="24" title="Light Roll"
-                    tooltip="Toggle classic Cubase light piano roll grid"
-                    sizelimits="80,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                  <Toggle name="followScale" height="24" title="Guide"
+                    tooltip="Highlight active scale on piano roll &amp; keyboard (chromatic mouse input stays free)"
+                    sizelimits="68,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                  <Toggle name="rootMark" height="24" title="Root"
+                    tooltip="Show root key left-edge marker independently of Scale Guide"
+                    sizelimits="64,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                  <Toggle name="outOfScaleAlert" height="24" title="Out-of-Scale"
+                    tooltip="Highlight out-of-scale MIDI notes without forcing Snap to Scale"
+                    sizelimits="88,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                  <Toggle name="scaleDegreesEnabled" height="24" title="Degrees"
+                    tooltip="Show movable-do scale degree labels on piano keys"
+                    sizelimits="68,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
                 </Horizontal>
               </Vertical>
-
               <View name="FsaRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
             </Flexbox>
           </using>
@@ -59,23 +276,104 @@
             <Vertical margin="0" spacing="1" options="unifysizes">
               <Label title="Pitch Visibility" attach="left right" height="24" style="skin://hostapp/Engine/PanelGroupLabel" options="colorize"/>
               <Horizontal margin="0" spacing="1" attach="left right" options="unifysizes">
-                <ToolButton name="MusicPitchScaleManager/pitchVisibility" height="24" value="0" title="All" sizelimits="80,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
-                <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="1" title="In Scale" sizelimits="80,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
-                <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="2" title="Used" sizelimits="80,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                <ToolButton name="MusicPitchScaleManager/pitchVisibility" height="24" value="0" title="All" sizelimits="72,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="1" title="In Scale" sizelimits="72,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="2" title="Used" sizelimits="72,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
               </Horizontal>
             </Vertical>
-
             <View name="FsaRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
           </Flexbox>
         </Horizontal>
-
         <Space attach="left right"/>
         <Toggle name=":://WindowManager/ScalePanel" size="0,6,28,15" tooltip="Close" style="skin://hostapp/UUX/WindowCloseButton" attach="top right"/>
       </Horizontal>
     </Form>
 
-    <!-- 保留 Note Editor 左侧检查器全部原生控件，并在 Scale 下方提供类似 Cubase 的独立开关 -->
+    <Form name="FsaMusicScalePanelContentZh" style="skin://hostapp/Shared/PanelBackground">
+      <Horizontal margin="0" spacing="0" attach="left right">
+        <Space attach="left right"/>
+        <Horizontal size="0,10" margin="0" spacing="16">
+          <using controller="MusicalScale">
+            <Flexbox>
+              <Horizontal margin="0" spacing="1" options="unifysizes">
+                <Vertical margin="0" spacing="1" options="unifysizes">
+                  <Horizontal margin="0" spacing="1" height="24" options="unifysizes">
+                    <SelectBox name="rootNote" tooltip="根音" width="50" attach="top bottom" style="skin://hostapp/Shared/PanelSelectBox"/>
+                    <using controller="Presets">
+                      <ComboBox name="../scale" editname="presetName" width="140" options="fittext hidefocus doubleclick" style="skin://hostapp/Shared/PanelSelectBox" attach="all"/>
+                      <SelectBox name="presetMenu" width="24" style="skin://hostapp/Engine/PresetCommandSelectBox" options="hidetext hidefocus" tooltip="载入 / 保存" attach="top bottom"/>
+                    </using>
+                  </Horizontal>
+                  <Toggle name="snap" title="吸附到音阶" height="24" style="skin://hostapp/Shared/PanelButton" attach="left right"/>
+                </Vertical>
+                <View name="Claviature" width="150" attach="top bottom" style="skin://hostapp/Engine/Claviature"/>
+                <Button name="reset" title="重置" attach="top bottom" style="skin://hostapp/Engine/ScaleResetButton"/>
+              </Horizontal>
+              <View name="FsaRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
+            </Flexbox>
+          </using>
+
+          <using controller="object://FenderScaleAssistant">
+            <Flexbox>
+              <Vertical margin="0" spacing="1" options="unifysizes">
+                <Horizontal margin="0" spacing="1" height="24" attach="left right">
+                  <Label title="音阶助理" width="84" height="24" style="skin://hostapp/Engine/PanelGroupLabel" options="colorize"/>
+                  <SelectBox name="scaleSource" tooltip="参考音阶来源（宿主调式 / 锁定独立音阶 / 跟随和弦轨）" width="104" attach="top bottom" style="skin://hostapp/Shared/PanelSelectBox"/>
+                  <Variant name="isCustomScaleMode" attach="top bottom">
+                    <Null/>
+                    <Horizontal margin="0" spacing="1" attach="top bottom">
+                      <SelectBox name="customRoot" tooltip="锁定根音" width="46" attach="top bottom" style="skin://hostapp/Shared/PanelSelectBox"/>
+                      <SelectBox name="customScale" tooltip="锁定参考音阶" width="132" attach="top bottom" style="skin://hostapp/Shared/PanelSelectBox"/>
+                    </Horizontal>
+                  </Variant>
+                </Horizontal>
+                <Horizontal margin="0" spacing="1" attach="left right" options="unifysizes">
+                  <Toggle name="followScale" height="24" title="跟随调式"
+                    tooltip="网格与琴键按当前参考音阶高亮提示（保留自由输入调外音）"
+                    sizelimits="76,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                  <Toggle name="rootMark" height="24" title="主音标记"
+                    tooltip="在左侧琴键边缘高亮参考音阶主音（独立于跟随调式）"
+                    sizelimits="76,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                  <Toggle name="outOfScaleAlert" height="24" title="调外音警示"
+                    tooltip="为超出参考音阶的 MIDI 音符标注醒目警示色（不限制输入）"
+                    sizelimits="84,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                  <Toggle name="scaleDegreesEnabled" height="24" title="琴键音级"
+                    tooltip="在左侧钢琴白键与黑键上标注调内首调音级（可在编辑选项切换数字/罗马数字）"
+                    sizelimits="72,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                </Horizontal>
+              </Vertical>
+              <View name="FsaRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
+            </Flexbox>
+          </using>
+
+          <Flexbox>
+            <Vertical margin="0" spacing="1" options="unifysizes">
+              <Label title="音高可见性" attach="left right" height="24" style="skin://hostapp/Engine/PanelGroupLabel" options="colorize"/>
+              <Horizontal margin="0" spacing="1" attach="left right" options="unifysizes">
+                <ToolButton name="MusicPitchScaleManager/pitchVisibility" height="24" value="0" title="全部" sizelimits="68,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="1" title="音阶内" sizelimits="68,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="2" title="已使用" sizelimits="68,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+              </Horizontal>
+            </Vertical>
+            <View name="FsaRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
+          </Flexbox>
+        </Horizontal>
+        <Space attach="left right"/>
+        <Toggle name=":://WindowManager/ScalePanel" size="0,6,28,15" tooltip="关闭" style="skin://hostapp/UUX/WindowCloseButton" attach="top right"/>
+      </Horizontal>
+    </Form>
+
+    <!-- ======================================================================== -->
+    <!-- 2. Note Editor 左侧检查器（低侵入复选框 + 参考来源选择，锁定音阶按需展开） -->
+    <!-- ======================================================================== -->
     <Form name="FsaMusicEditorInspectorContent" attach="left right vfit">
+      <Variant name="object://FenderScaleAssistant/langZh" attach="left right vfit">
+        <View name="FsaMusicEditorInspectorContentEn" attach="left right vfit"/>
+        <View name="FsaMusicEditorInspectorContentZh" attach="left right vfit"/>
+      </Variant>
+    </Form>
+
+    <Form name="FsaMusicEditorInspectorContentEn" attach="left right vfit">
       <Vertical margin="0" spacing="0" attach="left right vfit" options="unifysizes">
         <using controller="NoteLength">
           <Horizontal width="182" margin="0" spacing="0" attach="left right">
@@ -108,21 +406,39 @@
             </using>
             <Space height="4" attach="left right"/>
             <using controller="object://FenderScaleAssistant">
-              <define title="Scale Guide" param="followScale" tooltip="Follow scale on piano roll &amp; keyboard (off by default; chromatic mouse input stays free)" type="CheckBox">
+              <define title="Scale Guide" param="followScale" tooltip="Follow active reference scale on grid &amp; keyboard (chromatic mouse input stays free)" type="CheckBox">
                 <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
               </define>
-              <define title="Root Marker" param="rootMark" tooltip="Show root key left-edge marker when Scale Guide is enabled" type="CheckBox">
+              <define title="Root Marker" param="rootMark" tooltip="Show root key left-edge marker independently of Scale Guide" type="CheckBox">
                 <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
               </define>
-              <define title="Light Piano Roll" param="lightRoll" tooltip="Classic Cubase light piano roll grid" type="CheckBox">
+              <define title="Out-of-Scale" param="outOfScaleAlert" tooltip="Highlight MIDI notes outside the active reference scale" type="CheckBox">
                 <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
               </define>
+              <define title="Key Degrees" param="scaleDegreesEnabled" tooltip="Show movable-do scale degrees on piano keys (configure 1-7 or I-VII in Editing Options)" type="CheckBox">
+                <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+              </define>
+              <Horizontal width="182" attach="left right" margin="0" spacing="0">
+                <Space width="4"/>
+                <Label title="Source" width="56" height="25" style="skin://hostapp/Shared/LabelNorm"/>
+                <SelectBox name="scaleSource" tooltip="Reference scale source: Host Scale, Locked Scale, or Chord Track" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left right"/>
+              </Horizontal>
+              <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+              <Variant name="isCustomScaleMode" width="182" attach="left right vfit">
+                <Null/>
+                <Vertical width="182" margin="0" spacing="0" attach="left right vfit">
+                  <Horizontal width="182" attach="left right" margin="0" spacing="0">
+                    <SelectBox name="customRoot" tooltip="Locked Reference Root" width="50" height="25" style="skin://hostapp/Shared/SelectBoxNorm"/>
+                    <SelectBox name="customScale" tooltip="Locked Reference Scale" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left right"/>
+                  </Horizontal>
+                  <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+                </Vertical>
+              </Variant>
             </using>
           </Vertical>
         </Variant>
 
         <Space height="11" attach="left right"/>
-
         <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
 
         <using controller="Inspector">
@@ -158,6 +474,817 @@
       </Vertical>
     </Form>
 
+    <Form name="FsaMusicEditorInspectorContentZh" attach="left right vfit">
+      <Vertical margin="0" spacing="0" attach="left right vfit" options="unifysizes">
+        <using controller="NoteLength">
+          <Horizontal width="182" margin="0" spacing="0" attach="left right">
+            <Space width="4"/>
+            <Label title="长度" height="25" style="skin://hostapp/Shared/LabelNorm" attach="left right"/>
+            <Toggle name="followQuantize" width="25" height="25" tooltip="跟随量化" style="skin://hostapp/Shared/ButtonBoxNorm" icon="skin://hostapp/Shared/EditorQuantizeIcon" attach="right"/>
+          </Horizontal>
+          <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+          <Horizontal margin="0" spacing="0" width="182" attach="left right">
+            <SelectBox name="base" width="50" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left"/>
+            <SelectBox name="type" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left right"/>
+            <Toggle name="dotted" width="25" height="25" title="•" tooltip="附点" style="skin://hostapp/Shared/ButtonBoxNorm" attach="right"/>
+          </Horizontal>
+          <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+        </using>
+
+        <Variant name="drumMode" width="182" options="invert" attach="left right vfit">
+          <Vertical margin="0" spacing="0" attach="left right vfit">
+            <Label title="音阶" size="4,0,-1,25" style="skin://hostapp/Shared/LabelNorm"/>
+            <using controller="MusicalScale">
+              <Horizontal width="182" attach="left right" margin="0" spacing="0">
+                <SelectBox name="rootNote" tooltip="根音" width="50" height="25" style="skin://hostapp/Shared/SelectBoxNorm"/>
+                <using controller="Presets">
+                  <PopupBox name="PresetBrowser" height="25" options="nowheel" attach="left right">
+                    <ComboBox editname="presetName" options="fittext hidefocus" style="skin://hostapp/Shared/SelectBoxNorm" attach="all"/>
+                  </PopupBox>
+                </using>
+                <CheckBox name="snap" tooltip="吸附到音阶" style="skin://hostapp/Shared/CheckBoxNorm" width="25" height="25" options="hidefocus immediate" attach="right"/>
+              </Horizontal>
+            </using>
+            <Space height="4" attach="left right"/>
+            <using controller="object://FenderScaleAssistant">
+              <define title="跟随调式" param="followScale" tooltip="网格与琴键按当前参考音阶高亮提示（默认关闭，不吸附鼠标自由输入调外音）" type="CheckBox">
+                <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+              </define>
+              <define title="主音标记" param="rootMark" tooltip="在左侧钢琴琴键边缘高亮当前参考主音（独立于跟随调式）" type="CheckBox">
+                <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+              </define>
+              <define title="调外音警示" param="outOfScaleAlert" tooltip="将超出参考音阶的 MIDI 音符以醒目警示色标注（仍可自由输入）" type="CheckBox">
+                <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+              </define>
+              <define title="琴键音级" param="scaleDegreesEnabled" tooltip="在左侧钢琴白键与黑键上显示调内音级（可在选项→高级→编辑切换 1-7 或 I-VII）" type="CheckBox">
+                <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+              </define>
+              <Horizontal width="182" attach="left right" margin="0" spacing="0">
+                <Space width="4"/>
+                <Label title="参考来源" width="64" height="25" style="skin://hostapp/Shared/LabelNorm"/>
+                <SelectBox name="scaleSource" tooltip="选择视觉引导与调外音检测的参考来源：宿主调式 / 锁定独立音阶 / 跟随和弦轨" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left right"/>
+              </Horizontal>
+              <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+              <Variant name="isCustomScaleMode" width="182" attach="left right vfit">
+                <Null/>
+                <Vertical width="182" margin="0" spacing="0" attach="left right vfit">
+                  <Horizontal width="182" attach="left right" margin="0" spacing="0">
+                    <SelectBox name="customRoot" tooltip="锁定参考根音" width="50" height="25" style="skin://hostapp/Shared/SelectBoxNorm"/>
+                    <SelectBox name="customScale" tooltip="锁定参考音阶" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left right"/>
+                  </Horizontal>
+                  <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+                </Vertical>
+              </Variant>
+            </using>
+          </Vertical>
+        </Variant>
+
+        <Space height="11" attach="left right"/>
+        <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+
+        <using controller="Inspector">
+          <View name="skin://hostapp/Engine/NoteEventInspector" height="25" attach="left right fitsize"/>
+        </using>
+
+        <if controller="object://studioapp/Application" property="isChordTrackEnabled" value="1">
+          <Variant name="drumMode" attach="left right vfit">
+            <Vertical margin="0" spacing="0" attach="left right vfit">
+              <TriggerView style="skin://hostapp/Engine/TriggerInputChordDisplayStyle" attach="left right">
+                <using controller="://studioapp/DocumentManager/ActiveDocument/TrackList/InputChord/ChordSelector">
+                  <define title="输入和弦" param="chord" type="TextBox100Markup">
+                    <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                  </define>
+                </using>
+              </TriggerView>
+              <TriggerView style="skin://hostapp/Engine/TriggerEditorChordDisplayStyle" attach="left right">
+                <using controller="EditorChords">
+                  <Variant name="showCursorChord" attach="left right">
+                    <define title="选定和弦" param="selectionChord" type="TextBox100TrimRMarkup">
+                      <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                    </define>
+                    <define title="当前和弦" param="cursorChord" type="TextBox100TrimRMarkup">
+                      <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                    </define>
+                  </Variant>
+                </using>
+              </TriggerView>
+            </Vertical>
+            <Null/>
+          </Variant>
+        </if>
+      </Vertical>
+    </Form>
+
+    <!-- ======================================================================== -->
+    <!-- 3. 选项 -> 常规 -> 外观：在「乐谱」主题下方无缝新增「钢琴卷帘」主题预置 -->
+    <!-- ======================================================================== -->
+    <Form name="FsaColorSchemeOptionScore">
+      <Variant name="object://FenderScaleAssistant/langZh" attach="left right vfit">
+        <View name="FsaColorSchemeOptionScoreEn" attach="left right vfit"/>
+        <View name="FsaColorSchemeOptionScoreZh" attach="left right vfit"/>
+      </Variant>
+    </Form>
+
+    <Form name="FsaColorSchemeOptionScoreEn">
+      <Vertical margin="0" spacing="6" attach="left right">
+        <DialogGroup options="secondary" attach="left right">
+          <Horizontal margin="8" spacing="0" attach="left right">
+            <Space width="2"/>
+            <Label title="Score" width="80"/>
+            <Space attach="left right"/>
+            <RadioButton name="colorInversion" title="Dark" value="1" sizelimits="100,-1,-1,-1"/>
+            <RadioButton name="colorInversion" title="Light" value="0" sizelimits="100,-1,-1,-1"/>
+            <Space width="100"/>
+            <Space attach="left right"/>
+            <Space width="2"/>
+          </Horizontal>
+        </DialogGroup>
+
+        <using controller="object://FenderScaleAssistant">
+          <DialogGroup options="secondary" attach="left right">
+            <Horizontal margin="8" spacing="0" attach="left right">
+              <Space width="2"/>
+              <Label title="Piano Roll" width="80"/>
+              <Space attach="left right"/>
+              <RadioButton name="pianoRollTheme" title="Dark" value="0" sizelimits="64,-1,-1,-1"/>
+              <RadioButton name="pianoRollTheme" title="Cubase Light" value="1" sizelimits="106,-1,-1,-1"/>
+              <RadioButton name="pianoRollTheme" title="Warm Light" value="2" sizelimits="90,-1,-1,-1"/>
+              <RadioButton name="pianoRollTheme" title="Crisp Light" value="3" sizelimits="96,-1,-1,-1"/>
+              <Space attach="left right"/>
+              <Space width="2"/>
+            </Horizontal>
+          </DialogGroup>
+        </using>
+      </Vertical>
+    </Form>
+
+    <Form name="FsaColorSchemeOptionScoreZh">
+      <Vertical margin="0" spacing="6" attach="left right">
+        <DialogGroup options="secondary" attach="left right">
+          <Horizontal margin="8" spacing="0" attach="left right">
+            <Space width="2"/>
+            <Label title="乐谱" width="80"/>
+            <Space attach="left right"/>
+            <RadioButton name="colorInversion" title="深色" value="1" sizelimits="100,-1,-1,-1"/>
+            <RadioButton name="colorInversion" title="浅色" value="0" sizelimits="100,-1,-1,-1"/>
+            <Space width="100"/>
+            <Space attach="left right"/>
+            <Space width="2"/>
+          </Horizontal>
+        </DialogGroup>
+
+        <using controller="object://FenderScaleAssistant">
+          <DialogGroup options="secondary" attach="left right">
+            <Horizontal margin="8" spacing="0" attach="left right">
+              <Space width="2"/>
+              <Label title="钢琴卷帘" width="80"/>
+              <Space attach="left right"/>
+              <RadioButton name="pianoRollTheme" title="默认深色" value="0" sizelimits="76,-1,-1,-1"/>
+              <RadioButton name="pianoRollTheme" title="Cubase 浅灰" value="1" sizelimits="102,-1,-1,-1"/>
+              <RadioButton name="pianoRollTheme" title="护眼暖灰" value="2" sizelimits="84,-1,-1,-1"/>
+              <RadioButton name="pianoRollTheme" title="高对比浅色" value="3" sizelimits="94,-1,-1,-1"/>
+              <Space attach="left right"/>
+              <Space width="2"/>
+            </Horizontal>
+          </DialogGroup>
+        </using>
+      </Vertical>
+    </Form>
+
+    <!-- ======================================================================== -->
+    <!-- 4. 选项 -> 高级 -> 编辑：保留全部原生项，并新增「音阶助理与走带增强」设置 -->
+    <!-- ======================================================================== -->
+    <Form name="FsaEditingOptionsContent" attach="vfit left right">
+      <Variant name="object://FenderScaleAssistant/langZh" attach="vfit left right">
+        <View name="FsaEditingOptionsContentEn" attach="vfit left right"/>
+        <View name="FsaEditingOptionsContentZh" attach="vfit left right"/>
+      </Variant>
+    </Form>
+
+    <Form name="FsaEditingOptionsContentEn" attach="vfit left right">
+      <Vertical margin="0" options="unifysizes" attach="left right top">
+        <DialogGroup options="secondary" attach="left right top">
+          <Vertical>
+            <CheckBox name="Editing.crossCursorEnabled" title="Enable crosshair cursor for tools"/>
+            <CheckBox name="TimeEdit.Editing.locateInEmptySpace" title="Locate when clicked in empty space"/>
+            <CheckBox name="Engine.Editing.expandLayersAfterRecordingTakes" title="Expand layers after recording takes"/>
+            <CheckBox name="Engine.MediaTrack.followLayerName" title="Track / Channel names follow active layer"/>
+            <CheckBox name="Engine.Editing.trackColorFollowsFolder" title="Apply folder track color to content"/>
+            <CheckBox name="Engine.Editing.trackColorEnabled" title="Colorize track controls"/>
+            <CheckBox name="Engine.Song.autoColorTracks" title="Auto-colorize tracks and layers"/>
+            <CheckBox name="Engine.Editing.tracksShowChannelNumbers" title="Show channel numbers in tracks"/>
+            <CheckBox name="Engine.Editing.removeOverlaps" title="No overlap when editing events"/>
+          </Vertical>
+        </DialogGroup>
+
+        <DialogGroup title="Event Appearance" attach="left right top">
+          <Vertical>
+            <Space height="15"/>
+            <CheckBox name="Engine.EventTheme.showEventNames" title="Show event names"/>
+            <CheckBox name="Engine.MusicPartTheme.showInstrumentPartEnvelopes" title="Show envelopes on instrument parts"/>
+            <if controller="object://studioapp/Application" property="isChordTrackEnabled" value="1">
+              <CheckBox name="Engine.EventTheme.showChords" title="Show chords on events"/>
+            </if>
+            <CheckBox name="Engine.EventTheme.transparencyEnabled" title="Show grid on events"/>
+          </Vertical>
+        </DialogGroup>
+
+        <using controller="object://FenderScaleAssistant">
+          <DialogGroup title="Scale Assistant &amp; Transport" attach="left right top">
+            <Vertical spacing="4">
+              <Space height="15"/>
+              <CheckBox name="lockPlayheadBarOnTempo" title="Keep playhead on current bar when changing tempo (while stopped)"/>
+              <Horizontal margin="0" spacing="12" attach="left right">
+                <Label title="Piano Key Degree Format:" width="160"/>
+                <RadioButton name="scaleDegreeStyle" title="1 2 3 4 5 6 7" value="1" sizelimits="110,-1,-1,-1"/>
+                <RadioButton name="scaleDegreeStyle" title="I II III IV V VI VII" value="2" sizelimits="130,-1,-1,-1"/>
+                <Space attach="left right"/>
+              </Horizontal>
+              <Horizontal margin="0" spacing="12" attach="left right">
+                <Label title="Auto-Pin Plugin Windows:" width="160"/>
+                <RadioButton name="autoPinMode" title="Off" value="0" sizelimits="64,-1,-1,-1"/>
+                <RadioButton name="autoPinMode" title="Instruments Only" value="1" sizelimits="130,-1,-1,-1"/>
+                <RadioButton name="autoPinMode" title="Instruments &amp; FX" value="2" sizelimits="130,-1,-1,-1"/>
+                <Space attach="left right"/>
+              </Horizontal>
+            </Vertical>
+          </DialogGroup>
+        </using>
+      </Vertical>
+    </Form>
+
+    <Form name="FsaEditingOptionsContentZh" attach="vfit left right">
+      <Vertical margin="0" options="unifysizes" attach="left right top">
+        <DialogGroup options="secondary" attach="left right top">
+          <Vertical>
+            <CheckBox name="Editing.crossCursorEnabled" title="为鼠标工具启用十字光标"/>
+            <CheckBox name="TimeEdit.Editing.locateInEmptySpace" title="点击空白区域时定位"/>
+            <CheckBox name="Engine.Editing.expandLayersAfterRecordingTakes" title="录音后展开分层"/>
+            <CheckBox name="Engine.MediaTrack.followLayerName" title="轨道 / 通道名称跟随激活的分层"/>
+            <CheckBox name="Engine.Editing.trackColorFollowsFolder" title="将文件夹轨道颜色应用到文件夹内轨道"/>
+            <CheckBox name="Engine.Editing.trackColorEnabled" title="为轨道控件着色"/>
+            <CheckBox name="Engine.Song.autoColorTracks" title="自动为轨道和分层着色"/>
+            <CheckBox name="Engine.Editing.tracksShowChannelNumbers" title="在轨道中显示通道编号"/>
+            <CheckBox name="Engine.Editing.removeOverlaps" title="事件之间不可重叠"/>
+          </Vertical>
+        </DialogGroup>
+
+        <DialogGroup title="事件外观" attach="left right top">
+          <Vertical>
+            <Space height="15"/>
+            <CheckBox name="Engine.EventTheme.showEventNames" title="显示事件名称"/>
+            <CheckBox name="Engine.MusicPartTheme.showInstrumentPartEnvelopes" title="显示乐器片段的自动化曲线"/>
+            <if controller="object://studioapp/Application" property="isChordTrackEnabled" value="1">
+              <CheckBox name="Engine.EventTheme.showChords" title="显示事件上的和弦"/>
+            </if>
+            <CheckBox name="Engine.EventTheme.transparencyEnabled" title="显示事件上的网格"/>
+          </Vertical>
+        </DialogGroup>
+
+        <using controller="object://FenderScaleAssistant">
+          <DialogGroup title="音阶助理与走带增强" attach="left right top">
+            <Vertical spacing="4">
+              <Space height="15"/>
+              <CheckBox name="lockPlayheadBarOnTempo" title="调节速度时保持播放线停在当前小节（停止状态）"/>
+              <Horizontal margin="0" spacing="12" attach="left right">
+                <Label title="琴键音级标注格式：" width="130"/>
+                <RadioButton name="scaleDegreeStyle" title="数字 (1 2 3 4 5 6 7)" value="1" sizelimits="140,-1,-1,-1"/>
+                <RadioButton name="scaleDegreeStyle" title="罗马数字 (I II III IV V VI VII)" value="2" sizelimits="180,-1,-1,-1"/>
+                <Space attach="left right"/>
+              </Horizontal>
+              <Horizontal margin="0" spacing="12" attach="left right">
+                <Label title="插件默认独立窗口：" width="130"/>
+                <RadioButton name="autoPinMode" title="关闭" value="0" sizelimits="64,-1,-1,-1"/>
+                <RadioButton name="autoPinMode" title="仅乐器" value="1" sizelimits="84,-1,-1,-1"/>
+                <RadioButton name="autoPinMode" title="乐器与效果器" value="2" sizelimits="120,-1,-1,-1"/>
+                <Space attach="left right"/>
+              </Horizontal>
+            </Vertical>
+          </DialogGroup>
+        </using>
+      </Vertical>
+    </Form>
+
+    <!-- ======================================================================== -->
+    <!-- 5. 原生和弦选择器（Engine/ChordInspectorContent &amp; Engine/ChordSelector）： -->
+    <!--    拓展至 600x400，无缝融合 Cubase 风格 20 行可滚动列表 / 同心弧邻近 / 360° 真圆五度圈 -->
+    <!-- ======================================================================== -->
+    <Form name="FsaChordInspectorContent" size="0,0,600,400" sizelimits="600,400,600,400" attach="all">
+      <switch property="eventType">
+        <case value="ChordEvent">
+          <using controller="inspector">
+            <View name="FsaChordSelector" attach="all"/>
+          </using>
+        </case>
+        <case value="AudioChordEvent">
+          <using controller="inspector/ChordEvent">
+            <View name="FsaChordSelector" attach="all"/>
+          </using>
+        </case>
+        <default>
+          <Label title="No chord selected" size="10,0,170,24" style="skin://hostapp/Shared/LabelNorm"/>
+        </default>
+      </switch>
+    </Form>
+
+    <Form name="FsaChordSelector">
+      <using controller="ChordSelector">
+        <define headerHeight="53" bottomPanelHeight="108">
+          <!-- Layer 1: 宿主原生顶栏 + 239px 中部助手区（Tab 1..3）+ 100% 原始宿主底栏与蓝键 KeyboardView -->
+          <Vertical margin="0" spacing="0" width="600" height="400" attach="all">
+            <Horizontal spacing="0" margin="0" width="600" height="$headerHeight" attach="left right top">
+              <Variant name="object://FenderScaleAssistant/caIsAssistant" width="180" height="$headerHeight" attach="left">
+                <Space width="180" height="$headerHeight"/>
+                <View name="FsaChordRefBar" width="180" height="$headerHeight"/>
+              </Variant>
+              <View name="skin://hostapp/Engine/ChordSelectorHeader" attach="left right"/>
+            </Horizontal>
+
+            <Variant name="object://FenderScaleAssistant/caTab" width="600" height="239" attach="left right">
+              <Space width="600" height="239"/>
+              <View name="FsaChordProgressionsView" width="600" height="239"/>
+              <View name="FsaChordProximityView" width="600" height="239"/>
+              <View name="FsaChordCofView" width="600" height="239"/>
+            </Variant>
+
+            <!-- 100% 保留宿主原生 ChordSelectorBottomPanel（深色底条、原生 ✦ 按钮、蓝色高亮 KeyboardView） -->
+            <View name="skin://hostapp/Engine/ChordSelectorBottomPanel" width="600" height="$bottomPanelHeight" attach="left right bottom"/>
+          </Vertical>
+
+          <!-- Layer 2: 仅 Tab 0 叠加宿主原生 ChordSelectorPartsHorizontal（左侧五度半圆 + 性质/延伸音/低音） -->
+          <Variant name="object://FenderScaleAssistant/caIsAssistant" width="600" height="400" attach="all">
+            <View name="skin://hostapp/ChordSelectorPartsHorizontal" width="600" height="400" attach="all"/>
+            <Null/>
+          </Variant>
+
+          <!-- Layer 3: 精准悬浮在原生底栏空白 40px 工具条内（x=160..556, y=292..332），不遮挡半圆、原生 ✦ 与键盘 -->
+          <Vertical margin="0" spacing="0" width="600" height="400" attach="all">
+            <Space height="292"/>
+            <Horizontal margin="0" spacing="0" width="600" height="40" attach="left right">
+              <Space width="160" height="40"/>
+              <using controller="object://FenderScaleAssistant">
+                <Variant name="langZh" width="396" height="40">
+                  <Horizontal margin="0" spacing="0" width="396" height="40">
+                    <RadioButton name="caTab" value="0" title="Editor" tooltip="Native Chord Selector" style="ChordSelectorUnderlineButtonStyle" width="58" height="40" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caTab" value="1" title="List" tooltip="Scrollable Cubase-style Cadence, Common Notes &amp; Pop/Jazz List" style="ChordSelectorUnderlineButtonStyle" width="52" height="40" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caTab" value="2" title="Proximity" tooltip="Concentric Harmonic Proximity Radar" style="ChordSelectorUnderlineButtonStyle" width="78" height="40" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caTab" value="3" title="Circle of 5ths" tooltip="360° Dual-Ring Circle of Fifths" style="ChordSelectorUnderlineButtonStyle" width="96" height="40" sizelimits="none" options="immediate"/>
+                    <Space attach="left right"/>
+                    <Toggle name="caAutoNext" title="Auto→" tooltip="Step to next chord event after applying" style="ChordSelectorUnderlineButtonStyle" width="60" height="40" sizelimits="none" options="immediate"/>
+                  </Horizontal>
+                  <Horizontal margin="0" spacing="0" width="396" height="40">
+                    <RadioButton name="caTab" value="0" title="编辑" tooltip="原生和弦选择器" style="ChordSelectorUnderlineButtonStyle" width="56" height="40" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caTab" value="1" title="列表" tooltip="可滚动 Cubase 风格终止式 / 共同音 / 流行爵士列表" style="ChordSelectorUnderlineButtonStyle" width="56" height="40" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caTab" value="2" title="邻近" tooltip="同心弧和声距离与复杂度雷达" style="ChordSelectorUnderlineButtonStyle" width="56" height="40" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caTab" value="3" title="五度圈" tooltip="360° 双环五度循环与调内和弦速选" style="ChordSelectorUnderlineButtonStyle" width="68" height="40" sizelimits="none" options="immediate"/>
+                    <Space attach="left right"/>
+                    <Toggle name="caAutoNext" title="自动→" tooltip="写入和弦后自动跳至下一个和弦事件" style="ChordSelectorUnderlineButtonStyle" width="64" height="40" sizelimits="none" options="immediate"/>
+                  </Horizontal>
+                </Variant>
+              </using>
+              <Space width="44" height="40"/>
+            </Horizontal>
+            <Space height="68"/>
+          </Vertical>
+        </define>
+      </using>
+    </Form>
+
+    <!-- 顶栏左侧参考原点控制条（仅在 Tab 1..3 显示，显式使用 @Main.LabelColorPrimary 避免暗色文字） -->
+    <Form name="FsaChordRefBar" width="180" height="53">
+      <Variant name="object://FenderScaleAssistant/langZh" width="180" height="53">
+        <View name="FsaChordRefBarEn" width="180" height="53"/>
+        <View name="FsaChordRefBarZh" width="180" height="53"/>
+      </Variant>
+    </Form>
+
+    <Form name="FsaChordRefBarEn" width="180" height="53">
+      <using controller="object://FenderScaleAssistant">
+        <Horizontal margin="8,10,4,10" spacing="0" width="180" height="53">
+          <ImageView style="ButtonGroupBackground" width="168" height="33">
+            <Horizontal margin="2,1,2,1" spacing="0" width="164" height="31">
+              <TextBox name="caRefLabel" options="transparent scaletext" style="FsaRefBadgeLabel" width="56" height="31" sizelimits="none"/>
+              <RadioButton name="caRefMinor" value="0" title="Maj" tooltip="Major Context" style="ChordSelectorButtonStyle" width="32" height="31" sizelimits="none" options="immediate"/>
+              <RadioButton name="caRefMinor" value="1" title="Min" tooltip="Minor Context" style="ChordSelectorButtonStyle" width="32" height="31" sizelimits="none" options="immediate"/>
+              <Button name="caSyncRef" title="Origin" tooltip="Use selected chord as Origin" style="ChordSelectorButtonStyle" width="44" height="31" sizelimits="none" options="immediate"/>
+            </Horizontal>
+          </ImageView>
+        </Horizontal>
+      </using>
+    </Form>
+
+    <Form name="FsaChordRefBarZh" width="180" height="53">
+      <using controller="object://FenderScaleAssistant">
+        <Horizontal margin="8,10,4,10" spacing="0" width="180" height="53">
+          <ImageView style="ButtonGroupBackground" width="168" height="33">
+            <Horizontal margin="2,1,2,1" spacing="0" width="164" height="31">
+              <TextBox name="caRefLabel" options="transparent scaletext" style="FsaRefBadgeLabel" width="58" height="31" sizelimits="none"/>
+              <RadioButton name="caRefMinor" value="0" title="大" tooltip="大调环境" style="ChordSelectorButtonStyle" width="30" height="31" sizelimits="none" options="immediate"/>
+              <RadioButton name="caRefMinor" value="1" title="小" tooltip="小调环境" style="ChordSelectorButtonStyle" width="30" height="31" sizelimits="none" options="immediate"/>
+              <Button name="caSyncRef" title="原点" tooltip="将当前选中的和弦设为参考原点" style="ChordSelectorButtonStyle" width="46" height="31" sizelimits="none" options="immediate"/>
+            </Horizontal>
+          </ImageView>
+        </Horizontal>
+      </using>
+    </Form>
+
+    <!-- Tab 1：Cubase 风格紧凑可滚动列表（20 条单行建议，左侧绿/金/琥珀亲密度条 + 完整公式 + 功能说明） -->
+    <Form name="FsaChordProgressionsView" width="600" height="239">
+      <using controller="object://FenderScaleAssistant">
+        <Vertical margin="10,3,10,4" spacing="5" width="600" height="239">
+          <Variant name="langZh" width="580" height="32">
+            <Horizontal margin="0" spacing="6" width="580" height="32">
+              <ImageView style="ButtonGroupBackground" width="194" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="190" height="30">
+                  <RadioButton name="caAlgo" value="0" title="Cadence" style="ChordSelectorButtonStyle" width="66" height="30" sizelimits="none" options="immediate"/>
+                  <RadioButton name="caAlgo" value="1" title="Common" style="ChordSelectorButtonStyle" width="66" height="30" sizelimits="none" options="immediate"/>
+                  <RadioButton name="caAlgo" value="2" title="Pop/Jazz" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
+                </Horizontal>
+              </ImageView>
+              <Variant name="caIsCadence" width="234" height="32">
+                <Space width="234" height="32"/>
+                <ImageView style="ButtonGroupBackground" width="234" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="230" height="30">
+                    <RadioButton name="caCadenceType" value="0" title="Full" style="ChordSelectorButtonStyle" width="54" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCadenceType" value="1" title="Plagal" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCadenceType" value="2" title="Half" style="ChordSelectorButtonStyle" width="54" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCadenceType" value="3" title="Blues" style="ChordSelectorButtonStyle" width="64" height="30" sizelimits="none" options="immediate"/>
+                  </Horizontal>
+                </ImageView>
+              </Variant>
+              <Space attach="left right"/>
+              <ImageView style="ButtonGroupBackground" width="118" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="114" height="30">
+                  <RadioButton name="caComplexity" value="0" title="Basic" tooltip="Simple Diatonic" style="ChordSelectorButtonStyle" width="57" height="30" sizelimits="none" options="immediate"/>
+                  <RadioButton name="caComplexity" value="1" title="Rich" tooltip="Jazz / Extended" style="ChordSelectorButtonStyle" width="57" height="30" sizelimits="none" options="immediate"/>
+                </Horizontal>
+              </ImageView>
+            </Horizontal>
+
+            <Horizontal margin="0" spacing="6" width="580" height="32">
+              <ImageView style="ButtonGroupBackground" width="194" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="190" height="30">
+                  <RadioButton name="caAlgo" value="0" title="终止式" style="ChordSelectorButtonStyle" width="62" height="30" sizelimits="none" options="immediate"/>
+                  <RadioButton name="caAlgo" value="1" title="共同音" style="ChordSelectorButtonStyle" width="62" height="30" sizelimits="none" options="immediate"/>
+                  <RadioButton name="caAlgo" value="2" title="流行爵士" style="ChordSelectorButtonStyle" width="66" height="30" sizelimits="none" options="immediate"/>
+                </Horizontal>
+              </ImageView>
+              <Variant name="caIsCadence" width="234" height="32">
+                <Space width="234" height="32"/>
+                <ImageView style="ButtonGroupBackground" width="234" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="230" height="30">
+                    <RadioButton name="caCadenceType" value="0" title="全终止" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCadenceType" value="1" title="变格" style="ChordSelectorButtonStyle" width="50" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCadenceType" value="2" title="半终止" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCadenceType" value="3" title="布鲁斯" style="ChordSelectorButtonStyle" width="64" height="30" sizelimits="none" options="immediate"/>
+                  </Horizontal>
+                </ImageView>
+              </Variant>
+              <Space attach="left right"/>
+              <ImageView style="ButtonGroupBackground" width="112" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="108" height="30">
+                  <RadioButton name="caComplexity" value="0" title="自然" tooltip="复杂度：自然顺阶" style="ChordSelectorButtonStyle" width="54" height="30" sizelimits="none" options="immediate"/>
+                  <RadioButton name="caComplexity" value="1" title="丰富" tooltip="复杂度：七/九/爵士色彩" style="ChordSelectorButtonStyle" width="54" height="30" sizelimits="none" options="immediate"/>
+                </Horizontal>
+              </ImageView>
+            </Horizontal>
+          </Variant>
+
+          <ImageView style="ButtonGroupBackground" width="580" height="195">
+            <ScrollView name="caProgScroll" size="4,4,572,187" options="autohidev small transparent noscreenscroll mousescroll">
+              <Target name="FsaChordProgListItems" width="556"/>
+            </ScrollView>
+          </ImageView>
+        </Vertical>
+      </using>
+    </Form>
+
+    <Form name="FsaChordProgListItems" width="556" height="480">
+      <using controller="object://FenderScaleAssistant">
+        <Vertical margin="0" spacing="0" width="556" height="480">
+          <Button name="caProgBtn0" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord0" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula0" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole0" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn1" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord1" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula1" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole1" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn2" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord2" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula2" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole2" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn3" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord3" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula3" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole3" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn4" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord4" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula4" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole4" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn5" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord5" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula5" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole5" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn6" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord6" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula6" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole6" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn7" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord7" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula7" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole7" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn8" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord8" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula8" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole8" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn9" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord9" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula9" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole9" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn10" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord10" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula10" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole10" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn11" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord11" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula11" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole11" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn12" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord12" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula12" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole12" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn13" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord13" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula13" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole13" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn14" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord14" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula14" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole14" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn15" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord15" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula15" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole15" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn16" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord16" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula16" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole16" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn17" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord17" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula17" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole17" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn18" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord18" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula18" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole18" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+          <Button name="caProgBtn19" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
+            <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
+            <TextBox name="caProgChord19" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
+            <TextBox name="caProgFormula19" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
+            <TextBox name="caProgRole19" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+          </Button>
+        </Vertical>
+      </using>
+    </Form>
+
+    <!-- Tab 2：Cubase 风格同心弧和声邻近雷达（内圈 6 顺阶核心 + 中圈 8 拓展副属 + 外圈 9 借用色彩 + 底部原点） -->
+    <Form name="FsaChordProximityView" width="600" height="239">
+      <using controller="object://FenderScaleAssistant">
+        <Vertical margin="10,2,10,4" spacing="5" width="600" height="239">
+          <Variant name="langZh" width="580" height="32">
+            <Horizontal margin="0" spacing="10" width="580" height="32">
+              <ImageView style="ButtonGroupBackground" width="124" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="120" height="30">
+                  <RadioButton name="caComplexity" value="0" title="Basic" tooltip="Simple Triads" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate"/>
+                  <RadioButton name="caComplexity" value="1" title="Rich" tooltip="7th / 9th Extensions" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate"/>
+                </Horizontal>
+              </ImageView>
+              <Label title="Inner: Diatonic Core  ·  Mid: Extensions &amp; Secondary  ·  Outer: Borrowed &amp; Modal Color" height="32" style="FsaSubHintLabel" attach="left right"/>
+            </Horizontal>
+
+            <Horizontal margin="0" spacing="10" width="580" height="32">
+              <ImageView style="ButtonGroupBackground" width="118" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="114" height="30">
+                  <RadioButton name="caComplexity" value="0" title="自然" tooltip="自然三和弦" style="ChordSelectorButtonStyle" width="57" height="30" sizelimits="none" options="immediate"/>
+                  <RadioButton name="caComplexity" value="1" title="丰富" tooltip="七/九和弦与爵士色彩" style="ChordSelectorButtonStyle" width="57" height="30" sizelimits="none" options="immediate"/>
+                </Horizontal>
+              </ImageView>
+              <Label title="内圈：顺阶核心  ·  中圈：七和弦与副属离调  ·  外圈：借用色彩与平行调式" height="32" style="FsaSubHintLabel" attach="left right"/>
+            </Horizontal>
+          </Variant>
+
+          <ImageView style="FsaProxRadarStyle" width="580" height="196">
+            <Button name="caProxBtn0" style="FsaCompactButtonStyle" size="152,163,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt0" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn1" style="FsaCompactButtonStyle" size="182,133,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt1" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn2" style="FsaCompactButtonStyle" size="235,115,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt2" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn3" style="FsaCompactButtonStyle" size="297,115,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt3" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn4" style="FsaCompactButtonStyle" size="350,133,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt4" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn5" style="FsaCompactButtonStyle" size="380,163,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt5" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn6" style="FsaCompactButtonStyle" size="70,156,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt6" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn7" style="FsaCompactButtonStyle" size="99,114,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt7" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn8" style="FsaCompactButtonStyle" size="154,81,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt8" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn9" style="FsaCompactButtonStyle" size="225,63,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt9" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn10" style="FsaCompactButtonStyle" size="303,63,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt10" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn11" style="FsaCompactButtonStyle" size="374,81,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt11" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn12" style="FsaCompactButtonStyle" size="429,114,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt12" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn13" style="FsaCompactButtonStyle" size="458,156,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt13" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn14" style="FsaCompactButtonStyle" size="7,153,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt14" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn15" style="FsaCompactButtonStyle" size="37,97,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt15" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn16" style="FsaCompactButtonStyle" size="95,51,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt16" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn17" style="FsaCompactButtonStyle" size="174,21,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt17" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn18" style="FsaCompactButtonStyle" size="264,11,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt18" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn19" style="FsaCompactButtonStyle" size="354,21,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt19" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn20" style="FsaCompactButtonStyle" size="433,51,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt20" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn21" style="FsaCompactButtonStyle" size="491,97,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt21" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <Button name="caProxBtn22" style="FsaCompactButtonStyle" size="521,153,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt22" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
+            <ImageView style="ButtonGroupBackground" size="246,162,88,26">
+              <Button name="caSyncRef" style="FsaCompactButtonStyle" size="0,0,88,26" sizelimits="none" options="immediate" tooltip="原点和弦（点击同步当前选中和弦）">
+                <TextBox name="caRefLabel" options="transparent scaletext" style="FsaRefBadgeLabel" size="0,0,88,26" sizelimits="none"/>
+              </Button>
+            </ImageView>
+          </ImageView>
+        </Vertical>
+      </using>
+    </Form>
+
+    <!-- Tab 3：Cubase 风格 360° 真圆双环五度圈（左侧 236x236 真圆 24 和弦 + 右侧声部变形 / 旋转 / 7 顺阶和弦速选） -->
+    <Form name="FsaChordCofView" width="600" height="239">
+      <using controller="object://FenderScaleAssistant">
+        <Horizontal margin="12,1,12,2" spacing="14" width="600" height="239">
+          <ImageView style="FsaCofWheelStyle" width="236" height="236">
+            <Button name="caCofMajBtn0" style="FsaCompactButtonStyle" size="101,10,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt0" options="transparent scaletext" style="FsaWheelTonicLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn1" style="FsaCompactButtonStyle" size="150,23,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt1" options="transparent scaletext" style="FsaWheelMajCoreLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn2" style="FsaCompactButtonStyle" size="187,59,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt2" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn3" style="FsaCompactButtonStyle" size="200,108,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt3" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn4" style="FsaCompactButtonStyle" size="187,158,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt4" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn5" style="FsaCompactButtonStyle" size="150,194,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt5" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn6" style="FsaCompactButtonStyle" size="101,208,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt6" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn7" style="FsaCompactButtonStyle" size="52,194,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt7" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn8" style="FsaCompactButtonStyle" size="15,158,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt8" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn9" style="FsaCompactButtonStyle" size="2,109,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt9" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn10" style="FsaCompactButtonStyle" size="15,59,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt10" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn11" style="FsaCompactButtonStyle" size="51,23,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt11" options="transparent scaletext" style="FsaWheelMajCoreLabel" size="0,0,34,19" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn0" style="FsaCompactButtonStyle" size="104,52,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt0" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn1" style="FsaCompactButtonStyle" size="133,59,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt1" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn2" style="FsaCompactButtonStyle" size="154,80,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt2" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn3" style="FsaCompactButtonStyle" size="162,110,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt3" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn4" style="FsaCompactButtonStyle" size="154,138,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt4" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn5" style="FsaCompactButtonStyle" size="133,160,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt5" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn6" style="FsaCompactButtonStyle" size="104,168,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt6" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn7" style="FsaCompactButtonStyle" size="75,160,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt7" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn8" style="FsaCompactButtonStyle" size="54,138,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt8" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn9" style="FsaCompactButtonStyle" size="46,110,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt9" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn10" style="FsaCompactButtonStyle" size="54,80,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt10" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn11" style="FsaCompactButtonStyle" size="75,59,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt11" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,28,17" sizelimits="none"/></Button>
+            <Button name="caSyncRef" style="FsaCompactButtonStyle" size="84,96,68,44" sizelimits="none" options="immediate" tooltip="同步当前选中和弦为 12 点主调">
+              <TextBox name="caCofHubTxt" options="transparent scaletext" style="FsaCofHubLabel" size="0,0,68,44" sizelimits="none"/>
+            </Button>
+          </ImageView>
+
+          <Vertical margin="0,4,0,4" spacing="8" width="326" height="236">
+            <!-- Row 1: 声部变形 + 五度圈旋转 -->
+            <Horizontal margin="0" spacing="6" width="326" height="32">
+              <Variant name="langZh" width="236" height="32">
+                <ImageView style="ButtonGroupBackground" width="236" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="232" height="30">
+                    <RadioButton name="caCofVoice" value="0" title="Triad" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="1" title="7th" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="2" title="9th" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="3" title="Sus" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
+                  </Horizontal>
+                </ImageView>
+                <ImageView style="ButtonGroupBackground" width="236" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="232" height="30">
+                    <RadioButton name="caCofVoice" value="0" title="三和弦" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="1" title="七和弦" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="2" title="九和弦" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="3" title="挂留" style="ChordSelectorButtonStyle" width="54" height="30" sizelimits="none" options="immediate"/>
+                  </Horizontal>
+                </ImageView>
+              </Variant>
+
+              <ImageView style="ButtonGroupBackground" width="84" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="80" height="30">
+                  <Button name="caCofPrev" title="◄" tooltip="逆时针旋转五度（降号方向）" style="ChordSelectorButtonStyle" width="40" height="30" sizelimits="none" options="immediate"/>
+                  <Button name="caCofNext" title="►" tooltip="顺时针旋转五度（升号方向）" style="ChordSelectorButtonStyle" width="40" height="30" sizelimits="none" options="immediate"/>
+                </Horizontal>
+              </ImageView>
+            </Horizontal>
+
+            <!-- Row 2: 调内顺阶和弦标题 -->
+            <Variant name="langZh" width="326" height="18">
+              <Label title="Diatonic Scale Chords in Active Key (I – vii°)" width="326" height="18" style="FsaSubHintLabel"/>
+              <Label title="当前 12 点主调顺阶七和弦 / 三和弦速选（I – vii°）" width="326" height="18" style="FsaSubHintLabel"/>
+            </Variant>
+
+            <!-- Row 3: I, ii, iii, IV -->
+            <ImageView style="ButtonGroupBackground" width="326" height="50">
+              <Horizontal margin="3,2,3,2" spacing="0" width="320" height="46">
+                <Button name="caCofDiaBtn0" style="FsaCompactButtonStyle" width="80" height="46" sizelimits="none" options="immediate">
+                  <Vertical margin="0,4,0,4" spacing="0" width="80" height="38">
+                    <TextBox name="caCofDiaTxt0" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="80" height="22" sizelimits="none"/>
+                    <Label title="I" style="FsaCofDiaDegLabel" width="80" height="14"/>
+                  </Vertical>
+                </Button>
+                <Button name="caCofDiaBtn1" style="FsaCompactButtonStyle" width="80" height="46" sizelimits="none" options="immediate">
+                  <Vertical margin="0,4,0,4" spacing="0" width="80" height="38">
+                    <TextBox name="caCofDiaTxt1" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="80" height="22" sizelimits="none"/>
+                    <Label title="ii" style="FsaCofDiaDegLabel" width="80" height="14"/>
+                  </Vertical>
+                </Button>
+                <Button name="caCofDiaBtn2" style="FsaCompactButtonStyle" width="80" height="46" sizelimits="none" options="immediate">
+                  <Vertical margin="0,4,0,4" spacing="0" width="80" height="38">
+                    <TextBox name="caCofDiaTxt2" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="80" height="22" sizelimits="none"/>
+                    <Label title="iii" style="FsaCofDiaDegLabel" width="80" height="14"/>
+                  </Vertical>
+                </Button>
+                <Button name="caCofDiaBtn3" style="FsaCompactButtonStyle" width="80" height="46" sizelimits="none" options="immediate">
+                  <Vertical margin="0,4,0,4" spacing="0" width="80" height="38">
+                    <TextBox name="caCofDiaTxt3" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="80" height="22" sizelimits="none"/>
+                    <Label title="IV" style="FsaCofDiaDegLabel" width="80" height="14"/>
+                  </Vertical>
+                </Button>
+              </Horizontal>
+            </ImageView>
+
+            <!-- Row 4: V, vi, vii° -->
+            <ImageView style="ButtonGroupBackground" width="326" height="50">
+              <Horizontal margin="4,2,4,2" spacing="0" width="318" height="46">
+                <Button name="caCofDiaBtn4" style="FsaCompactButtonStyle" width="106" height="46" sizelimits="none" options="immediate">
+                  <Vertical margin="0,4,0,4" spacing="0" width="106" height="38">
+                    <TextBox name="caCofDiaTxt4" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="106" height="22" sizelimits="none"/>
+                    <Label title="V" style="FsaCofDiaDegLabel" width="106" height="14"/>
+                  </Vertical>
+                </Button>
+                <Button name="caCofDiaBtn5" style="FsaCompactButtonStyle" width="106" height="46" sizelimits="none" options="immediate">
+                  <Vertical margin="0,4,0,4" spacing="0" width="106" height="38">
+                    <TextBox name="caCofDiaTxt5" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="106" height="22" sizelimits="none"/>
+                    <Label title="vi" style="FsaCofDiaDegLabel" width="106" height="14"/>
+                  </Vertical>
+                </Button>
+                <Button name="caCofDiaBtn6" style="FsaCompactButtonStyle" width="106" height="46" sizelimits="none" options="immediate">
+                  <Vertical margin="0,4,0,4" spacing="0" width="106" height="38">
+                    <TextBox name="caCofDiaTxt6" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="106" height="22" sizelimits="none"/>
+                    <Label title="vii°" style="FsaCofDiaDegLabel" width="106" height="14"/>
+                  </Vertical>
+                </Button>
+              </Horizontal>
+            </ImageView>
+
+            <!-- Row 5: 简明交互提示 -->
+            <Variant name="langZh" width="326" height="38">
+              <Vertical margin="0" spacing="2" width="326" height="38">
+                <Label title="Outer ring: 12 Major keys  ·  Inner ring: 12 relative Minor keys" width="326" height="16" style="FsaSubHintLabel"/>
+                <Label title="Blue wedge = active key core (IV-I-V / ii-vi-iii) · Click hub to sync" width="326" height="16" style="FsaSubHintLabel"/>
+              </Vertical>
+              <Vertical margin="0" spacing="2" width="326" height="38">
+                <Label title="外圈：12 大调和弦  ·  内圈：12 关系小调和弦（点击即写入）" width="326" height="16" style="FsaSubHintLabel"/>
+                <Label title="蓝色扇区为当前调内 6 核心和弦 · 点击圆心同步当前和弦为主调" width="326" height="16" style="FsaSubHintLabel"/>
+              </Vertical>
+            </Variant>
+          </Vertical>
+        </Horizontal>
+      </using>
+    </Form>
     <Form name="FsaRoundedCornersMask">
       <Flexbox flex.direction="row" flex.justify="spacebetween" attach="all">
         <ImageView style="skin://hostapp/Shared/PanelButtonMaskL" width="10" attach="top bottom"/>

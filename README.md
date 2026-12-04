@@ -9,6 +9,8 @@
 - [参考项目、固定提交与源码位置](research/references.md)
 - [Windows 实测、状态差分与原生键图对照](research/runtime-analysis.md)
 - [原生琴键与背景行 Hook 验证](research/hook-validation.md)
+- [后续开发计划与逆向设计备忘](research/roadmap.md)
+- [开发规范与踩坑记录（维护手册）](research/dev-guide.md)
 
 ## 原生音阶助理实现
 
@@ -16,12 +18,22 @@
 
 静态反汇编确认，Studio Pro 8.2.0 Build 114903 的背景行绘制（`0x10D2650`）与琴键绘制（`0x111EB10`）均从 `PitchScaleModel + 0xF8` 读取音阶对象（`+0x38` 主音、`+0x3C` 12 位音阶掩码、`+0x40` `snap` 标志、`+0x41` `In Scale` 折叠标志）：
 
-- **默认关闭、按需开关**：`Scale Guide` 与 `Light Piano Roll` 均默认关闭（保留 Studio Pro 原生排布与深色主题，不打扰习惯原生半音排布的用户）。在 Note Editor 左侧检查器 `Scale` 下方提供原生复选框（`Scale Guide` / `Root Marker` / `Light Piano Roll`），顶部 **Scale 面板** 提供同步的原生 `<Toggle>` 开关，并支持菜单与自定义快捷键。
-- **背景网格跟随调式**：`native/src/scale_hooks.cpp` 通过内联 Hook 拦截 `0x10D2650`。当 `Scale Guide` 开启且宿主处于 `All` + `Snap Off` 时，仅在本次同步绘制期间将 `PitchScaleModel + 0xF8` 指向栈上的影子拷贝（`snap = 1`），绘制结束即刻恢复原指针。宿主原生网格渲染会自动将调内音行高亮、调外音行压暗，并将八度分隔线移至主音。
-- **琴键音阶与主音提示**：同步拦截 `0x111EB10`，在绘制期间同样提供 `snap = 1` 的栈上影子音阶对象，让左侧钢琴琴键绘制原生蓝色调内音阶标记条，并可独立开关主音左侧高亮条（`KeyboardRenderer + 0xF7`）。
-- **旧版 Cubase 风格浅色钢琴卷帘**：同步拦截 `MusicTimeLine::drawBackground`（`0x10BC280`）与 `TimeLineView::drawVerticalGrid`（`0x10E12A0`，按运行时捕获的 `MusicTimeLine` vtable 严格过滤，不影响编曲视图与力度轨）。开启 `Light Piano Roll` 后，在同步绘制期间将 52 字节调色板替换为 Cubase 风格柔和浅灰/白行底色（`#E6E6E6` / `#CECECE`）、清晰水平音高/八度分隔线与半透明黑垂直细分/拍/小节线；关闭即刻恢复原生深色主题。
+- **默认关闭、按需开关与中英本地化统一**：`跟随调式`、`主音标记`、`调外音警示`、`琴键音级` 与浅色钢琴卷帘均默认关闭（保留 Studio Pro 原生排布与深色主题）。所有 Overlay 界面自动跟随 Studio Pro 界面语言（简体中文 / 英文），复用了宿主官方中文词条消除中英混排。
+- **背景网格与琴键跟随参考音阶**：`native/src/scale_hooks.cpp` 拦截 `0x10D2650` 与 `0x111EB10`，仅在同步绘制期间将 `PitchScaleModel + 0xF8` 指向栈上的影子拷贝（`snap = 1`），绘制结束即刻恢复原指针。支持三种参考音阶来源：**宿主调式**、**锁定独立音阶**（12 根音 × 16 种常用调式，不改写宿主工程调号）以及 **跟随和弦轨**（拦截 `EditorChords::updateShowCursorChord` `0x105BBF0` 实时解析当前光标和弦并映射推荐调式）。
+- **独立主音标记与琴键首调音级**：`主音标记`（`KeyboardRenderer + 0xF7`）可独立于 `跟随调式` 开关；开启 **琴键音级** 后在 `DetourDrawKeyboard` 尾部调用宿主原生 `getKeyRect` 与 `drawKeyLabel`（`0x111DD70`）为白键与黑键绘制调内音级（支持 **数字 `1 2 3 4 5 6 7`** 与 **罗马数字 `I II III IV V VI VII`** 两种格式，并自动避让 `C1..C8` 标号）。
+- **调外音视觉警示（保持自由输入）**：拦截 `MusicEventRenderer::computeNoteColors`（`0x10F1010`，按 `MusicEventRenderer` vtable `0x18A2D80` 严格过滤，不影响鼓编辑器）。在保持 `Snap to Scale = Off` 的前提下，调内音保留宿主原生力度/事件/音高着色，调外音自动叠加高辨识度暖红警示色与边框（适配深浅主题、选中态与静音态）。
+- **钢琴卷帘浅色主题预置（位于「选项 → 常规 → 外观」）**：拦截 `MusicTimeLine::drawBackground`（`0x10BC280`）、`TimeLineView::drawVerticalGrid`（`0x10E12A0`）与 `TimeLineView::updateCursorColor`（`0x1045D20`），提供 **默认深色 / Cubase 浅灰 / 护眼暖灰 / 高对比浅色** 四档预设，浅色模式下同步切换深炭黑播放线与深色小节线。
+- **变速保持播放线小节位置与插件自动图钉（位于「选项 → 高级 → 编辑」）**：
+  - 拦截 `Transport::paramChanged`（`0xD47690`）的 `tempo (0x7E)` 与 `tapTempo (0x7F)` 分支，停止状态变速前后按 `format = 2`（音乐拍子）锚定并还原播放线位置（播放中不干预以防跳音）。
+  - 拦截 `PlugInEditorController::createEditorView`（`0x0CD00C0`）并配合工程恢复（`0x091C7C0`）与选轨跟随（`0x091E8A0`）守卫，顺应宿主 `cclgui.dll` 原生 `PopupFrameItem::setPinned`（`0x25FA10`）机制，提供 **关闭 / 仅乐器 / 乐器与效果器** 三档默认独立窗口开关，支持多音源并排对比且保留手动取消图钉能力。
+- **原生和弦选择器拓展（直接融合进和弦轨 `Engine/ChordInspectorContent` & `Engine/ChordSelector`）**：
+  - 不另建割裂的外部浮窗，100% 复用 Studio Pro 原生 CCL 控件、样式体系、实时键盘预览与原生和弦试听，将原生「和弦选择器」扩展至 `600×400`，在底部工具栏无缝新增 **编辑 / 列表 / 邻近 / 五度圈** 四个下划线风格原生标签与 **自动→** 开关：
+  - **编辑**：保留 Studio Pro 原生五度半圆根音盘、和弦类型、延伸音、低音与原生 AI 推荐（`✦`）。
+  - **列表**：Cubase 风格 20 行紧凑可滚动列表（`<ScrollView>`，支持滚轮上下滑动），提供 **跨 24 调终止式（全 / 变格 / 半终止 / 布鲁斯）**、**精确共同音（含共同音列表与半音声部移动距离）** 与 **流行爵士** 三套算法及 **自然 / 丰富** 复杂度切换；开启 **自动→** 后写入即自动步进至下一个和弦事件。
+  - **邻近**：三层同心椭圆弧和声雷达（23 枚节点从底部原点向外辐射：内圈 6 顺阶核心 / 中圈 8 七和弦与延留 / 外圈 9 平行借用与副属色彩）。
+  - **五度圈**：360° 真圆双环五度循环（外圈 12 大调 / 内圈 12 关系小调，顶部三扇区高亮当前调 6 核心和弦），右侧配套声部变形（三和弦 / 七和弦 / 九和弦 / 挂留）、`◄`/`►` 旋转与 `I–vii°` 顺阶 7 和弦速选。
 - **无吸附鼠标输入调外音阶**：宿主原始 `MusicalScale` 对象全程不被改写，`Snap to Scale` 始终保持关闭，鼠标画笔点画、拖拽、微调、撤销、录音与播放均保持原生半音自由输入；主动勾选原生 `Snap to Scale` 时仍按原生逻辑吸附。
-- **版本门控与安全卸载**：加载时校验宿主 `StringFileInfo\FileVersion == 8.2.0.114903` 及 6 处精确字节签名，不匹配则自动保持禁用；退出时恢复全部原始字节并停止监听线程。
+- **字节码驱动激活与安全降级**：加载时不再硬性拦截宿主版本号，而是以 `8.2.0.114903` 为基线快速路径，遇到其他宿主小版本时自动在 `Studio Pro.exe` 与 `cclgui.dll` 的 `.text` 段执行**全局唯一掩码字节码（AOB）扫描**，并动态解析 `MusicTimeLine` / `MusicEventTheme` 虚表与 `WindowManager` / `PopupFrameItem`（零硬编码数据 RVA）。7 个功能组各自独立校验、独立激活——任意字节码不匹配或存在歧义的功能组均直接跳过不注入；退出时恢复全部原始字节并停止监听线程。
 
 ### 目录结构
 
@@ -32,7 +44,7 @@
 
 ### 安装与使用
 
-> **适用版本**：Windows x64 版 **Fender Studio Pro 8.2.0 Build 114903**。若宿主版本或内存签名不匹配，扩展会自动保持禁用，不会改写宿主代码。
+> **适用版本**：基线实测于 Windows x64 **Fender Studio Pro 8.2.0 Build 114903**，加载时放宽版本号限制并按各功能组唯一字节码（AOB）动态匹配；若某功能组在目标宿主版本中字节码不匹配，该功能组自动跳过不注入，不会改写宿主代码。
 
 #### 方式一：下载 Release 压缩包手动安装（无需编译环境）
 
@@ -79,13 +91,21 @@ python .\build.py
 #### 使用方法
 
 1. 启动 Studio Pro 8，打开任意 MIDI Part 的钢琴卷帘（Piano View）：
-   - 在左侧检查器或顶部 **Scale 面板** 选择主音与调式（例如 `D Major`），**保持宿主原生 `Snap to Scale` 关闭**。
-   - 默认状态下 `Scale Guide` 与 `Light Piano Roll` 均为关闭，保持原生排布与深色主题；可通过以下任一方式随时开关（状态双向实时同步）：
-     - Note Editor **左侧检查器** `Scale` 下方的 **Scale Guide** / **Root Marker** / **Light Piano Roll** 复选框；
-     - 顶部 **Scale 面板** 的 **Scale Assistant → Follow Scale** / **Root Mark** / **Light Roll** 开关；
-     - Note Editor **操作 → Scripts** 菜单或 **键盘快捷键**（`Musical Functions` 分类）中的 `Scale Assistant: Toggle Scale Guide` / `Toggle Root Mark` / `Toggle Light Piano Roll` / `Refresh View`。
-   - 在关闭宿主原生 `Snap to Scale` 的情况下，直接用鼠标画笔或拖拽即可自由输入和微调调外音。
+   - 在左侧检查器或顶部 **Scale 面板** 选择主音与调式（例如 `D Major`），**保持宿主原生 `吸附到音阶` 关闭**。
+   - **音阶助理开关**：默认关闭，可在 Note Editor 左侧检查器 `音阶` 下方或顶部 **Scale 面板** 独立开关 **跟随调式**、**主音标记**、**调外音警示**、**琴键音级**，并在 **参考来源** 下拉框中切换 **宿主调式 / 锁定音阶 / 跟随和弦轨**（对应命令亦可绑定至 `Musical Functions` 快捷键）。
+   - **钢琴卷帘浅色主题**：打开 **Studio Pro → 选项 → 常规 → 外观**，在「乐谱」主题下方直接切换 **钢琴卷帘：默认深色 / Cubase 浅灰 / 护眼暖灰 / 高对比浅色**（即时生效；也可通过 `Scale Assistant: Toggle Light Piano Roll` 快捷键一键切换深浅）。
+   - **变速锚定、音级格式与插件自动图钉**：在 **Studio Pro → 选项 → 高级 → 编辑 → 音阶助理与走带增强** 中可开关变速锚定小节、切换琴键音级格式（`1 2 3 4 5 6 7` / `I II III IV V VI VII`），以及配置 **插件默认独立窗口：关闭 / 仅乐器 / 乐器与效果器**。
+   - **和弦轨原生和弦选择器拓展**：双击和弦轨上任意和弦事件（或在左下角检查器点击原生 **和弦选择器**），在弹窗底栏无缝切换 **编辑 / 列表 / 邻近 / 五度圈** 标签；点击任意推荐和弦即可直接写入当前和弦轨事件并触发原生试听，开启 **自动→** 可连续点选快速编配整段进行。
+   - 在关闭宿主原生 `吸附到音阶` 的情况下，直接用鼠标画笔或拖拽即可自由输入和微调调外音。
 2. 诊断日志位于 `%APPDATA%\Fender\Studio Pro 8\FenderScaleAssistant.log`，状态文件位于 `FenderScaleAssistant.state`。
+
+## 后续开发计划
+
+详细设计方案与已核实的 Build 114903 静态逆向线索见 [后续开发计划与逆向设计备忘](research/roadmap.md)，主要规划如下：
+
+- **后续演进（和弦轨深度增强与多版本实测）**：
+  - 在后续 Studio Pro 8.x 小版本更新中持续验证 AOB 特征码覆盖率与结构偏移稳定性。
+  - 按实测反馈持续细化 Chord Assistant 的声部进行模板、MIDI 键盘实时输入联动与视觉细节。
 
 ## 脚本探针归档
 

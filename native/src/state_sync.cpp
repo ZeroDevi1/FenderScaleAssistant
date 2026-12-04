@@ -18,13 +18,42 @@ namespace {
 constexpr wchar_t kStateFileName[] = L"FenderScaleAssistant.state";
 constexpr wchar_t kLogFileName[] = L"FenderScaleAssistant.log";
 
-constexpr int kCurrentStateSchema = 2;
+constexpr int kCurrentStateSchema = 5;
 
 std::atomic<bool> g_followScale{false};
-std::atomic<bool> g_rootMark{true};
-std::atomic<bool> g_lightRoll{false};
+std::atomic<bool> g_rootMark{false};
+std::atomic<bool> g_outOfScaleAlert{false};
+std::atomic<int> g_scaleDegreeMode{0};           // 0=关闭, 1=数字(1-7), 2=罗马数字(I-VII)
+std::atomic<int> g_scaleSource{0};               // 0=宿主调式, 1=锁定自定义音阶, 2=跟随和弦轨
+std::atomic<int> g_customRoot{0};                // 0..11 (C..B)
+std::atomic<uint16_t> g_customScaleMask{0x0AB5}; // 默认 Major (0b101010110101)
+std::atomic<int> g_pianoRollTheme{0};            // 0=原生深色, 1=Cubase浅灰, 2=护眼暖灰, 3=高对比浅色
+std::atomic<bool> g_lockPlayheadBarOnTempo{true};
+std::atomic<int> g_autoPinMode{0};               // 0=关闭, 1=仅乐器, 2=乐器与效果器
+std::atomic<uint64_t> g_packedRenderState{static_cast<uint64_t>(0x0AB5u) << 16};
 std::atomic<int64_t> g_lastSeq{-1};
 std::atomic<bool> g_running{false};
+
+uint64_t PackRenderStateBits(
+    bool followScale,
+    bool rootMark,
+    bool outOfScaleAlert,
+    int scaleDegreeMode,
+    int scaleSource,
+    int customRoot,
+    int pianoRollTheme,
+    uint16_t customScaleMask) noexcept {
+    uint64_t v = 0;
+    if (followScale) v |= (1ull << 0);
+    if (rootMark) v |= (1ull << 1);
+    if (outOfScaleAlert) v |= (1ull << 2);
+    v |= (static_cast<uint64_t>(scaleDegreeMode & 0x3) << 4);
+    v |= (static_cast<uint64_t>(scaleSource & 0x3) << 6);
+    v |= (static_cast<uint64_t>(customRoot & 0xF) << 8);
+    v |= (static_cast<uint64_t>(pianoRollTheme & 0x3) << 12);
+    v |= (static_cast<uint64_t>(customScaleMask & 0x0FFFu) << 16);
+    return v;
+}
 
 std::wstring g_settingsDir;
 std::wstring g_stateFilePath;
@@ -156,8 +185,50 @@ bool StateSync::IsRootMarkEnabled() noexcept {
     return g_rootMark.load(std::memory_order_relaxed);
 }
 
-bool StateSync::IsLightRollEnabled() noexcept {
-    return g_lightRoll.load(std::memory_order_relaxed);
+bool StateSync::IsOutOfScaleAlertEnabled() noexcept {
+    return g_outOfScaleAlert.load(std::memory_order_relaxed);
+}
+
+int StateSync::GetScaleDegreeMode() noexcept {
+    return g_scaleDegreeMode.load(std::memory_order_relaxed);
+}
+
+int StateSync::GetScaleSource() noexcept {
+    return g_scaleSource.load(std::memory_order_relaxed);
+}
+
+int StateSync::GetCustomRoot() noexcept {
+    return g_customRoot.load(std::memory_order_relaxed);
+}
+
+uint16_t StateSync::GetCustomScaleMask() noexcept {
+    return g_customScaleMask.load(std::memory_order_relaxed);
+}
+
+int StateSync::GetPianoRollTheme() noexcept {
+    return g_pianoRollTheme.load(std::memory_order_relaxed);
+}
+
+bool StateSync::IsLockPlayheadBarOnTempoEnabled() noexcept {
+    return g_lockPlayheadBarOnTempo.load(std::memory_order_relaxed);
+}
+
+int StateSync::GetAutoPinMode() noexcept {
+    return g_autoPinMode.load(std::memory_order_relaxed);
+}
+
+StateSync::RenderState StateSync::GetRenderState() noexcept {
+    const uint64_t v = g_packedRenderState.load(std::memory_order_relaxed);
+    RenderState s;
+    s.followScale = (v & (1ull << 0)) != 0;
+    s.rootMark = (v & (1ull << 1)) != 0;
+    s.outOfScaleAlert = (v & (1ull << 2)) != 0;
+    s.scaleDegreeMode = static_cast<int>((v >> 4) & 0x3u);
+    s.scaleSource = static_cast<int>((v >> 6) & 0x3u);
+    s.customRoot = static_cast<int>((v >> 8) & 0xFu);
+    s.pianoRollTheme = static_cast<int>((v >> 12) & 0x3u);
+    s.customScaleMask = static_cast<uint16_t>((v >> 16) & 0x0FFFu);
+    return s;
 }
 
 void StateSync::RequestHostRepaint() {
@@ -204,7 +275,16 @@ bool StateSync::ReloadStateFile(bool triggerRepaintOnChange) {
     int schema = 1;
     bool nextFollow = g_followScale.load(std::memory_order_relaxed);
     bool nextRootMark = g_rootMark.load(std::memory_order_relaxed);
-    bool nextLightRoll = g_lightRoll.load(std::memory_order_relaxed);
+    bool nextOutOfScaleAlert = g_outOfScaleAlert.load(std::memory_order_relaxed);
+    int nextDegreeMode = g_scaleDegreeMode.load(std::memory_order_relaxed);
+    int nextScaleSource = g_scaleSource.load(std::memory_order_relaxed);
+    int nextCustomRoot = g_customRoot.load(std::memory_order_relaxed);
+    uint16_t nextCustomMask = g_customScaleMask.load(std::memory_order_relaxed);
+    int nextTheme = g_pianoRollTheme.load(std::memory_order_relaxed);
+    bool nextLockBar = g_lockPlayheadBarOnTempo.load(std::memory_order_relaxed);
+    int nextAutoPin = g_autoPinMode.load(std::memory_order_relaxed);
+    bool hasThemeField = false;
+    bool legacyLightRoll = false;
     int64_t nextSeq = g_lastSeq.load(std::memory_order_relaxed);
 
     std::string line;
@@ -224,8 +304,61 @@ bool StateSync::ReloadStateFile(bool triggerRepaintOnChange) {
             nextFollow = (val != "0" && val != "false");
         } else if (key == "rootMark") {
             nextRootMark = (val != "0" && val != "false");
+        } else if (key == "outOfScaleAlert") {
+            nextOutOfScaleAlert = (val != "0" && val != "false");
+        } else if (key == "scaleDegreeMode") {
+            try {
+                int parsed = std::stoi(val);
+                if (parsed >= 0 && parsed <= 2) {
+                    nextDegreeMode = parsed;
+                }
+            } catch (...) {
+            }
+        } else if (key == "scaleSource") {
+            try {
+                int parsed = std::stoi(val);
+                if (parsed >= 0 && parsed <= 2) {
+                    nextScaleSource = parsed;
+                }
+            } catch (...) {
+            }
+        } else if (key == "customRoot") {
+            try {
+                int parsed = std::stoi(val);
+                if (parsed >= 0 && parsed < 12) {
+                    nextCustomRoot = parsed;
+                }
+            } catch (...) {
+            }
+        } else if (key == "customScaleMask") {
+            try {
+                int parsed = std::stoi(val);
+                if (parsed > 0 && parsed <= 0x0FFF) {
+                    nextCustomMask = static_cast<uint16_t>(parsed);
+                }
+            } catch (...) {
+            }
+        } else if (key == "pianoRollTheme") {
+            try {
+                int parsed = std::stoi(val);
+                if (parsed >= 0 && parsed <= 3) {
+                    nextTheme = parsed;
+                    hasThemeField = true;
+                }
+            } catch (...) {
+            }
         } else if (key == "lightRoll") {
-            nextLightRoll = (val != "0" && val != "false");
+            legacyLightRoll = (val != "0" && val != "false");
+        } else if (key == "lockPlayheadBarOnTempo") {
+            nextLockBar = (val != "0" && val != "false");
+        } else if (key == "autoPinMode") {
+            try {
+                int parsed = std::stoi(val);
+                if (parsed >= 0 && parsed <= 2) {
+                    nextAutoPin = parsed;
+                }
+            } catch (...) {
+            }
         } else if (key == "seq") {
             try {
                 nextSeq = std::stoll(val);
@@ -234,24 +367,51 @@ bool StateSync::ReloadStateFile(bool triggerRepaintOnChange) {
         }
     }
 
-    // 兼容旧版状态文件（无 schema=2）：启动时保持默认关闭，等待扩展写入新 schema 状态
-    if (schema < kCurrentStateSchema) {
+    if (schema < 2) {
         nextFollow = false;
-        nextLightRoll = false;
+        nextTheme = 0;
+    } else if (!hasThemeField) {
+        nextTheme = legacyLightRoll ? 1 : 0;
+    }
+    if (schema < 4) {
+        nextOutOfScaleAlert = false;
+        nextDegreeMode = 0;
+        nextScaleSource = 0;
+    }
+    if (schema < 5) {
+        nextAutoPin = 0;
     }
 
     const bool prevFollow = g_followScale.exchange(nextFollow, std::memory_order_relaxed);
     const bool prevRootMark = g_rootMark.exchange(nextRootMark, std::memory_order_relaxed);
-    const bool prevLightRoll = g_lightRoll.exchange(nextLightRoll, std::memory_order_relaxed);
+    const bool prevAlert = g_outOfScaleAlert.exchange(nextOutOfScaleAlert, std::memory_order_relaxed);
+    const int prevDegree = g_scaleDegreeMode.exchange(nextDegreeMode, std::memory_order_relaxed);
+    const int prevSource = g_scaleSource.exchange(nextScaleSource, std::memory_order_relaxed);
+    const int prevRoot = g_customRoot.exchange(nextCustomRoot, std::memory_order_relaxed);
+    const uint16_t prevMask = g_customScaleMask.exchange(nextCustomMask, std::memory_order_relaxed);
+    const int prevTheme = g_pianoRollTheme.exchange(nextTheme, std::memory_order_relaxed);
+    const bool prevLockBar = g_lockPlayheadBarOnTempo.exchange(nextLockBar, std::memory_order_relaxed);
+    const int prevAutoPin = g_autoPinMode.exchange(nextAutoPin, std::memory_order_relaxed);
+    g_packedRenderState.store(
+        PackRenderStateBits(
+            nextFollow, nextRootMark, nextOutOfScaleAlert,
+            nextDegreeMode, nextScaleSource, nextCustomRoot,
+            nextTheme, nextCustomMask),
+        std::memory_order_relaxed);
     const int64_t prevSeq = g_lastSeq.exchange(nextSeq, std::memory_order_relaxed);
 
-    const bool changed = (prevFollow != nextFollow) || (prevRootMark != nextRootMark) ||
-                         (prevLightRoll != nextLightRoll) || (prevSeq != nextSeq);
+    const bool visualChanged = (prevFollow != nextFollow) || (prevRootMark != nextRootMark) ||
+                               (prevAlert != nextOutOfScaleAlert) || (prevDegree != nextDegreeMode) ||
+                               (prevSource != nextScaleSource) || (prevRoot != nextCustomRoot) ||
+                               (prevMask != nextCustomMask) || (prevTheme != nextTheme);
+    const bool changed = visualChanged || (prevLockBar != nextLockBar) ||
+                         (prevAutoPin != nextAutoPin) || (prevSeq != nextSeq);
     if (changed) {
-        LogFormat("State updated: schema=%d followScale=%d rootMark=%d lightRoll=%d seq=%lld",
-                  schema, nextFollow ? 1 : 0, nextRootMark ? 1 : 0, nextLightRoll ? 1 : 0,
-                  static_cast<long long>(nextSeq));
-        if (triggerRepaintOnChange) {
+        LogFormat("State updated: schema=%d follow=%d root=%d alert=%d deg=%d src=%d cRoot=%d cMask=0x%X theme=%d lockBar=%d autoPin=%d seq=%lld",
+                  schema, nextFollow ? 1 : 0, nextRootMark ? 1 : 0, nextOutOfScaleAlert ? 1 : 0,
+                  nextDegreeMode, nextScaleSource, nextCustomRoot, static_cast<unsigned>(nextCustomMask),
+                  nextTheme, nextLockBar ? 1 : 0, nextAutoPin, static_cast<long long>(nextSeq));
+        if (triggerRepaintOnChange && (visualChanged || prevSeq != nextSeq)) {
             RequestHostRepaint();
         }
     }
