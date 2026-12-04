@@ -1132,7 +1132,7 @@ bool TryAutoPinActiveWindow() noexcept {
     }
     void* activeWin = g_cclGuiGetActiveWindowFn(g_cclGuiWindowManager);
     if (!activeWin) {
-        if (g_autoPinResultLogBudget.load(std::memory_order_relaxed) > 0) {
+        if (StateSync::IsFileLoggingEnabled() && g_autoPinResultLogBudget.load(std::memory_order_relaxed) > 0) {
             g_autoPinResultLogBudget.fetch_sub(1, std::memory_order_relaxed);
             StateSync::Log("AutoPin check: activeWin=null.");
         }
@@ -1140,7 +1140,7 @@ bool TryAutoPinActiveWindow() noexcept {
     }
     void* popupFrame = g_cclGuiFindDetachedFrameFn(activeWin);
     if (!popupFrame) {
-        if (g_autoPinResultLogBudget.load(std::memory_order_relaxed) > 0) {
+        if (StateSync::IsFileLoggingEnabled() && g_autoPinResultLogBudget.load(std::memory_order_relaxed) > 0) {
             g_autoPinResultLogBudget.fetch_sub(1, std::memory_order_relaxed);
             StateSync::Log("AutoPin check: detached popupFrame=null.");
         }
@@ -1148,7 +1148,7 @@ bool TryAutoPinActiveWindow() noexcept {
     }
     const char* reason = "unknown";
     const bool ok = TryPinPopupFrame(popupFrame, &reason);
-    if (g_autoPinResultLogBudget.load(std::memory_order_relaxed) > 0) {
+    if (StateSync::IsFileLoggingEnabled() && g_autoPinResultLogBudget.load(std::memory_order_relaxed) > 0) {
         g_autoPinResultLogBudget.fetch_sub(1, std::memory_order_relaxed);
         StateSync::LogFormat("AutoPin check: result=%s (%s).", ok ? "ok" : "skip", reason);
     }
@@ -1242,7 +1242,7 @@ void* DetourPlugInEditorCreateView(void* thisPlus88, void* arg2, void* arg3, voi
     auto* ctrl = static_cast<uint8_t*>(thisPlus88) - kPlugInEditorThisAdjust;
     void* device = *reinterpret_cast<void**>(ctrl + kPlugInEditorDeviceOffset);
 
-    const bool wantLog = (g_autoPinLogBudget.load(std::memory_order_relaxed) > 0);
+    const bool wantLog = StateSync::IsFileLoggingEnabled() && (g_autoPinLogBudget.load(std::memory_order_relaxed) > 0);
     bool shouldPin = (autoPinMode == 2);
     if (!shouldPin || wantLog) {
         std::string classChain;

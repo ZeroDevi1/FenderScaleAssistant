@@ -37,11 +37,14 @@ public:
     static RenderState GetRenderState() noexcept;
 
     static void RequestHostRepaint();
+    static bool IsFileLoggingEnabled() noexcept;
     static void Log(const char* message);
     static void LogFormat(const char* fmt, ...);
 
 private:
+    static std::wstring ResolveExtensionDir(HMODULE selfModule);
     static std::wstring ResolveSettingsDir(HMODULE selfModule);
+    static bool DetectLoggingEnabled(const std::wstring& extDir, const std::wstring& settingsDir) noexcept;
     static bool ReloadStateFile(bool triggerRepaintOnChange);
     static DWORD WINAPI WatcherThreadProc(LPVOID param);
 };

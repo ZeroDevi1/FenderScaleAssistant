@@ -119,14 +119,18 @@ def build_scripts_package(output_dir: Path) -> Path:
     return pkg_out
 
 
-def build_release_zip(output_dir: Path, version: str) -> Path:
+def build_release_zip(output_dir: Path, version: str, disable_log: bool = True) -> Path:
     zip_name = f"FenderScaleAssistant-{version}-win64-StudioPro-8.2.0.114903.zip"
     zip_path = output_dir.parent / zip_name
     with ZipFile(zip_path, "w", compression=ZIP_DEFLATED) as zf:
         for file_path in sorted(output_dir.rglob("*")):
             if file_path.is_file():
+                if file_path.name == "disable_log" and not disable_log:
+                    continue
                 arcname = Path(EXT_ID) / file_path.relative_to(output_dir)
                 zf.write(file_path, arcname.as_posix())
+        if disable_log and not (output_dir / "disable_log").exists():
+            zf.writestr(f"{EXT_ID}/disable_log", "1")
         for extra in ("README.md", "scripts/install.ps1", "scripts/uninstall.ps1"):
             extra_path = ROOT / extra
             if extra_path.exists():
@@ -137,7 +141,8 @@ def build_release_zip(output_dir: Path, version: str) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description="构建 Fender Scale Assistant 扩展包")
     parser.add_argument("--scripts-only", action="store_true", help="仅重新打包脚本与 Skin，不编译原生 DLL")
-    parser.add_argument("--release-zip", metavar="VERSION", help="同时生成可上传 GitHub Release 的二进制压缩包（如 v0.1.0）")
+    parser.add_argument("--release-zip", metavar="VERSION", help="同时生成可上传 GitHub Release 的二进制压缩包（如 v0.4.0，默认内置关闭日志标记）")
+    parser.add_argument("--with-log", action="store_true", help="与 --release-zip 联用，在发布压缩包中保留日志输出（默认关闭以保证性能）")
     args = parser.parse_args()
 
     output_dir = ROOT / "dist" / EXT_ID
@@ -153,8 +158,8 @@ def main() -> int:
     print(f"     SHA-256:    {sha256_file(pkg_path)}")
 
     if args.release_zip:
-        zip_path = build_release_zip(output_dir, args.release_zip)
-        print(f"[ok] ReleaseZip: {zip_path}")
+        zip_path = build_release_zip(output_dir, args.release_zip, disable_log=not args.with_log)
+        print(f"[ok] ReleaseZip: {zip_path} (log={'enabled' if args.with_log else 'disabled'})")
         print(f"     SHA-256:    {sha256_file(zip_path)}")
 
     print(f"[done] 扩展输出目录: {output_dir}")

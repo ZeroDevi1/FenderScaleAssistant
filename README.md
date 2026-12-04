@@ -80,9 +80,13 @@
 python .\build.py
 ```
 
-2. 保存工程并退出 Studio Pro 8，运行安装脚本：
+2. 保存工程并退出 Studio Pro 8，运行安装脚本（Release 日常使用建议加 `-NoLog` 关闭诊断日志输出以消除磁盘 I/O 开销）：
 
 ```powershell
+# 日常高性能安装（关闭日志）
+.\scripts\install.ps1 -NoLog
+
+# 调试安装（启用日志输出）
 .\scripts\install.ps1
 ```
 
@@ -97,7 +101,7 @@ python .\build.py
    - **变速锚定、音级格式与插件自动图钉**：在 **Studio Pro → 选项 → 高级 → 编辑 → 音阶助理与走带增强** 中可开关变速锚定小节、切换琴键音级格式（`1 2 3 4 5 6 7` / `I II III IV V VI VII`），以及配置 **插件默认独立窗口：关闭 / 仅乐器 / 乐器与效果器**。
    - **和弦轨原生和弦选择器拓展**：双击和弦轨上任意和弦事件（或在左下角检查器点击原生 **和弦选择器**），在弹窗底栏无缝切换 **编辑 / 列表 / 邻近 / 五度圈** 标签；点击任意推荐和弦即可直接写入当前和弦轨事件并触发原生试听，开启 **自动→** 可连续点选快速编配整段进行。
    - 在关闭宿主原生 `吸附到音阶` 的情况下，直接用鼠标画笔或拖拽即可自由输入和微调调外音。
-2. 诊断日志位于 `%APPDATA%\Fender\Studio Pro 8\FenderScaleAssistant.log`，状态文件位于 `FenderScaleAssistant.state`。
+2. 诊断日志位于 `%APPDATA%\Fender\Studio Pro 8\FenderScaleAssistant.log`，状态文件位于 `FenderScaleAssistant.state`。通过 Release ZIP 或 `.\scripts\install.ps1 -NoLog` 安装时默认关闭日志输出（扩展目录内含 `disable_log` 标记）；需要排错时删除该标记文件或设置环境变量 `FSA_ENABLE_LOG=1` 即可临时重新开启。
 
 ## 后续开发计划
 

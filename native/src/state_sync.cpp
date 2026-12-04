@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <iterator>
 #include <mutex>
 #include <objbase.h>
 #include <shlobj.h>
@@ -17,6 +18,8 @@ namespace {
 
 constexpr wchar_t kStateFileName[] = L"FenderScaleAssistant.state";
 constexpr wchar_t kLogFileName[] = L"FenderScaleAssistant.log";
+constexpr wchar_t kDisableLogMarkerName[] = L"disable_log";
+constexpr wchar_t kSettingsNoLogMarkerName[] = L"FenderScaleAssistant.nolog";
 
 constexpr int kCurrentStateSchema = 5;
 
@@ -33,6 +36,7 @@ std::atomic<int> g_autoPinMode{0};               // 0=关闭, 1=仅乐器, 2=乐
 std::atomic<uint64_t> g_packedRenderState{static_cast<uint64_t>(0x0AB5u) << 16};
 std::atomic<int64_t> g_lastSeq{-1};
 std::atomic<bool> g_running{false};
+std::atomic<bool> g_loggingEnabled{true};
 
 uint64_t PackRenderStateBits(
     bool followScale,
@@ -95,6 +99,52 @@ BOOL CALLBACK EnumHostWindowProc(HWND hwnd, LPARAM lParam) {
 
 } // namespace
 
+std::wstring StateSync::ResolveExtensionDir(HMODULE selfModule) {
+    wchar_t modulePath[MAX_PATH] = {};
+    if (selfModule && GetModuleFileNameW(selfModule, modulePath, MAX_PATH) > 0) {
+        std::wstring dir(modulePath);
+        // <extDir>\plugins\win_x64\FenderScaleAssistant.dll -> 上溯 3 次斜杠得到 <extDir>
+        for (int i = 0; i < 3; ++i) {
+            const size_t slash = dir.find_last_of(L"\\/");
+            if (slash == std::wstring::npos) {
+                return {};
+            }
+            dir.resize(slash);
+        }
+        return dir;
+    }
+    return {};
+}
+
+bool StateSync::DetectLoggingEnabled(const std::wstring& extDir, const std::wstring& settingsDir) noexcept {
+    wchar_t envBuf[16] = {};
+    const DWORD envLen = GetEnvironmentVariableW(L"FSA_ENABLE_LOG", envBuf, static_cast<DWORD>(std::size(envBuf)));
+    if (envLen > 0 && envLen < std::size(envBuf)) {
+        if (_wcsicmp(envBuf, L"1") == 0 || _wcsicmp(envBuf, L"true") == 0 || _wcsicmp(envBuf, L"on") == 0) {
+            return true;
+        }
+        if (_wcsicmp(envBuf, L"0") == 0 || _wcsicmp(envBuf, L"false") == 0 || _wcsicmp(envBuf, L"off") == 0) {
+            return false;
+        }
+    }
+
+    auto fileExists = [](const std::wstring& path) noexcept -> bool {
+        if (path.empty()) {
+            return false;
+        }
+        const DWORD attrs = GetFileAttributesW(path.c_str());
+        return attrs != INVALID_FILE_ATTRIBUTES && (attrs & FILE_ATTRIBUTE_DIRECTORY) == 0;
+    };
+
+    if (!extDir.empty() && fileExists(extDir + L"\\" + kDisableLogMarkerName)) {
+        return false;
+    }
+    if (!settingsDir.empty() && fileExists(settingsDir + L"\\" + kSettingsNoLogMarkerName)) {
+        return false;
+    }
+    return true;
+}
+
 std::wstring StateSync::ResolveSettingsDir(HMODULE selfModule) {
     PWSTR appDataPath = nullptr;
     if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_RoamingAppData, 0, nullptr, &appDataPath)) && appDataPath) {
@@ -126,9 +176,11 @@ bool StateSync::Start(HMODULE selfModule) {
         return true;
     }
 
+    const std::wstring extDir = ResolveExtensionDir(selfModule);
     g_settingsDir = ResolveSettingsDir(selfModule);
     g_stateFilePath = g_settingsDir + L"\\" + kStateFileName;
     g_logFilePath = g_settingsDir + L"\\" + kLogFileName;
+    g_loggingEnabled.store(DetectLoggingEnabled(extDir, g_settingsDir), std::memory_order_release);
 
     Log("StateSync starting.");
     ReloadStateFile(false);
@@ -235,8 +287,12 @@ void StateSync::RequestHostRepaint() {
     EnumWindows(&EnumHostWindowProc, static_cast<LPARAM>(GetCurrentProcessId()));
 }
 
+bool StateSync::IsFileLoggingEnabled() noexcept {
+    return g_loggingEnabled.load(std::memory_order_relaxed);
+}
+
 void StateSync::Log(const char* message) {
-    if (!message || g_logFilePath.empty()) {
+    if (!g_loggingEnabled.load(std::memory_order_relaxed) || !message || g_logFilePath.empty()) {
         return;
     }
 
@@ -255,7 +311,7 @@ void StateSync::Log(const char* message) {
 }
 
 void StateSync::LogFormat(const char* fmt, ...) {
-    if (!fmt) {
+    if (!g_loggingEnabled.load(std::memory_order_relaxed) || !fmt) {
         return;
     }
     char buffer[512] = {};

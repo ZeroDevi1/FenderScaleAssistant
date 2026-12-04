@@ -569,11 +569,11 @@ function buildCubaseCadenceSlots(refRoot, refMinor, cadenceType, complexity, zh)
             add(cSelf(2, "9"), R0 + " - " + cSelf(2, "9") + " - " + cSelf(7, "9"), zh ? "II9 · 放克/蓝调" : "II9 · Funk");
             add(cSelf(7, "9"), R0 + "7 - " + cSelf(5, "9") + " - " + cSelf(7, "9"), zh ? "V9 · 蓝调属九" : "V9 · Blues");
             add(cSelf(5, "9"), R0 + "7 - " + cSelf(5, "9") + " - " + R0 + "7", zh ? "IV9 · 蓝调下属" : "IV9 · Blues");
-            add(cSelf(6, "dim7"), R0 + " - " + cSelf(5, "7") + " - " + cSelf(6, "dim7") + " - " + R0, zh ? "#iv°7 · 蓝调过" : "#iv°7");
+            add(cSelf(6, "dim7"), R0 + " - " + cSelf(5, "7") + " - " + cSelf(6, "dim7") + " - " + R0, zh ? "#iv°7 · 蓝调经过" : "#iv°7 · Pass");
             add(cSelf(1, "9"), R0 + "7 - " + cSelf(1, "9") + " - " + R0 + "7", zh ? "bII9 · 爵士收尾" : "bII9 · Turn");
             add(cSelf(9, "7"), R0 + " - " + cSelf(9, "7") + " - " + cSelf(2, "7") + " - " + cSelf(7, "7"), zh ? "VI7 · 爵士回环" : "VI7 · Turn");
-            add(cSelf(4, "m7"), R0 + " - " + cSelf(4, "m7") + " - " + cSelf(3, "dim7") + " - " + ii, zh ? "iii7 · 下行转" : "iii7");
-            add(cSelf(3, "dim7"), R0 + " - " + cSelf(3, "dim7") + " - " + ii + " - " + V, zh ? "biii°7 · 半音下" : "biii°7");
+            add(cSelf(4, "m7"), R0 + " - " + cSelf(4, "m7") + " - " + cSelf(3, "dim7") + " - " + ii, zh ? "iii7 · 下行过渡" : "iii7 · Desc");
+            add(cSelf(3, "dim7"), R0 + " - " + cSelf(3, "dim7") + " - " + ii + " - " + V, zh ? "biii°7 · 半音下行" : "biii°7 · Chrom");
             add(cSelf(8, "7"), R0 + " - " + cSelf(8, "7") + " - " + cSelf(7, "7") + " - " + R0, zh ? "bVI7 · 强推属" : "bVI7 -> V7");
             add(cSelf(10, "7"), R0 + " - " + cSelf(10, "7") + " - " + R0, zh ? "bVII7 · 后门回主" : "bVII7");
         }

@@ -59,32 +59,33 @@
       <Rectangle size="0,0,4,14" style="fill" Brush.color="#C28344" radius="2"/>
     </Shape>
 
-    <!-- 同心弧和声邻近雷达底图（580x196，三层同心椭圆弧从底部原点向外辐射） -->
+    <!-- 同心弧和声邻近雷达底图（580x196，三层同心椭圆弧 + 中心原点拱环，每层节点精确居中于环带） -->
     <Shape name="FsaProxRadarShape" size="0,0,580,196">
       <Rectangle size="0,0,580,196" style="fill" Brush.color="@Main.ChordSelectorSectionColor" radius="8"/>
-      <Ellipse size="10,8,560,364" style="fill stroke" Brush.color="@Main.OuterRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Ellipse size="76,56,428,268" style="fill stroke" Brush.color="@Main.InnerRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Ellipse size="152,108,276,164" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ActiveColor" Pen.width="1"/>
+      <Ellipse size="6,6,568,372" style="fill stroke" Brush.color="@Main.OuterRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Ellipse size="74,56,432,272" style="fill stroke" Brush.color="@Main.InnerRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Ellipse size="144,104,292,176" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ActiveColor" Pen.width="1"/>
+      <Ellipse size="234,158,112,68" style="fill stroke" Brush.color="@Main.ChordSelectorBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
     </Shape>
 
-    <!-- 360° 真圆双环五度圈底图（236x236：外圈大调 + 内圈关系小调 + 12 放射线 + 顶部三扇区主调高亮射线） -->
-    <Shape name="FsaCofWheelShape" size="0,0,236,236">
-      <Ellipse size="2,2,232,232" style="fill stroke" Brush.color="@Main.OuterRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Ellipse size="40,40,156,156" style="fill stroke" Brush.color="@Main.InnerRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Line start="108,81" end="88,6" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Line start="128,81" end="148,6" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Line start="155,108" end="230,88" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Line start="155,128" end="230,148" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Line start="145,145" end="200,200" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Line start="128,155" end="148,230" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Line start="108,155" end="88,230" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Line start="91,145" end="36,200" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Line start="81,128" end="6,148" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
-      <Line start="81,108" end="6,88" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+    <!-- 360° 真圆双环五度圈底图（228x228：留出上下 5-6px 呼吸边距防底边裁切，外圈大调 + 内圈小调 + 蓝线三扇区） -->
+    <Shape name="FsaCofWheelShape" size="0,0,228,228">
+      <Ellipse size="3,3,222,222" style="fill stroke" Brush.color="@Main.OuterRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Ellipse size="40,40,148,148" style="fill stroke" Brush.color="@Main.InnerRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="105,80" end="85,7" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="123,80" end="143,7" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="148,105" end="221,85" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="148,123" end="221,143" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="139,139" end="192,192" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="123,148" end="143,221" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="105,148" end="85,221" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="89,139" end="36,192" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="80,123" end="7,143" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
+      <Line start="80,105" end="7,85" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1"/>
       <!-- 顶部 11/12/1 点钟方向调内 6 核心和弦扇区边界线 -->
-      <Line start="145,91" end="200,36" Pen.color="@Main.ActiveColor" Pen.width="2"/>
-      <Line start="91,91" end="36,36" Pen.color="@Main.ActiveColor" Pen.width="2"/>
-      <Ellipse size="80,80,76,76" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ActiveColor" Pen.width="1"/>
+      <Line start="139,89" end="192,36" Pen.color="@Main.ActiveColor" Pen.width="2"/>
+      <Line start="89,89" end="36,36" Pen.color="@Main.ActiveColor" Pen.width="2"/>
+      <Ellipse size="79,79,70,70" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ActiveColor" Pen.width="1"/>
     </Shape>
   </Shapes>
 
@@ -965,122 +966,122 @@
           <Button name="caProgBtn0" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
             <TextBox name="caProgChord0" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula0" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole0" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula0" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole0" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn1" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
             <TextBox name="caProgChord1" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula1" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole1" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula1" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole1" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn2" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
             <TextBox name="caProgChord2" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula2" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole2" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula2" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole2" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn3" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
             <TextBox name="caProgChord3" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula3" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole3" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula3" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole3" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn4" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
             <TextBox name="caProgChord4" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula4" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole4" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula4" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole4" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn5" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGreenImg" size="8,5,4,14"/>
             <TextBox name="caProgChord5" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula5" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole5" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula5" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole5" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn6" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
             <TextBox name="caProgChord6" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula6" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole6" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula6" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole6" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn7" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
             <TextBox name="caProgChord7" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula7" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole7" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula7" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole7" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn8" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
             <TextBox name="caProgChord8" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula8" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole8" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula8" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole8" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn9" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
             <TextBox name="caProgChord9" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula9" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole9" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula9" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole9" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn10" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
             <TextBox name="caProgChord10" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula10" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole10" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula10" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole10" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn11" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
             <TextBox name="caProgChord11" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula11" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole11" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula11" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole11" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn12" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierGoldImg" size="8,5,4,14"/>
             <TextBox name="caProgChord12" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula12" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole12" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula12" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole12" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn13" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
             <TextBox name="caProgChord13" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula13" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole13" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula13" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole13" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn14" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
             <TextBox name="caProgChord14" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula14" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole14" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula14" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole14" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn15" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
             <TextBox name="caProgChord15" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula15" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole15" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula15" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole15" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn16" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
             <TextBox name="caProgChord16" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula16" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole16" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula16" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole16" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn17" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
             <TextBox name="caProgChord17" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula17" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole17" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula17" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole17" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn18" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
             <TextBox name="caProgChord18" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula18" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole18" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula18" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole18" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
           <Button name="caProgBtn19" style="FsaRowButtonStyle" width="556" height="24" sizelimits="none" options="immediate">
             <ImageView image="FsaTierAmberImg" size="8,5,4,14"/>
             <TextBox name="caProgChord19" options="transparent scaletext" style="FsaListChordLabel" size="20,0,76,24" sizelimits="none"/>
-            <TextBox name="caProgFormula19" options="transparent" style="FsaListFormulaLabel" size="100,0,316,24" sizelimits="none"/>
-            <TextBox name="caProgRole19" options="transparent" style="FsaListRoleLabel" size="420,0,128,24" sizelimits="none"/>
+            <TextBox name="caProgFormula19" options="transparent" style="FsaListFormulaLabel" size="98,0,280,24" sizelimits="none"/>
+            <TextBox name="caProgRole19" options="transparent" style="FsaListRoleLabel" size="382,0,164,24" sizelimits="none"/>
           </Button>
         </Vertical>
       </using>
@@ -1113,172 +1114,170 @@
           </Variant>
 
           <ImageView style="FsaProxRadarStyle" width="580" height="196">
-            <Button name="caProxBtn0" style="FsaCompactButtonStyle" size="152,163,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt0" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn1" style="FsaCompactButtonStyle" size="182,133,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt1" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn2" style="FsaCompactButtonStyle" size="235,115,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt2" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn3" style="FsaCompactButtonStyle" size="297,115,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt3" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn4" style="FsaCompactButtonStyle" size="350,133,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt4" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn5" style="FsaCompactButtonStyle" size="380,163,48,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt5" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,48,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn6" style="FsaCompactButtonStyle" size="70,156,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt6" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn7" style="FsaCompactButtonStyle" size="99,114,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt7" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn8" style="FsaCompactButtonStyle" size="154,81,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt8" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn9" style="FsaCompactButtonStyle" size="225,63,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt9" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn10" style="FsaCompactButtonStyle" size="303,63,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt10" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn11" style="FsaCompactButtonStyle" size="374,81,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt11" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn12" style="FsaCompactButtonStyle" size="429,114,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt12" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn13" style="FsaCompactButtonStyle" size="458,156,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt13" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn14" style="FsaCompactButtonStyle" size="7,153,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt14" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn15" style="FsaCompactButtonStyle" size="37,97,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt15" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn16" style="FsaCompactButtonStyle" size="95,51,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt16" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn17" style="FsaCompactButtonStyle" size="174,21,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt17" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn18" style="FsaCompactButtonStyle" size="264,11,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt18" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn19" style="FsaCompactButtonStyle" size="354,21,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt19" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn20" style="FsaCompactButtonStyle" size="433,51,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt20" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn21" style="FsaCompactButtonStyle" size="491,97,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt21" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <Button name="caProxBtn22" style="FsaCompactButtonStyle" size="521,153,52,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt22" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,22" sizelimits="none"/></Button>
-            <ImageView style="ButtonGroupBackground" size="246,162,88,26">
-              <Button name="caSyncRef" style="FsaCompactButtonStyle" size="0,0,88,26" sizelimits="none" options="immediate" tooltip="原点和弦（点击同步当前选中和弦）">
-                <TextBox name="caRefLabel" options="transparent scaletext" style="FsaRefBadgeLabel" size="0,0,88,26" sizelimits="none"/>
-              </Button>
-            </ImageView>
+            <Button name="caProxBtn0" style="FsaCompactButtonStyle" size="165,167,44,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt0" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,44,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn1" style="FsaCompactButtonStyle" size="192,139,44,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt1" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,44,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn2" style="FsaCompactButtonStyle" size="240,122,44,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt2" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,44,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn3" style="FsaCompactButtonStyle" size="296,122,44,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt3" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,44,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn4" style="FsaCompactButtonStyle" size="344,139,44,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt4" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,44,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn5" style="FsaCompactButtonStyle" size="371,167,44,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt5" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,44,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn6" style="FsaCompactButtonStyle" size="85,164,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt6" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn7" style="FsaCompactButtonStyle" size="111,122,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt7" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn8" style="FsaCompactButtonStyle" size="161,90,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt8" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn9" style="FsaCompactButtonStyle" size="228,72,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt9" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn10" style="FsaCompactButtonStyle" size="300,72,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt10" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn11" style="FsaCompactButtonStyle" size="367,90,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt11" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn12" style="FsaCompactButtonStyle" size="417,122,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt12" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn13" style="FsaCompactButtonStyle" size="443,164,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt13" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn14" style="FsaCompactButtonStyle" size="16,160,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt14" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn15" style="FsaCompactButtonStyle" size="44,105,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt15" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn16" style="FsaCompactButtonStyle" size="100,60,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt16" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn17" style="FsaCompactButtonStyle" size="176,31,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt17" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn18" style="FsaCompactButtonStyle" size="264,21,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt18" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn19" style="FsaCompactButtonStyle" size="352,31,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt19" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn20" style="FsaCompactButtonStyle" size="428,60,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt20" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn21" style="FsaCompactButtonStyle" size="484,105,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt21" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caProxBtn22" style="FsaCompactButtonStyle" size="512,160,52,20" sizelimits="none" options="immediate"><TextBox name="caProxTxt22" options="transparent scaletext" style="FsaProxOuterLabel" size="0,0,52,20" sizelimits="none"/></Button>
+            <Button name="caSyncRef" style="FsaCompactButtonStyle" size="244,166,92,24" sizelimits="none" options="immediate" tooltip="原点和弦（点击同步当前选中和弦）">
+              <TextBox name="caRefLabel" options="transparent scaletext" style="FsaRefBadgeLabel" size="0,0,92,24" sizelimits="none"/>
+            </Button>
           </ImageView>
         </Vertical>
       </using>
     </Form>
 
-    <!-- Tab 3：Cubase 风格 360° 真圆双环五度圈（左侧 236x236 真圆 24 和弦 + 右侧声部变形 / 旋转 / 7 顺阶和弦速选） -->
+    <!-- Tab 3：Cubase 风格 360° 真圆双环五度圈（左侧 228x228 真圆留白防裁切 + 右侧声部变形 / 原生箭头旋转 / 7 顺阶和弦速选） -->
     <Form name="FsaChordCofView" width="600" height="239">
       <using controller="object://FenderScaleAssistant">
-        <Horizontal margin="12,1,12,2" spacing="14" width="600" height="239">
-          <ImageView style="FsaCofWheelStyle" width="236" height="236">
-            <Button name="caCofMajBtn0" style="FsaCompactButtonStyle" size="101,10,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt0" options="transparent scaletext" style="FsaWheelTonicLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn1" style="FsaCompactButtonStyle" size="150,23,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt1" options="transparent scaletext" style="FsaWheelMajCoreLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn2" style="FsaCompactButtonStyle" size="187,59,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt2" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn3" style="FsaCompactButtonStyle" size="200,108,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt3" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn4" style="FsaCompactButtonStyle" size="187,158,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt4" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn5" style="FsaCompactButtonStyle" size="150,194,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt5" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn6" style="FsaCompactButtonStyle" size="101,208,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt6" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn7" style="FsaCompactButtonStyle" size="52,194,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt7" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn8" style="FsaCompactButtonStyle" size="15,158,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt8" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn9" style="FsaCompactButtonStyle" size="2,109,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt9" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn10" style="FsaCompactButtonStyle" size="15,59,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt10" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMajBtn11" style="FsaCompactButtonStyle" size="51,23,34,19" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt11" options="transparent scaletext" style="FsaWheelMajCoreLabel" size="0,0,34,19" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn0" style="FsaCompactButtonStyle" size="104,52,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt0" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn1" style="FsaCompactButtonStyle" size="133,59,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt1" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn2" style="FsaCompactButtonStyle" size="154,80,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt2" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn3" style="FsaCompactButtonStyle" size="162,110,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt3" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn4" style="FsaCompactButtonStyle" size="154,138,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt4" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn5" style="FsaCompactButtonStyle" size="133,160,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt5" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn6" style="FsaCompactButtonStyle" size="104,168,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt6" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn7" style="FsaCompactButtonStyle" size="75,160,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt7" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn8" style="FsaCompactButtonStyle" size="54,138,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt8" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn9" style="FsaCompactButtonStyle" size="46,110,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt9" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn10" style="FsaCompactButtonStyle" size="54,80,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt10" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caCofMinBtn11" style="FsaCompactButtonStyle" size="75,59,28,17" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt11" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,28,17" sizelimits="none"/></Button>
-            <Button name="caSyncRef" style="FsaCompactButtonStyle" size="84,96,68,44" sizelimits="none" options="immediate" tooltip="同步当前选中和弦为 12 点主调">
-              <TextBox name="caCofHubTxt" options="transparent scaletext" style="FsaCofHubLabel" size="0,0,68,44" sizelimits="none"/>
+        <Horizontal margin="14,5,14,6" spacing="14" width="600" height="239">
+          <ImageView style="FsaCofWheelStyle" width="228" height="228">
+            <Button name="caCofMajBtn0" style="FsaCompactButtonStyle" size="98,12,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt0" options="transparent scaletext" style="FsaWheelTonicLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn1" style="FsaCompactButtonStyle" size="144,25,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt1" options="transparent scaletext" style="FsaWheelMajCoreLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn2" style="FsaCompactButtonStyle" size="178,59,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt2" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn3" style="FsaCompactButtonStyle" size="190,105,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt3" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn4" style="FsaCompactButtonStyle" size="178,151,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt4" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn5" style="FsaCompactButtonStyle" size="144,185,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt5" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn6" style="FsaCompactButtonStyle" size="98,198,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt6" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn7" style="FsaCompactButtonStyle" size="52,185,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt7" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn8" style="FsaCompactButtonStyle" size="18,151,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt8" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn9" style="FsaCompactButtonStyle" size="6,105,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt9" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn10" style="FsaCompactButtonStyle" size="18,59,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt10" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMajBtn11" style="FsaCompactButtonStyle" size="52,25,32,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt11" options="transparent scaletext" style="FsaWheelMajCoreLabel" size="0,0,32,18" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn0" style="FsaCompactButtonStyle" size="101,50,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt0" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn1" style="FsaCompactButtonStyle" size="129,58,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt1" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn2" style="FsaCompactButtonStyle" size="149,78,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt2" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn3" style="FsaCompactButtonStyle" size="156,106,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt3" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn4" style="FsaCompactButtonStyle" size="149,134,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt4" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn5" style="FsaCompactButtonStyle" size="129,154,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt5" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn6" style="FsaCompactButtonStyle" size="101,162,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt6" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn7" style="FsaCompactButtonStyle" size="73,154,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt7" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn8" style="FsaCompactButtonStyle" size="53,134,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt8" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn9" style="FsaCompactButtonStyle" size="46,106,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt9" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn10" style="FsaCompactButtonStyle" size="53,78,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt10" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caCofMinBtn11" style="FsaCompactButtonStyle" size="73,58,26,16" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt11" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,26,16" sizelimits="none"/></Button>
+            <Button name="caSyncRef" style="FsaCompactButtonStyle" size="82,94,64,40" sizelimits="none" options="immediate" tooltip="同步当前选中和弦为 12 点主调">
+              <TextBox name="caCofHubTxt" options="transparent scaletext" style="FsaCofHubLabel" size="0,0,64,40" sizelimits="none"/>
             </Button>
           </ImageView>
 
-          <Vertical margin="0,4,0,4" spacing="8" width="326" height="236">
-            <!-- Row 1: 声部变形 + 五度圈旋转 -->
-            <Horizontal margin="0" spacing="6" width="326" height="32">
-              <Variant name="langZh" width="236" height="32">
-                <ImageView style="ButtonGroupBackground" width="236" height="32">
-                  <Horizontal margin="2,1,2,1" spacing="0" width="232" height="30">
-                    <RadioButton name="caCofVoice" value="0" title="Triad" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
-                    <RadioButton name="caCofVoice" value="1" title="7th" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
-                    <RadioButton name="caCofVoice" value="2" title="9th" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
-                    <RadioButton name="caCofVoice" value="3" title="Sus" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
+          <Vertical margin="0,4,0,2" spacing="7" width="330" height="228">
+            <!-- Row 1: 声部变形 + 宿主原生矢量箭头五度圈旋转 -->
+            <Horizontal margin="0" spacing="6" width="330" height="32">
+              <Variant name="langZh" width="240" height="32">
+                <ImageView style="ButtonGroupBackground" width="240" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="236" height="30">
+                    <RadioButton name="caCofVoice" value="0" title="Triad" style="ChordSelectorButtonStyle" width="59" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="1" title="7th" style="ChordSelectorButtonStyle" width="59" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="2" title="9th" style="ChordSelectorButtonStyle" width="59" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="3" title="Sus" style="ChordSelectorButtonStyle" width="59" height="30" sizelimits="none" options="immediate"/>
                   </Horizontal>
                 </ImageView>
-                <ImageView style="ButtonGroupBackground" width="236" height="32">
-                  <Horizontal margin="2,1,2,1" spacing="0" width="232" height="30">
+                <ImageView style="ButtonGroupBackground" width="240" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="236" height="30">
                     <RadioButton name="caCofVoice" value="0" title="三和弦" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate"/>
                     <RadioButton name="caCofVoice" value="1" title="七和弦" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate"/>
-                    <RadioButton name="caCofVoice" value="2" title="九和弦" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate"/>
-                    <RadioButton name="caCofVoice" value="3" title="挂留" style="ChordSelectorButtonStyle" width="54" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="2" title="九和弦" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate"/>
+                    <RadioButton name="caCofVoice" value="3" title="挂留" style="ChordSelectorButtonStyle" width="56" height="30" sizelimits="none" options="immediate"/>
                   </Horizontal>
                 </ImageView>
               </Variant>
 
               <ImageView style="ButtonGroupBackground" width="84" height="32">
                 <Horizontal margin="2,1,2,1" spacing="0" width="80" height="30">
-                  <Button name="caCofPrev" title="◄" tooltip="逆时针旋转五度（降号方向）" style="ChordSelectorButtonStyle" width="40" height="30" sizelimits="none" options="immediate"/>
-                  <Button name="caCofNext" title="►" tooltip="顺时针旋转五度（升号方向）" style="ChordSelectorButtonStyle" width="40" height="30" sizelimits="none" options="immediate"/>
+                  <Button name="caCofPrev" icon="ChordLeftArrowIcon" tooltip="逆时针旋转五度（降号方向）" style="ChordSelectorButtonStyle" width="40" height="30" sizelimits="none" options="immediate"/>
+                  <Button name="caCofNext" icon="ChordRightArrowIcon" tooltip="顺时针旋转五度（升号方向）" style="ChordSelectorButtonStyle" width="40" height="30" sizelimits="none" options="immediate"/>
                 </Horizontal>
               </ImageView>
             </Horizontal>
 
             <!-- Row 2: 调内顺阶和弦标题 -->
-            <Variant name="langZh" width="326" height="18">
-              <Label title="Diatonic Scale Chords in Active Key (I – vii°)" width="326" height="18" style="FsaSubHintLabel"/>
-              <Label title="当前 12 点主调顺阶七和弦 / 三和弦速选（I – vii°）" width="326" height="18" style="FsaSubHintLabel"/>
+            <Variant name="langZh" width="330" height="18">
+              <Label title="Diatonic Scale Chords in Active Key (I – vii°)" width="330" height="18" style="FsaSubHintLabel"/>
+              <Label title="当前 12 点主调顺阶和弦速选（I – vii°）" width="330" height="18" style="FsaSubHintLabel"/>
             </Variant>
 
             <!-- Row 3: I, ii, iii, IV -->
-            <ImageView style="ButtonGroupBackground" width="326" height="50">
-              <Horizontal margin="3,2,3,2" spacing="0" width="320" height="46">
-                <Button name="caCofDiaBtn0" style="FsaCompactButtonStyle" width="80" height="46" sizelimits="none" options="immediate">
-                  <Vertical margin="0,4,0,4" spacing="0" width="80" height="38">
-                    <TextBox name="caCofDiaTxt0" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="80" height="22" sizelimits="none"/>
-                    <Label title="I" style="FsaCofDiaDegLabel" width="80" height="14"/>
+            <ImageView style="ButtonGroupBackground" width="330" height="48">
+              <Horizontal margin="3,2,3,2" spacing="0" width="324" height="44">
+                <Button name="caCofDiaBtn0" style="FsaCompactButtonStyle" width="81" height="44" sizelimits="none" options="immediate">
+                  <Vertical margin="0,3,0,3" spacing="0" width="81" height="38">
+                    <TextBox name="caCofDiaTxt0" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="81" height="22" sizelimits="none"/>
+                    <Label title="I" style="FsaCofDiaDegLabel" width="81" height="14"/>
                   </Vertical>
                 </Button>
-                <Button name="caCofDiaBtn1" style="FsaCompactButtonStyle" width="80" height="46" sizelimits="none" options="immediate">
-                  <Vertical margin="0,4,0,4" spacing="0" width="80" height="38">
-                    <TextBox name="caCofDiaTxt1" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="80" height="22" sizelimits="none"/>
-                    <Label title="ii" style="FsaCofDiaDegLabel" width="80" height="14"/>
+                <Button name="caCofDiaBtn1" style="FsaCompactButtonStyle" width="81" height="44" sizelimits="none" options="immediate">
+                  <Vertical margin="0,3,0,3" spacing="0" width="81" height="38">
+                    <TextBox name="caCofDiaTxt1" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="81" height="22" sizelimits="none"/>
+                    <Label title="ii" style="FsaCofDiaDegLabel" width="81" height="14"/>
                   </Vertical>
                 </Button>
-                <Button name="caCofDiaBtn2" style="FsaCompactButtonStyle" width="80" height="46" sizelimits="none" options="immediate">
-                  <Vertical margin="0,4,0,4" spacing="0" width="80" height="38">
-                    <TextBox name="caCofDiaTxt2" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="80" height="22" sizelimits="none"/>
-                    <Label title="iii" style="FsaCofDiaDegLabel" width="80" height="14"/>
+                <Button name="caCofDiaBtn2" style="FsaCompactButtonStyle" width="81" height="44" sizelimits="none" options="immediate">
+                  <Vertical margin="0,3,0,3" spacing="0" width="81" height="38">
+                    <TextBox name="caCofDiaTxt2" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="81" height="22" sizelimits="none"/>
+                    <Label title="iii" style="FsaCofDiaDegLabel" width="81" height="14"/>
                   </Vertical>
                 </Button>
-                <Button name="caCofDiaBtn3" style="FsaCompactButtonStyle" width="80" height="46" sizelimits="none" options="immediate">
-                  <Vertical margin="0,4,0,4" spacing="0" width="80" height="38">
-                    <TextBox name="caCofDiaTxt3" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="80" height="22" sizelimits="none"/>
-                    <Label title="IV" style="FsaCofDiaDegLabel" width="80" height="14"/>
+                <Button name="caCofDiaBtn3" style="FsaCompactButtonStyle" width="81" height="44" sizelimits="none" options="immediate">
+                  <Vertical margin="0,3,0,3" spacing="0" width="81" height="38">
+                    <TextBox name="caCofDiaTxt3" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="81" height="22" sizelimits="none"/>
+                    <Label title="IV" style="FsaCofDiaDegLabel" width="81" height="14"/>
                   </Vertical>
                 </Button>
               </Horizontal>
             </ImageView>
 
             <!-- Row 4: V, vi, vii° -->
-            <ImageView style="ButtonGroupBackground" width="326" height="50">
-              <Horizontal margin="4,2,4,2" spacing="0" width="318" height="46">
-                <Button name="caCofDiaBtn4" style="FsaCompactButtonStyle" width="106" height="46" sizelimits="none" options="immediate">
-                  <Vertical margin="0,4,0,4" spacing="0" width="106" height="38">
-                    <TextBox name="caCofDiaTxt4" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="106" height="22" sizelimits="none"/>
-                    <Label title="V" style="FsaCofDiaDegLabel" width="106" height="14"/>
+            <ImageView style="ButtonGroupBackground" width="330" height="48">
+              <Horizontal margin="3,2,3,2" spacing="0" width="324" height="44">
+                <Button name="caCofDiaBtn4" style="FsaCompactButtonStyle" width="108" height="44" sizelimits="none" options="immediate">
+                  <Vertical margin="0,3,0,3" spacing="0" width="108" height="38">
+                    <TextBox name="caCofDiaTxt4" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="108" height="22" sizelimits="none"/>
+                    <Label title="V" style="FsaCofDiaDegLabel" width="108" height="14"/>
                   </Vertical>
                 </Button>
-                <Button name="caCofDiaBtn5" style="FsaCompactButtonStyle" width="106" height="46" sizelimits="none" options="immediate">
-                  <Vertical margin="0,4,0,4" spacing="0" width="106" height="38">
-                    <TextBox name="caCofDiaTxt5" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="106" height="22" sizelimits="none"/>
-                    <Label title="vi" style="FsaCofDiaDegLabel" width="106" height="14"/>
+                <Button name="caCofDiaBtn5" style="FsaCompactButtonStyle" width="108" height="44" sizelimits="none" options="immediate">
+                  <Vertical margin="0,3,0,3" spacing="0" width="108" height="38">
+                    <TextBox name="caCofDiaTxt5" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="108" height="22" sizelimits="none"/>
+                    <Label title="vi" style="FsaCofDiaDegLabel" width="108" height="14"/>
                   </Vertical>
                 </Button>
-                <Button name="caCofDiaBtn6" style="FsaCompactButtonStyle" width="106" height="46" sizelimits="none" options="immediate">
-                  <Vertical margin="0,4,0,4" spacing="0" width="106" height="38">
-                    <TextBox name="caCofDiaTxt6" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="106" height="22" sizelimits="none"/>
-                    <Label title="vii°" style="FsaCofDiaDegLabel" width="106" height="14"/>
+                <Button name="caCofDiaBtn6" style="FsaCompactButtonStyle" width="108" height="44" sizelimits="none" options="immediate">
+                  <Vertical margin="0,3,0,3" spacing="0" width="108" height="38">
+                    <TextBox name="caCofDiaTxt6" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="108" height="22" sizelimits="none"/>
+                    <Label title="vii°" style="FsaCofDiaDegLabel" width="108" height="14"/>
                   </Vertical>
                 </Button>
               </Horizontal>
             </ImageView>
 
             <!-- Row 5: 简明交互提示 -->
-            <Variant name="langZh" width="326" height="38">
-              <Vertical margin="0" spacing="2" width="326" height="38">
-                <Label title="Outer ring: 12 Major keys  ·  Inner ring: 12 relative Minor keys" width="326" height="16" style="FsaSubHintLabel"/>
-                <Label title="Blue wedge = active key core (IV-I-V / ii-vi-iii) · Click hub to sync" width="326" height="16" style="FsaSubHintLabel"/>
+            <Variant name="langZh" width="330" height="36">
+              <Vertical margin="0" spacing="2" width="330" height="36">
+                <Label title="Outer ring: 12 Major keys  ·  Inner ring: 12 relative Minor keys" width="330" height="16" style="FsaSubHintLabel"/>
+                <Label title="Blue wedge = active key core (IV-I-V / ii-vi-iii) · Click hub to sync" width="330" height="16" style="FsaSubHintLabel"/>
               </Vertical>
-              <Vertical margin="0" spacing="2" width="326" height="38">
-                <Label title="外圈：12 大调和弦  ·  内圈：12 关系小调和弦（点击即写入）" width="326" height="16" style="FsaSubHintLabel"/>
-                <Label title="蓝色扇区为当前调内 6 核心和弦 · 点击圆心同步当前和弦为主调" width="326" height="16" style="FsaSubHintLabel"/>
+              <Vertical margin="0" spacing="2" width="330" height="36">
+                <Label title="外圈：12 大调和弦  ·  内圈：12 关系小调和弦（点击即写入）" width="330" height="16" style="FsaSubHintLabel"/>
+                <Label title="蓝色扇区为当前调内 6 核心和弦 · 点击圆心同步当前和弦为主调" width="330" height="16" style="FsaSubHintLabel"/>
               </Vertical>
             </Variant>
           </Vertical>
