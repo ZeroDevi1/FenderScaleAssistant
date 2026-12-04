@@ -120,21 +120,37 @@ enum class CursorThemeState : uint8_t {
     kRestoring = 2,   // 切回默认主题/关闭 Mod 后的短暂恢复窗口：恢复全部可见视图后立即物理脱钩
 };
 
+constexpr size_t kMusicTimeLinePaletteCount = 5;
+constexpr size_t kMusicTimeLinePaletteOffsets[kMusicTimeLinePaletteCount] = {
+    kMusicTimeLineActivePaletteOffset,
+    kMusicTimeLineInactivePaletteOffset,
+    kMusicTimeLineBackgroundPaletteOffset,
+    kMusicTimeLineActiveLoopPaletteOffset,
+    kMusicTimeLineInactiveLoopPaletteOffset,
+};
+
+constexpr size_t kMaxTrackedMusicVtables = 4;
+
+struct PaletteColorBackup {
+    uint32_t colors[kMusicTimeLinePaletteCount][5] = {};
+    bool valid = false;
+};
+
 HookHandle g_drawMusicBgHook;
-HookHandle g_drawVertGridHook;
 HookHandle g_drawGridHook;
 HookHandle g_updateCursorHook;
 CursorSpriteSetColorFn g_cursorSpriteSetColorFn = nullptr;
 UpdateCursorColorFn g_rawUpdateCursorFn = nullptr;
 
 std::atomic<int> g_pianoRollTheme{0};
-std::atomic<uintptr_t> g_musicTimeLineVtable{0};
+std::atomic<uintptr_t> g_musicTimeLineVtables[kMaxTrackedMusicVtables] = {};
 std::atomic<uint8_t> g_cursorState{static_cast<uint8_t>(CursorThemeState::kNative)};
 std::atomic<bool> g_cursorColorReadSafe{false};
 std::atomic<uint32_t> g_savedMainCursorColor{0};
 std::atomic<uint32_t> g_savedAuxCursorColor{0};
 std::atomic<uint32_t> g_restoreGen{0};
 std::atomic<bool> g_restoreDetachScheduled{false};
+PaletteColorBackup g_nativePaletteBackup{};
 
 thread_local LightPaletteKind g_activeLightDrawKind = LightPaletteKind::kNone;
 thread_local int g_activeLightDrawTheme = 0;
@@ -153,6 +169,12 @@ template <typename Fn>
 Fn GetVtableMethod(void* obj, size_t offset) noexcept {
     auto* vtable = *reinterpret_cast<uint8_t* const*>(obj);
     return *reinterpret_cast<Fn const*>(vtable + offset);
+}
+
+uint32_t ReadU32(const uint8_t* src, size_t offset) noexcept {
+    uint32_t v = 0;
+    std::memcpy(&v, src + offset, sizeof(v));
+    return v;
 }
 
 void WriteU32(uint8_t* dst, size_t offset, uint32_t value) noexcept {
@@ -174,25 +196,49 @@ LightPaletteKind ClassifyMusicPalette(void* musicTimeLine, const uint8_t* palett
     }
 }
 
+LightPaletteKind PaletteIndexToKind(size_t idx) noexcept {
+    switch (idx) {
+        case 0: return LightPaletteKind::kActive;
+        case 1: return LightPaletteKind::kInactive;
+        case 2: return LightPaletteKind::kOutside;
+        case 3: return LightPaletteKind::kActiveLoop;
+        case 4: return LightPaletteKind::kInactiveLoop;
+        default: return LightPaletteKind::kOutside;
+    }
+}
+
+uint32_t ActiveBlackKeyColorForTheme(int theme) noexcept {
+    if (theme == 2) return MakeAbgr(219, 213, 200);
+    if (theme == 3) return MakeAbgr(214, 214, 214);
+    return MakeAbgr(220, 220, 220);
+}
+
+bool IsAnyLightThemeBlackKeyColor(uint32_t c) noexcept {
+    return c == MakeAbgr(220, 220, 220) ||
+           c == MakeAbgr(219, 213, 200) ||
+           c == MakeAbgr(214, 214, 214);
+}
+
+// 全部网格线均使用与浅色背景预混合好的不透明实色（alpha=0xFF），避免每帧上百条全高竖线触发 Alpha 混合慢路径
 void ApplyLightThemeColors(uint8_t* palette, int theme, LightPaletteKind kind) noexcept {
     uint32_t blackRow = MakeAbgr(220, 220, 220);
     uint32_t whiteRow = MakeAbgr(242, 242, 242);
-    uint32_t gridNormal = MakeAbgr(0, 0, 0, 0x1A);
-    uint32_t gridBeat = MakeAbgr(0, 0, 0, 0x42);
-    uint32_t gridBar = MakeAbgr(0, 0, 0, 0x96);
+    uint32_t gridNormal = MakeAbgr(210, 210, 212);
+    uint32_t gridBeat = MakeAbgr(178, 178, 182);
+    uint32_t gridBar = MakeAbgr(118, 120, 126);
 
     if (theme == 2) {
         blackRow = MakeAbgr(219, 213, 200);
         whiteRow = MakeAbgr(239, 235, 226);
-        gridNormal = MakeAbgr(0, 0, 0, 0x18);
-        gridBeat = MakeAbgr(0, 0, 0, 0x3C);
-        gridBar = MakeAbgr(0, 0, 0, 0x8A);
+        gridNormal = MakeAbgr(209, 204, 194);
+        gridBeat = MakeAbgr(180, 174, 162);
+        gridBar = MakeAbgr(126, 120, 108);
     } else if (theme == 3) {
         blackRow = MakeAbgr(214, 214, 214);
         whiteRow = MakeAbgr(247, 247, 247);
-        gridNormal = MakeAbgr(0, 0, 0, 0x1E);
-        gridBeat = MakeAbgr(0, 0, 0, 0x4A);
-        gridBar = MakeAbgr(0, 0, 0, 0xA8);
+        gridNormal = MakeAbgr(204, 204, 208);
+        gridBeat = MakeAbgr(168, 168, 174);
+        gridBar = MakeAbgr(104, 106, 112);
     }
 
     switch (kind) {
@@ -202,32 +248,44 @@ void ApplyLightThemeColors(uint8_t* palette, int theme, LightPaletteKind kind) n
             if (theme == 2) {
                 blackRow = MakeAbgr(213, 213, 209);
                 whiteRow = MakeAbgr(234, 235, 232);
+                gridNormal = MakeAbgr(204, 204, 200);
+                gridBeat = MakeAbgr(176, 176, 172);
+                gridBar = MakeAbgr(122, 124, 120);
             } else if (theme == 3) {
                 blackRow = MakeAbgr(208, 216, 226);
                 whiteRow = MakeAbgr(239, 245, 252);
+                gridNormal = MakeAbgr(198, 206, 216);
+                gridBeat = MakeAbgr(162, 174, 188);
+                gridBar = MakeAbgr(104, 116, 132);
             } else {
                 blackRow = MakeAbgr(213, 221, 232);
                 whiteRow = MakeAbgr(235, 241, 248);
+                gridNormal = MakeAbgr(204, 212, 222);
+                gridBeat = MakeAbgr(172, 182, 196);
+                gridBar = MakeAbgr(116, 128, 144);
             }
             break;
         case LightPaletteKind::kInactive:
             if (theme == 2) {
                 blackRow = MakeAbgr(205, 200, 190);
                 whiteRow = MakeAbgr(224, 220, 212);
+                gridNormal = MakeAbgr(198, 193, 184);
+                gridBeat = MakeAbgr(174, 169, 160);
+                gridBar = MakeAbgr(130, 125, 116);
             } else {
                 blackRow = MakeAbgr(206, 206, 206);
                 whiteRow = MakeAbgr(226, 226, 226);
+                gridNormal = MakeAbgr(198, 198, 200);
+                gridBeat = MakeAbgr(172, 172, 176);
+                gridBar = MakeAbgr(126, 128, 132);
             }
-            gridNormal = MakeAbgr(0, 0, 0, 0x16);
-            gridBeat = MakeAbgr(0, 0, 0, 0x34);
-            gridBar = MakeAbgr(0, 0, 0, 0x7A);
             break;
         case LightPaletteKind::kInactiveLoop:
             blackRow = MakeAbgr(200, 207, 216);
             whiteRow = MakeAbgr(220, 227, 236);
-            gridNormal = MakeAbgr(0, 0, 0, 0x16);
-            gridBeat = MakeAbgr(0, 0, 0, 0x34);
-            gridBar = MakeAbgr(0, 0, 0, 0x7A);
+            gridNormal = MakeAbgr(192, 200, 210);
+            gridBeat = MakeAbgr(166, 176, 188);
+            gridBar = MakeAbgr(122, 132, 146);
             break;
         case LightPaletteKind::kOutside:
         case LightPaletteKind::kNone:
@@ -235,13 +293,16 @@ void ApplyLightThemeColors(uint8_t* palette, int theme, LightPaletteKind kind) n
             if (theme == 2) {
                 blackRow = MakeAbgr(195, 192, 185);
                 whiteRow = MakeAbgr(211, 208, 202);
+                gridNormal = MakeAbgr(188, 185, 178);
+                gridBeat = MakeAbgr(168, 165, 158);
+                gridBar = MakeAbgr(134, 130, 124);
             } else {
                 blackRow = MakeAbgr(196, 198, 202);
                 whiteRow = MakeAbgr(212, 214, 218);
+                gridNormal = MakeAbgr(188, 190, 194);
+                gridBeat = MakeAbgr(168, 170, 174);
+                gridBar = MakeAbgr(132, 135, 140);
             }
-            gridNormal = MakeAbgr(0, 0, 0, 0x14);
-            gridBeat = MakeAbgr(0, 0, 0, 0x2C);
-            gridBar = MakeAbgr(0, 0, 0, 0x68);
             break;
     }
 
@@ -270,57 +331,108 @@ uint32_t LightHorizontalLineBaseColor(int theme, LightPaletteKind kind) noexcept
     }
 }
 
-class ScopedLightPalette {
+void BackupNativePalettesIfNeeded(const uint8_t* musicTimeLineBase) noexcept {
+    const uint32_t curActiveBlack = ReadU32(musicTimeLineBase + kMusicTimeLineActivePaletteOffset, kPaletteBlackKeyColorOffset);
+    if (IsAnyLightThemeBlackKeyColor(curActiveBlack)) {
+        return;
+    }
+    for (size_t i = 0; i < kMusicTimeLinePaletteCount; ++i) {
+        const uint8_t* pal = musicTimeLineBase + kMusicTimeLinePaletteOffsets[i];
+        g_nativePaletteBackup.colors[i][0] = ReadU32(pal, kPaletteBlackKeyColorOffset);
+        g_nativePaletteBackup.colors[i][1] = ReadU32(pal, kPaletteWhiteKeyColorOffset);
+        g_nativePaletteBackup.colors[i][2] = ReadU32(pal, kPaletteGridThickColorOffset);
+        g_nativePaletteBackup.colors[i][3] = ReadU32(pal, kPaletteGridThick2ColorOffset);
+        g_nativePaletteBackup.colors[i][4] = ReadU32(pal, kPaletteGridNormalColorOffset);
+    }
+    g_nativePaletteBackup.valid = true;
+}
+
+// 原地同步 5 套调色板的纯 POD 颜色槽位（不动线宽与 Pen style）：
+// 稳态热路径只需 1 次 4 字节整数比较，彻底省去每帧影子拷贝与全宿主 drawVertGrid Hook
+bool SyncInPlaceLightPalettes(void* musicTimeLine, int theme) noexcept {
+    if (!musicTimeLine || theme <= 0) return false;
+    auto* base = static_cast<uint8_t*>(musicTimeLine);
+    const uint32_t expectedBlack = ActiveBlackKeyColorForTheme(theme);
+    const uint32_t curActiveBlack = ReadU32(base + kMusicTimeLineActivePaletteOffset, kPaletteBlackKeyColorOffset);
+    if (curActiveBlack == expectedBlack) {
+        return false; // 已是目标浅色主题，0 写入直接返回
+    }
+    BackupNativePalettesIfNeeded(base);
+    for (size_t i = 0; i < kMusicTimeLinePaletteCount; ++i) {
+        ApplyLightThemeColors(base + kMusicTimeLinePaletteOffsets[i], theme, PaletteIndexToKind(i));
+    }
+    return true;
+}
+
+void RestoreInPlaceNativePalettes(void* musicTimeLine) noexcept {
+    if (!musicTimeLine || !g_nativePaletteBackup.valid) return;
+    auto* base = static_cast<uint8_t*>(musicTimeLine);
+    const uint32_t curActiveBlack = ReadU32(base + kMusicTimeLineActivePaletteOffset, kPaletteBlackKeyColorOffset);
+    if (!IsAnyLightThemeBlackKeyColor(curActiveBlack)) {
+        return; // 已是宿主原生色，避免重复写入
+    }
+    for (size_t i = 0; i < kMusicTimeLinePaletteCount; ++i) {
+        uint8_t* pal = base + kMusicTimeLinePaletteOffsets[i];
+        WriteU32(pal, kPaletteBlackKeyColorOffset, g_nativePaletteBackup.colors[i][0]);
+        WriteU32(pal, kPaletteWhiteKeyColorOffset, g_nativePaletteBackup.colors[i][1]);
+        WriteU32(pal, kPaletteGridThickColorOffset, g_nativePaletteBackup.colors[i][2]);
+        WriteU32(pal, kPaletteGridThick2ColorOffset, g_nativePaletteBackup.colors[i][3]);
+        WriteU32(pal, kPaletteGridNormalColorOffset, g_nativePaletteBackup.colors[i][4]);
+    }
+}
+
+class ScopedLightDrawTag {
 public:
-    ScopedLightPalette(void* musicTimeLine, void* drawContext, int theme, bool setThreadKind) noexcept
-        : setThreadKind_(setThreadKind),
-          prevKind_(g_activeLightDrawKind),
-          prevTheme_(g_activeLightDrawTheme) {
+    ScopedLightDrawTag(void* musicTimeLine, void* drawContext, int theme) noexcept
+        : prevKind_(g_activeLightDrawKind), prevTheme_(g_activeLightDrawTheme) {
         if (!musicTimeLine || !drawContext || theme <= 0) return;
-        auto** slot = reinterpret_cast<uint8_t**>(
-            static_cast<uint8_t*>(drawContext) + kDrawContextPalettePtrOffset);
-        uint8_t* orig = *slot;
-        if (!orig) return;
-
-        const LightPaletteKind kind = ClassifyMusicPalette(musicTimeLine, orig);
-        std::memcpy(shadow_, orig, kMusicTimeLinePaletteSize);
-        ApplyLightThemeColors(shadow_, theme, kind);
-
-        slot_ = slot;
-        orig_ = orig;
-        *slot_ = shadow_;
-        if (setThreadKind_) {
-            g_activeLightDrawKind = kind;
-            g_activeLightDrawTheme = theme;
-        }
+        const auto* orig = *reinterpret_cast<const uint8_t* const*>(
+            static_cast<const uint8_t*>(drawContext) + kDrawContextPalettePtrOffset);
+        g_activeLightDrawKind = ClassifyMusicPalette(musicTimeLine, orig);
+        g_activeLightDrawTheme = theme;
     }
 
-    ~ScopedLightPalette() noexcept {
-        if (setThreadKind_) {
-            g_activeLightDrawKind = prevKind_;
-            g_activeLightDrawTheme = prevTheme_;
-        }
-        if (slot_) {
-            *slot_ = orig_;
-        }
+    ~ScopedLightDrawTag() noexcept {
+        g_activeLightDrawKind = prevKind_;
+        g_activeLightDrawTheme = prevTheme_;
     }
 
-    ScopedLightPalette(const ScopedLightPalette&) = delete;
-    ScopedLightPalette& operator=(const ScopedLightPalette&) = delete;
+    ScopedLightDrawTag(const ScopedLightDrawTag&) = delete;
+    ScopedLightDrawTag& operator=(const ScopedLightDrawTag&) = delete;
 
 private:
-    alignas(16) uint8_t shadow_[kMusicTimeLinePaletteSize] = {};
-    uint8_t** slot_ = nullptr;
-    uint8_t* orig_ = nullptr;
-    bool setThreadKind_ = false;
     LightPaletteKind prevKind_ = LightPaletteKind::kNone;
     int prevTheme_ = 0;
 };
 
+void RegisterMusicTimeLineVtable(uintptr_t vt) noexcept {
+    if (vt == 0) return;
+    for (size_t i = 0; i < kMaxTrackedMusicVtables; ++i) {
+        const uintptr_t existing = g_musicTimeLineVtables[i].load(std::memory_order_acquire);
+        if (existing == vt) {
+            return;
+        }
+        if (existing == 0) {
+            uintptr_t expected = 0;
+            if (g_musicTimeLineVtables[i].compare_exchange_strong(
+                    expected, vt, std::memory_order_release, std::memory_order_acquire) ||
+                expected == vt) {
+                return;
+            }
+        }
+    }
+}
+
 bool IsMusicTimeLineObject(void* obj) noexcept {
-    const uintptr_t expectedVtable = g_musicTimeLineVtable.load(std::memory_order_acquire);
-    return obj && expectedVtable != 0 &&
-           *reinterpret_cast<const uintptr_t*>(obj) == expectedVtable;
+    if (!obj) return false;
+    const uintptr_t vt = *reinterpret_cast<const uintptr_t*>(obj);
+    if (vt == 0) return false;
+    for (size_t i = 0; i < kMaxTrackedMusicVtables; ++i) {
+        const uintptr_t known = g_musicTimeLineVtables[i].load(std::memory_order_acquire);
+        if (known == 0) return false;
+        if (known == vt) return true;
+    }
+    return false;
 }
 
 bool IsTimeLineRecording(void* timeLineView) noexcept {
@@ -493,40 +605,23 @@ void DetourDrawMusicBackground(void* musicTimeLine, void* drawContext) {
     }
 
     if (musicTimeLine) {
-        const uintptr_t observed = *reinterpret_cast<const uintptr_t*>(musicTimeLine);
-        if (observed != 0 && g_musicTimeLineVtable.load(std::memory_order_relaxed) != observed) {
-            g_musicTimeLineVtable.store(observed, std::memory_order_release);
-        }
+        RegisterMusicTimeLineVtable(*reinterpret_cast<const uintptr_t*>(musicTimeLine));
     }
 
     const int theme = g_pianoRollTheme.load(std::memory_order_relaxed);
     if (theme > 0) {
-        ApplyDarkPlayheadCursorIfNeeded(musicTimeLine);
-        ScopedLightPalette lightPalette(musicTimeLine, drawContext, theme, true);
+        if (SyncInPlaceLightPalettes(musicTimeLine, theme)) {
+            g_cursorState.store(static_cast<uint8_t>(CursorThemeState::kDarkApplied), std::memory_order_release);
+            ApplyDarkPlayheadCursorIfNeeded(musicTimeLine);
+        }
+        ScopedLightDrawTag lightTag(musicTimeLine, drawContext, theme);
         origFn(musicTimeLine, drawContext);
     } else {
         if (g_cursorState.load(std::memory_order_acquire) != static_cast<uint8_t>(CursorThemeState::kNative)) {
+            RestoreInPlaceNativePalettes(musicTimeLine);
             RestoreNativePlayheadCursor(musicTimeLine);
         }
         origFn(musicTimeLine, drawContext);
-    }
-}
-
-void DetourDrawVertGrid(void* timeLineView, void* drawContext) {
-    ScopedHookCall guard(g_drawVertGridHook);
-    auto origFn = g_drawVertGridHook.Next<DrawMusicTimeLineFn>();
-    if (!origFn) return;
-    if (!guard.ShouldRun()) {
-        origFn(timeLineView, drawContext);
-        return;
-    }
-
-    const int theme = g_pianoRollTheme.load(std::memory_order_relaxed);
-    if (theme > 0 && IsMusicTimeLineObject(timeLineView)) {
-        ScopedLightPalette lightPalette(timeLineView, drawContext, theme, false);
-        origFn(timeLineView, drawContext);
-    } else {
-        origFn(timeLineView, drawContext);
     }
 }
 
@@ -584,26 +679,21 @@ public:
         }
         res.abiChecksPassed += 1;
 
+        // 仅用 vgAddr 动态定位 MusicEditView 虚表，不再 Hook 全宿主基类 drawVertGrid
         const uintptr_t vt = SignatureResolver::FindVtableByAdjacentSlots(
             pe, bgAddr, vgAddr, kMusicTimeLineDrawBgVtableOffset);
         if (vt != 0) {
-            g_musicTimeLineVtable.store(vt, std::memory_order_release);
+            RegisterMusicTimeLineVtable(vt);
         }
 
-        const bool okBg = HookRegistry::RegisterHook(
-            Id(), "drawMusicBg", bgAddr, reinterpret_cast<void*>(&DetourDrawMusicBackground),
-            g_drawMusicBgHook, HookPolicy::Exclusive, false);
-        const bool okVg = okBg && HookRegistry::RegisterHook(
-            Id(), "drawVertGrid", vgAddr, reinterpret_cast<void*>(&DetourDrawVertGrid),
-            g_drawVertGridHook, HookPolicy::Exclusive, false);
-
-        if (!okVg) {
-            HookRegistry::DisableModHooks(Id(), true, 100);
+        if (!HookRegistry::RegisterHook(
+                Id(), "drawMusicBg", bgAddr, reinterpret_cast<void*>(&DetourDrawMusicBackground),
+                g_drawMusicBgHook, HookPolicy::Exclusive, false)) {
             res.status = ModHealthStatus::Failed;
-            res.detail = "failed to install palette hooks";
+            res.detail = "failed to install drawMusicBg hook";
             return res;
         }
-        res.installedHooks += 2;
+        res.installedHooks += 1;
 
         // 通过 HookPolicy::Chainable 与 scale-assistant 链式共享 drawGrid 入口，互不冲突
         bool gridLineReady = false;
@@ -649,7 +739,7 @@ public:
 
         res.status = (gridLineReady && cursorReady) ? ModHealthStatus::Active : ModHealthStatus::Degraded;
         std::ostringstream oss;
-        oss << "palette=1, gridLines=" << (gridLineReady ? 1 : 0) << ", darkCursor=" << (cursorReady ? 1 : 0);
+        oss << "inPlacePalette=1, gridLines=" << (gridLineReady ? 1 : 0) << ", darkCursor=" << (cursorReady ? 1 : 0);
         res.detail = oss.str();
         return res;
     }
@@ -673,7 +763,6 @@ public:
             g_restoreGen.fetch_add(1, std::memory_order_acq_rel);
             g_restoreDetachScheduled.store(false, std::memory_order_release);
             HookRegistry::SetHookEnabled(g_drawMusicBgHook, true);
-            HookRegistry::SetHookEnabled(g_drawVertGridHook, true);
             if (g_drawGridHook.IsRegistered()) {
                 HookRegistry::SetHookEnabled(g_drawGridHook, true);
             }
@@ -683,8 +772,7 @@ public:
             return;
         }
 
-        // 默认深色主题或 Mod 已关闭：立即物理脱钩 3 个非恢复 Hook
-        HookRegistry::SetHookEnabled(g_drawVertGridHook, false);
+        // 默认深色主题或 Mod 已关闭：立即物理脱钩非恢复 Hook
         if (g_drawGridHook.IsRegistered()) {
             HookRegistry::SetHookEnabled(g_drawGridHook, false);
         }
@@ -694,10 +782,10 @@ public:
 
         const auto curState = static_cast<CursorThemeState>(g_cursorState.load(std::memory_order_acquire));
         if (curState == CursorThemeState::kNative) {
-            // 从未涂黑过播放线：立刻物理脱钩 drawMusicBg，0 延迟、0 Hook 开销
+            // 从未修改过调色板/播放线：立刻物理脱钩 drawMusicBg，0 延迟、0 Hook 开销
             HookRegistry::SetHookEnabled(g_drawMusicBgHook, false);
         } else {
-            // 曾涂黑过播放线：短暂保留 drawMusicBg 进入恢复态，重绘还原全部可见视图后 250ms 自动脱钩
+            // 曾修改过浅色调色板/播放线：短暂保留 drawMusicBg 进入恢复态，重绘还原后 250ms 自动脱钩
             g_restoreGen.fetch_add(1, std::memory_order_acq_rel);
             g_restoreDetachScheduled.store(false, std::memory_order_release);
             g_cursorState.store(static_cast<uint8_t>(CursorThemeState::kRestoring), std::memory_order_release);
@@ -711,6 +799,9 @@ public:
         g_cursorColorReadSafe.store(false, std::memory_order_release);
         g_cursorState.store(static_cast<uint8_t>(CursorThemeState::kNative), std::memory_order_release);
         g_restoreDetachScheduled.store(false, std::memory_order_release);
+        for (auto& slot : g_musicTimeLineVtables) {
+            slot.store(0, std::memory_order_release);
+        }
     }
 };
 
