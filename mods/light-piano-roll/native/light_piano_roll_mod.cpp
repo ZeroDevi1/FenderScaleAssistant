@@ -120,11 +120,11 @@ enum class CursorThemeState : uint8_t {
     kRestoring = 2,   // 切回默认主题/关闭 Mod 后的短暂恢复窗口：恢复全部可见视图后立即物理脱钩
 };
 
-constexpr size_t kMusicTimeLinePaletteCount = 5;
+// 仅同步事件内部的 4 套调色板；+0x1A8 仅供事件外深色空白画布绘制竖向网格线（0x10E1310），必须保留宿主原色
+constexpr size_t kMusicTimeLinePaletteCount = 4;
 constexpr size_t kMusicTimeLinePaletteOffsets[kMusicTimeLinePaletteCount] = {
     kMusicTimeLineActivePaletteOffset,
     kMusicTimeLineInactivePaletteOffset,
-    kMusicTimeLineBackgroundPaletteOffset,
     kMusicTimeLineActiveLoopPaletteOffset,
     kMusicTimeLineInactiveLoopPaletteOffset,
 };
@@ -200,9 +200,8 @@ LightPaletteKind PaletteIndexToKind(size_t idx) noexcept {
     switch (idx) {
         case 0: return LightPaletteKind::kActive;
         case 1: return LightPaletteKind::kInactive;
-        case 2: return LightPaletteKind::kOutside;
-        case 3: return LightPaletteKind::kActiveLoop;
-        case 4: return LightPaletteKind::kInactiveLoop;
+        case 2: return LightPaletteKind::kActiveLoop;
+        case 3: return LightPaletteKind::kInactiveLoop;
         default: return LightPaletteKind::kOutside;
     }
 }
@@ -290,20 +289,7 @@ void ApplyLightThemeColors(uint8_t* palette, int theme, LightPaletteKind kind) n
         case LightPaletteKind::kOutside:
         case LightPaletteKind::kNone:
         default:
-            if (theme == 2) {
-                blackRow = MakeAbgr(195, 192, 185);
-                whiteRow = MakeAbgr(211, 208, 202);
-                gridNormal = MakeAbgr(188, 185, 178);
-                gridBeat = MakeAbgr(168, 165, 158);
-                gridBar = MakeAbgr(134, 130, 124);
-            } else {
-                blackRow = MakeAbgr(196, 198, 202);
-                whiteRow = MakeAbgr(212, 214, 218);
-                gridNormal = MakeAbgr(188, 190, 194);
-                gridBeat = MakeAbgr(168, 170, 174);
-                gridBar = MakeAbgr(132, 135, 140);
-            }
-            break;
+            return;
     }
 
     WriteU32(palette, kPaletteBlackKeyColorOffset, blackRow);
@@ -347,7 +333,7 @@ void BackupNativePalettesIfNeeded(const uint8_t* musicTimeLineBase) noexcept {
     g_nativePaletteBackup.valid = true;
 }
 
-// 原地同步 5 套调色板的纯 POD 颜色槽位（不动线宽与 Pen style）：
+// 原地同步事件内部 4 套调色板的纯 POD 颜色槽位（不动线宽、Pen style 与事件外 +0x1A8 调色板）：
 // 稳态热路径只需 1 次 4 字节整数比较，彻底省去每帧影子拷贝与全宿主 drawVertGrid Hook
 bool SyncInPlaceLightPalettes(void* musicTimeLine, int theme) noexcept {
     if (!musicTimeLine || theme <= 0) return false;
@@ -589,7 +575,9 @@ void DetourDrawGridLightLines(
     }
 
     uint64_t effectiveLineBase = arg5;
-    if (g_activeLightDrawKind != LightPaletteKind::kNone && g_activeLightDrawTheme > 0) {
+    if (g_activeLightDrawKind != LightPaletteKind::kNone &&
+        g_activeLightDrawKind != LightPaletteKind::kOutside &&
+        g_activeLightDrawTheme > 0) {
         effectiveLineBase = LightHorizontalLineBaseColor(g_activeLightDrawTheme, g_activeLightDrawKind);
     }
     origFn(pitchScaleModel, graphics, clipRect, bgColor, effectiveLineBase, arg6, arg7);
