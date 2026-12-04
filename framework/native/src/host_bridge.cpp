@@ -96,8 +96,10 @@ bool VtableTypeCache::Matches(const void* obj, const char* expectedClassName) no
     if (vt == positive_.load(std::memory_order_acquire)) {
         return true;
     }
-    if (vt == negative_.load(std::memory_order_acquire)) {
-        return false;
+    for (size_t i = 0; i < kNegativeSlots; ++i) {
+        if (vt == negatives_[i].load(std::memory_order_acquire)) {
+            return false;
+        }
     }
     const char* name = HostBridge::GetCclClassName(obj);
     if (!name) {
@@ -107,7 +109,8 @@ bool VtableTypeCache::Matches(const void* obj, const char* expectedClassName) no
         positive_.store(vt, std::memory_order_release);
         return true;
     }
-    negative_.store(vt, std::memory_order_release);
+    const uint32_t slot = nextNegSlot_.fetch_add(1, std::memory_order_relaxed) % kNegativeSlots;
+    negatives_[slot].store(vt, std::memory_order_release);
     return false;
 }
 

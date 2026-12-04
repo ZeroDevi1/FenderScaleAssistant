@@ -16,19 +16,25 @@ struct HostBinaryInfo {
     bool isBaseline = false;
 };
 
-// 热路径零开销虚表正/负缓存（区分目标 CCL 类与其他子类）
+// 热路径零开销虚表正/负缓存（1 正槽 + 4 负槽，防止多视图混绘时负槽抖动退化为反射）
 class VtableTypeCache {
 public:
+    static constexpr size_t kNegativeSlots = 4;
+
     void Reset() noexcept {
         positive_.store(0, std::memory_order_release);
-        negative_.store(0, std::memory_order_release);
+        for (auto& slot : negatives_) {
+            slot.store(0, std::memory_order_release);
+        }
+        nextNegSlot_.store(0, std::memory_order_relaxed);
     }
 
     bool Matches(const void* obj, const char* expectedClassName) noexcept;
 
 private:
     std::atomic<uintptr_t> positive_{0};
-    std::atomic<uintptr_t> negative_{0};
+    std::atomic<uintptr_t> negatives_[kNegativeSlots] = {};
+    std::atomic<uint32_t> nextNegSlot_{0};
 };
 
 // 宿主 CCL 反射、通用 UI 线程派发器与重绘桥接

@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
 
 
 SLOT_TO_SHELL = {
@@ -25,6 +26,44 @@ SLOT_TO_SHELL = {
     "color_scheme_score": "color_scheme_score",
     "editing_options": "editing_options",
 }
+
+
+def _build_mod_manager_slot_xml(mod_specs: list[dict], lang: str) -> str:
+    """根据已发现的 mods/*/mod.json 自动生成原生 CheckBox 启停/卸载列表（零硬编码）。"""
+    if not mod_specs:
+        return ""
+    rows: list[str] = []
+    for idx in range(0, len(mod_specs), 2):
+        pair = mod_specs[idx : idx + 2]
+        items: list[str] = []
+        for spec in pair:
+            mod_id = spec["id"]
+            param_name = "modEnabled_" + mod_id.replace("-", "_")
+            has_native = bool(spec.get("native", {}).get("sources"))
+            if lang == "zh":
+                label = spec.get("localizedNameZh", spec.get("name", mod_id))
+                tip = (
+                    f"启用或关闭卸载 {label}（关闭后立即物理移除其全部 Native Hook，零性能开销）"
+                    if has_native
+                    else f"启用或停用 {label} 脚本功能"
+                )
+            else:
+                label = spec.get("name", mod_id)
+                tip = (
+                    f"Enable or unload {label} (disabling immediately removes all its Native Hooks with zero overhead)"
+                    if has_native
+                    else f"Enable or disable {label} script features"
+                )
+            items.append(
+                f'  <CheckBox name="{escape(param_name)}" title="{escape(label)}" '
+                f'tooltip="{escape(tip)}" sizelimits="200,-1,-1,-1"/>'
+            )
+        rows.append(
+            '<Horizontal margin="0" spacing="12" attach="left right">\n'
+            + "\n".join(items)
+            + "\n  <Space attach=\"left right\"/>\n</Horizontal>"
+        )
+    return "\n".join(rows)
 
 
 class SkinConflictError(RuntimeError):
@@ -172,6 +211,9 @@ def compose_skin(shells_path: Path, mod_specs: list[dict]) -> str:
 
     # 3. 检查哪些共享 Shell 被插槽激活，并检验不与独占 Overlay 冲突
     active_shells: set[str] = set()
+    if mod_specs:
+        # 只要安装了任意 Mod，均激活选项->高级->编辑中的框架总控与 Mod 开关/卸载面板
+        active_shells.add("editing_options")
     for slot_name, items in slot_contribs.items():
         if items:
             active_shells.add(SLOT_TO_SHELL[slot_name])
@@ -239,7 +281,7 @@ def compose_skin(shells_path: Path, mod_specs: list[dict]) -> str:
     # 注意：上面 ET.parse 默认会丢弃 XML 注释，因此对活跃 Shell 从原始文件正则提取 <En>/<Zh> 块保证占位符生效！
     raw_shells_text = shells_path.read_text(encoding="utf-8")
     shell_forms_blocks = _render_active_shells_preserving_slots(
-        raw_shells_text, shells_root, active_shells, slot_contribs
+        raw_shells_text, shells_root, active_shells, slot_contribs, mod_specs
     )
 
     # 4. 注入独占 Overlay 声明
@@ -312,6 +354,7 @@ def _render_active_shells_preserving_slots(
     shells_root: ET.Element,
     active_shells: set[str],
     slot_contribs: dict[str, list[SlotContribution]],
+    mod_specs: list[dict],
 ) -> list[str]:
     blocks: list[str] = []
     for shell_el in shells_root.findall("Shell"):
@@ -355,6 +398,10 @@ def _render_active_shells_preserving_slots(
                 raise SkinConflictError(f"Shell '{shell_id}' 缺少 <{lang_tag}> 块")
             content = m_lang.group(1).strip()
             lang_key = lang_tag.lower()
+            content = content.replace(
+                f"<!-- @SOMF_SLOT:mod_manager.{lang_key} -->",
+                _build_mod_manager_slot_xml(mod_specs, lang_key),
+            )
             for slot_name, mapped_shell in SLOT_TO_SHELL.items():
                 if mapped_shell != shell_id:
                     continue

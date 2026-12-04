@@ -643,6 +643,9 @@ void DrawPianoKeyDegrees(
 
     RectI32 clip{};
     std::memcpy(&clip, clipRect, sizeof(clip));
+    if (clip.right <= clip.left || clip.bottom <= clip.top) {
+        return;
+    }
 
     using GetCountFn = int32_t (*)(void*);
     using GetPitchAtFn = int32_t (*)(void*, int32_t);
@@ -655,13 +658,29 @@ void DrawPianoKeyDegrees(
     const int32_t count = getCount(pitchScaleModel);
     const void* fontPtr = static_cast<const uint8_t*>(keyboardRenderer) + kKeyboardFontOffset;
 
+    struct PendingKeyLabel {
+        int32_t midiPitch;
+        int32_t degreeIdx;
+        RectI32 rect;
+        uint8_t invertColor;
+        uint8_t rightAlign;
+    };
+
+    // 栈上定长分批：按普通白键 / 黑键 / C 键三组绘制，整帧最多切换 3 次字号，避免逐键改字号打断字体缓存
+    PendingKeyLabel whiteBatch[128];
+    PendingKeyLabel blackBatch[128];
+    PendingKeyLabel cKeyBatch[16];
+    int whiteCount = 0;
+    int blackCount = 0;
+    int cKeyCount = 0;
+    float cKeyFontSize = whiteFontSize;
+
     for (int32_t i = 0; i < count; ++i) {
         const int32_t midiPitch = getPitchAt(pitchScaleModel, i);
         const int pc = NormalizePitchClass(midiPitch);
         const int deg = degreeForPc[pc];
         if (deg <= 0 || deg > 12) continue;
-        const CclString& labelStr = labelTable[deg - 1];
-        if (!labelStr.buf) continue;
+        if (!labelTable[deg - 1].buf) continue;
 
         RectI32 keyRect{};
         getKeyRect(keyboardRenderer, &keyRect, midiPitch, pitchScaleModel, bounds);
@@ -669,14 +688,12 @@ void DrawPianoKeyDegrees(
             keyRect.bottom <= clip.top || keyRect.top >= clip.bottom) {
             continue;
         }
-        if (keyRect.bottom - keyRect.top < 9) continue;
+        const int32_t keyH = keyRect.bottom - keyRect.top;
+        if (keyH < 9) continue;
 
         const bool isBlack = kIsBlackKey[pc];
         const int32_t keyW = keyRect.right - keyRect.left;
-        const int32_t keyH = keyRect.bottom - keyRect.top;
         RectI32 labelRect = keyRect;
-        uint8_t useRightAlign = 1;
-        float drawFontSize = isBlack ? blackFontSize : whiteFontSize;
 
         if (!isBlack) {
             if (pc == 0) {
@@ -684,32 +701,49 @@ void DrawPianoKeyDegrees(
                 labelRect.left = keyRect.left + 9;
                 labelRect.right = keyRect.right - cRightReserve;
                 labelRect.top = keyRect.top + (keyH * 46) / 100;
-                useRightAlign = 0;
                 const float lowerH = static_cast<float>(labelRect.bottom - labelRect.top);
                 if (lowerH < 9.0f || labelRect.right - labelRect.left < 10) continue;
-                drawFontSize = (std::max)(minFontSize, (std::min)(whiteFontSize, lowerH * 0.88f));
+                cKeyFontSize = (std::max)(minFontSize, (std::min)(whiteFontSize, lowerH * 0.88f));
+                if (cKeyCount < 16) {
+                    cKeyBatch[cKeyCount++] = { midiPitch, deg - 1, labelRect, 0, 0 };
+                }
             } else {
                 const int32_t shift = (keyW >= 42) ? 12 : 7;
                 labelRect.right -= shift;
+                if (labelRect.right - labelRect.left < 10) continue;
+                if (whiteCount < 128) {
+                    whiteBatch[whiteCount++] = { midiPitch, deg - 1, labelRect, 0, 1 };
+                }
             }
         } else {
             const int32_t shift = (keyW >= 30) ? 8 : 4;
             labelRect.right -= shift;
+            if (labelRect.right - labelRect.left < 10) continue;
+            if (blackCount < 128) {
+                blackBatch[blackCount++] = { midiPitch, deg - 1, labelRect, 1, 1 };
+            }
         }
-        if (labelRect.right - labelRect.left < 10) continue;
-
-        *liveFontSizePtr = drawFontSize;
-
-        KeyLabelArgs args{};
-        args.midiPitch = midiPitch;
-        args.text = &labelStr;
-        args.keyRect = &labelRect;
-        args.font = fontPtr;
-        args.invertColor = isBlack ? 1 : 0;
-        args.rightAlign = useRightAlign;
-
-        g_drawKeyLabelFn(keyboardRenderer, pitchScaleModel, graphics, &args);
     }
+
+    auto flushBatch = [&](const PendingKeyLabel* batch, int n, float fontSize) noexcept {
+        if (n <= 0) return;
+        *liveFontSizePtr = fontSize;
+        for (int idx = 0; idx < n; ++idx) {
+            const PendingKeyLabel& item = batch[idx];
+            KeyLabelArgs args{};
+            args.midiPitch = item.midiPitch;
+            args.text = &labelTable[item.degreeIdx];
+            args.keyRect = &item.rect;
+            args.font = fontPtr;
+            args.invertColor = item.invertColor;
+            args.rightAlign = item.rightAlign;
+            g_drawKeyLabelFn(keyboardRenderer, pitchScaleModel, graphics, &args);
+        }
+    };
+
+    flushBatch(whiteBatch, whiteCount, whiteFontSize);
+    flushBatch(blackBatch, blackCount, blackFontSize);
+    flushBatch(cKeyBatch, cKeyCount, cKeyFontSize);
 }
 
 void DetourDrawGrid(
@@ -729,6 +763,10 @@ void DetourDrawGrid(
     }
 
     const RenderState rs = LoadRenderState();
+    if (!rs.followScale && rs.scaleSource == 0) {
+        origFn(pitchScaleModel, graphics, clipRect, bgColor, arg5, arg6, arg7);
+        return;
+    }
     ScopedShadowScale shadow(pitchScaleModel, rs, rs.followScale);
     origFn(pitchScaleModel, graphics, clipRect, bgColor, arg5, arg6, arg7);
 }
@@ -748,9 +786,17 @@ void DetourDrawKeyboard(
     }
 
     const RenderState rs = LoadRenderState();
+    if (!rs.followScale && !rs.rootMark && rs.scaleDegreeMode == 0) {
+        origFn(keyboardRenderer, pitchScaleModel, bounds, graphics, clipRect);
+        return;
+    }
     ScopedRootMarkFlag rootMark(keyboardRenderer, rs.rootMark);
-    ScopedShadowScale shadow(pitchScaleModel, rs, rs.followScale);
-    origFn(keyboardRenderer, pitchScaleModel, bounds, graphics, clipRect);
+    if (rs.followScale || rs.scaleSource != 0) {
+        ScopedShadowScale shadow(pitchScaleModel, rs, rs.followScale);
+        origFn(keyboardRenderer, pitchScaleModel, bounds, graphics, clipRect);
+    } else {
+        origFn(keyboardRenderer, pitchScaleModel, bounds, graphics, clipRect);
+    }
     if (rs.scaleDegreeMode > 0) {
         DrawPianoKeyDegrees(keyboardRenderer, pitchScaleModel, bounds, graphics, clipRect, rs);
     }
@@ -825,7 +871,7 @@ void DetourEditorChordsUpdate(void* editorChords) {
     if (!origFn) return;
 
     origFn(editorChords);
-    if (!guard.ShouldRun() || !editorChords) return;
+    if (!guard.ShouldRun() || !editorChords || LoadRenderState().scaleSource != 2) return;
 
     void* buf = *reinterpret_cast<void**>(
         static_cast<uint8_t*>(editorChords) + kEditorChordsCursorBufOffset);
@@ -890,7 +936,7 @@ public:
                 HookRegistry::RegisterHook(
                     Id(), "drawGrid.scaleGuide", addr,
                     reinterpret_cast<void*>(&DetourDrawGrid),
-                    g_drawGridHook, HookPolicy::Chainable)) {
+                    g_drawGridHook, HookPolicy::Chainable, false)) {
                 gridReady = true;
                 ++res.installedHooks;
             }
@@ -922,7 +968,7 @@ public:
                 if (HookRegistry::RegisterHook(
                         Id(), "drawKeyboard", addr,
                         reinterpret_cast<void*>(&DetourDrawKeyboard),
-                        g_drawKeyboardHook, HookPolicy::Exclusive)) {
+                        g_drawKeyboardHook, HookPolicy::Exclusive, false)) {
                     keyReady = true;
                     ++res.installedHooks;
                 }
@@ -941,7 +987,7 @@ public:
                 if (HookRegistry::RegisterHook(
                         Id(), "computeNoteColors", addr,
                         reinterpret_cast<void*>(&DetourComputeNoteColors),
-                        g_computeNoteColorsHook, HookPolicy::Exclusive)) {
+                        g_computeNoteColorsHook, HookPolicy::Exclusive, false)) {
                     alertReady = true;
                     ++res.installedHooks;
                 }
@@ -959,7 +1005,7 @@ public:
                 HookRegistry::RegisterHook(
                     Id(), "editorChordsUpdate", addr,
                     reinterpret_cast<void*>(&DetourEditorChordsUpdate),
-                    g_editorChordsUpdateHook, HookPolicy::Exclusive)) {
+                    g_editorChordsUpdateHook, HookPolicy::Exclusive, false)) {
                 chordReady = true;
                 ++res.installedHooks;
             }
@@ -985,17 +1031,38 @@ public:
     }
 
     void OnStateChanged(const StateSnapshot& state) override {
+        const bool modEnabled = IsEnabledInState(state);
         RenderState rs{};
-        rs.followScale = state.GetBool("follow_scale", false);
-        rs.rootMark = state.GetBool("root_mark", false);
-        rs.outOfScaleAlert = state.GetBool("out_of_scale_alert", false);
-        rs.scaleDegreeMode = state.GetInt("scale_degree_mode", 0, 2, 0);
-        rs.scaleSource = state.GetInt("scale_source", 0, 2, 0);
-        rs.customRoot = state.GetInt("custom_root", 0, 11, 0);
-        rs.pianoRollTheme = state.GetInt("piano_roll_theme", 0, 3, 0);
-        const uint32_t mask = state.GetHexU32("custom_scale_mask", kMaskMajor) & 0x0FFFu;
-        rs.customScaleMask = (mask != 0) ? static_cast<uint16_t>(mask) : kMaskMajor;
+        if (modEnabled) {
+            rs.followScale = state.GetBool("follow_scale", false);
+            rs.rootMark = state.GetBool("root_mark", false);
+            rs.outOfScaleAlert = state.GetBool("out_of_scale_alert", false);
+            rs.scaleDegreeMode = state.GetInt("scale_degree_mode", 0, 2, 0);
+            rs.scaleSource = state.GetInt("scale_source", 0, 2, 0);
+            rs.customRoot = state.GetInt("custom_root", 0, 11, 0);
+            const bool lightModOn = state.GetBool("somf_master_enabled", true) &&
+                                    state.GetBool("mod_light_piano_roll_enabled", true);
+            rs.pianoRollTheme = lightModOn ? state.GetInt("piano_roll_theme", 0, 3, 0) : 0;
+            const uint32_t mask = state.GetHexU32("custom_scale_mask", kMaskMajor) & 0x0FFFu;
+            rs.customScaleMask = (mask != 0) ? static_cast<uint16_t>(mask) : kMaskMajor;
+        }
         g_packedRenderState.store(PackRenderState(rs), std::memory_order_release);
+
+        // 细粒度物理启停：每个 Hook 仅在对应功能实际开启时挂载，关闭后彻底恢复宿主原始入口字节
+        if (g_drawGridHook.IsRegistered()) {
+            HookRegistry::SetHookEnabled(g_drawGridHook, modEnabled && (rs.followScale || rs.scaleSource != 0));
+        }
+        if (g_drawKeyboardHook.IsRegistered()) {
+            HookRegistry::SetHookEnabled(
+                g_drawKeyboardHook,
+                modEnabled && (rs.followScale || rs.rootMark || rs.scaleDegreeMode > 0));
+        }
+        if (g_computeNoteColorsHook.IsRegistered()) {
+            HookRegistry::SetHookEnabled(g_computeNoteColorsHook, modEnabled && rs.outOfScaleAlert);
+        }
+        if (g_editorChordsUpdateHook.IsRegistered()) {
+            HookRegistry::SetHookEnabled(g_editorChordsUpdateHook, modEnabled && (rs.scaleSource == 2));
+        }
     }
 
     void OnPostDisable(bool isProcessTerminating) override {

@@ -11,14 +11,27 @@ var SOMF_OBJECT_NAME = "StudioOneModFramework";
 var SOMF_STATE_FILE_URL = "local://$APPSETTINGS/StudioOneModFramework.state";
 var SOMF_LEGACY_STATE_FILE_URL = "local://$APPSETTINGS/FenderScaleAssistant.state";
 var SOMF_HOST_SETTINGS_URL = "local://$APPSETTINGS/Studio Pro.settings";
-var SOMF_STATE_SCHEMA = 6;
+var SOMF_STATE_SCHEMA = 7;
 
 var SomfRuntime = (function () {
     var registeredMods = [];
+    var modManifests = [];
     var eventBus = {};
     var commandRegistry = {};
     var serviceInstance = null;
     var isChineseUI = false;
+
+    function normalizeModKey(modId) {
+        return String(modId || "").replace(/-/g, "_");
+    }
+
+    function modStateKey(modId) {
+        return "mod_" + normalizeModKey(modId) + "_enabled";
+    }
+
+    function modParamName(modId) {
+        return "modEnabled_" + normalizeModKey(modId);
+    }
 
     function log(message) {
         try {
@@ -129,6 +142,26 @@ var SomfRuntime = (function () {
         }
     }
 
+    function registerModManifests(manifests) {
+        if (!manifests || !manifests.length) return;
+        for (var i = 0; i < manifests.length; i++) {
+            var item = manifests[i];
+            if (item && item.id) {
+                modManifests.push(item);
+            }
+        }
+    }
+
+    function isModEnabled(modId) {
+        var svc = getLiveService();
+        if (!svc || !svc.state) return true;
+        if (!svc.state.somfMasterEnabled) return false;
+        if (modId && svc.state.modEnabled && svc.state.modEnabled[modId] === false) {
+            return false;
+        }
+        return true;
+    }
+
     function registerMod(modDef) {
         if (!modDef || !modDef.id) return;
         registeredMods.push(modDef);
@@ -140,6 +173,15 @@ var SomfRuntime = (function () {
             }
         }
     }
+
+    commandRegistry["somf:toggle-master"] = function (svc) {
+        if (!svc) return;
+        svc.state.somfMasterEnabled = !svc.state.somfMasterEnabled;
+        svc.persistState(true);
+        svc.syncAllParamsFromState();
+        log((isChineseUI ? "Mod 框架总开关: " : "Mod Framework Master: ") +
+            (svc.state.somfMasterEnabled ? (isChineseUI ? "已启用" : "ENABLED") : (isChineseUI ? "已全部卸载 Hook" : "UNLOADED (0 hooks)")));
+    };
 
     function getLiveService() {
         if (serviceInstance) return serviceInstance;
@@ -183,9 +225,13 @@ var SomfRuntime = (function () {
     function SomfFrameworkService() {
         this.isSyncingParams = false;
         this.langZhParam = null;
+        this.masterEnabledParam = null;
+        this.modEnabledParams = {};
         this.state = {
             schema: SOMF_STATE_SCHEMA,
-            seq: 0
+            seq: 0,
+            somfMasterEnabled: true,
+            modEnabled: {}
         };
         this.rawState = {};
         this.paramHandlers = {};
@@ -203,9 +249,15 @@ var SomfRuntime = (function () {
         this.stateUrl = Host.Url(SOMF_STATE_FILE_URL);
         this.legacyStateUrl = Host.Url(SOMF_LEGACY_STATE_FILE_URL);
 
-        // 1. 收集所有已注册 Mod 的默认状态
+        // 1. 收集所有已注册 Mod 的默认状态及独立启停默认态
+        for (var mIdx = 0; mIdx < modManifests.length; mIdx++) {
+            this.state.modEnabled[modManifests[mIdx].id] = true;
+        }
         for (var i = 0; i < registeredMods.length; i++) {
             var m = registeredMods[i];
+            if (this.state.modEnabled[m.id] === undefined) {
+                this.state.modEnabled[m.id] = true;
+            }
             if (m.defaultState) {
                 for (var k in m.defaultState) {
                     if (m.defaultState.hasOwnProperty(k)) {
@@ -218,12 +270,56 @@ var SomfRuntime = (function () {
         // 2. 加载持久化配置（首次自动从 FenderScaleAssistant.state 迁移）
         var migrated = this.loadStateFile();
 
-        // 3. 注册框架公共参数并初始化所有 Mod 的参数
+        // 3. 注册框架公共参数（含总开关与各 Mod 独立开关/卸载参数）并初始化所有 Mod 的参数
+        var self = this;
         this.isSyncingParams = true;
         try {
             this.langZhParam = this.paramList.addParam("langZh");
             this.langZhParam.default = isChineseUI;
             this.langZhParam.value = isChineseUI;
+
+            this.masterEnabledParam = this.paramList.addParam("somfMasterEnabled");
+            this.masterEnabledParam.default = true;
+            this.masterEnabledParam.value = !!this.state.somfMasterEnabled;
+            this.bindParam("somfMasterEnabled", function (param) {
+                self.state.somfMasterEnabled = !!param.value;
+                self.persistState(true);
+                emit("framework:master-changed", { enabled: self.state.somfMasterEnabled });
+                log((isChineseUI ? "Mod 框架总开关: " : "Mod Framework Master: ") +
+                    (self.state.somfMasterEnabled ? "ON" : "OFF (hooks unloaded)"));
+            });
+
+            var modIdsForParams = [];
+            var seenModId = {};
+            for (var mf = 0; mf < modManifests.length; mf++) {
+                if (!seenModId[modManifests[mf].id]) {
+                    seenModId[modManifests[mf].id] = true;
+                    modIdsForParams.push(modManifests[mf].id);
+                }
+            }
+            for (var rm = 0; rm < registeredMods.length; rm++) {
+                if (!seenModId[registeredMods[rm].id]) {
+                    seenModId[registeredMods[rm].id] = true;
+                    modIdsForParams.push(registeredMods[rm].id);
+                }
+            }
+
+            for (var mp = 0; mp < modIdsForParams.length; mp++) {
+                (function (targetModId) {
+                    var pName = modParamName(targetModId);
+                    var p = self.paramList.addParam(pName);
+                    p.default = true;
+                    p.value = (self.state.modEnabled[targetModId] !== false);
+                    self.modEnabledParams[targetModId] = p;
+                    self.bindParam(pName, function (param) {
+                        var nextVal = !!param.value;
+                        self.state.modEnabled[targetModId] = nextVal;
+                        self.persistState(true);
+                        emit("framework:mod-enabled-changed", { modId: targetModId, enabled: nextVal });
+                        log((isChineseUI ? "Mod [" : "Mod [") + targetModId + "]: " + (nextVal ? "ENABLED" : "UNLOADED"));
+                    });
+                })(modIdsForParams[mp]);
+            }
 
             for (var j = 0; j < registeredMods.length; j++) {
                 var mod = registeredMods[j];
@@ -286,6 +382,8 @@ var SomfRuntime = (function () {
             Host.Objects.unregisterObject(this);
         } catch (e) {}
         this.langZhParam = null;
+        this.masterEnabledParam = null;
+        this.modEnabledParams = {};
         return CCL.JS.Component.prototype.terminate.call(this);
     };
 
@@ -316,6 +414,14 @@ var SomfRuntime = (function () {
     SomfFrameworkService.prototype.syncAllParamsFromState = function () {
         var self = this;
         this.syncSilent(function () {
+            if (self.masterEnabledParam) {
+                self.masterEnabledParam.value = !!self.state.somfMasterEnabled;
+            }
+            for (var mid in self.modEnabledParams) {
+                if (self.modEnabledParams.hasOwnProperty(mid) && self.modEnabledParams[mid]) {
+                    self.modEnabledParams[mid].value = (self.state.modEnabled[mid] !== false);
+                }
+            }
             for (var i = 0; i < registeredMods.length; i++) {
                 var mod = registeredMods[i];
                 if (typeof mod.onSyncParams === "function") {
@@ -399,6 +505,17 @@ var SomfRuntime = (function () {
         if (kv.seq !== undefined) {
             this.state.seq = clampInt(kv.seq, 0, 2147483647, 0);
         }
+        if (kv.somf_master_enabled !== undefined) {
+            this.state.somfMasterEnabled = parseBool(kv.somf_master_enabled, true);
+        }
+        for (var mid in this.state.modEnabled) {
+            if (this.state.modEnabled.hasOwnProperty(mid)) {
+                var mKey = modStateKey(mid);
+                if (kv[mKey] !== undefined) {
+                    this.state.modEnabled[mid] = parseBool(kv[mKey], true);
+                }
+            }
+        }
         var schema = clampInt(kv.schema, 0, 999, 0);
         if (schema < SOMF_STATE_SCHEMA) {
             migrated = true;
@@ -427,9 +544,19 @@ var SomfRuntime = (function () {
         }
         var lines = [
             "schema=" + SOMF_STATE_SCHEMA,
-            "seq=" + this.state.seq
+            "seq=" + this.state.seq,
+            "somf_master_enabled=" + (this.state.somfMasterEnabled ? 1 : 0)
         ];
-        var serializedKeys = { schema: true, seq: true };
+        var serializedKeys = { schema: true, seq: true, somf_master_enabled: true };
+        for (var mid in this.state.modEnabled) {
+            if (this.state.modEnabled.hasOwnProperty(mid)) {
+                var mKey = modStateKey(mid);
+                if (!serializedKeys[mKey]) {
+                    serializedKeys[mKey] = true;
+                    lines.push(mKey + "=" + (this.state.modEnabled[mid] !== false ? 1 : 0));
+                }
+            }
+        }
         for (var i = 0; i < registeredMods.length; i++) {
             var mod = registeredMods[i];
             if (typeof mod.onSerializeState === "function") {
@@ -471,6 +598,8 @@ var SomfRuntime = (function () {
         ensureOverlayThemeLoaded: ensureOverlayThemeLoaded,
         on: on,
         emit: emit,
+        registerModManifests: registerModManifests,
+        isModEnabled: isModEnabled,
         registerMod: registerMod,
         getLiveService: getLiveService,
         createService: createService,

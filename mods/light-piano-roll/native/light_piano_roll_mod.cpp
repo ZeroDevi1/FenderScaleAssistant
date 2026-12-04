@@ -70,6 +70,12 @@ constexpr AbiOffsetProbe kProbeIsRecordingSlot = {
     0x80, 5, 4, false, 0xA8, true, 0, 0
 };
 
+constexpr AbiOffsetProbe kProbeCursorSpriteColorField = {
+    "cursorSprite.brushColor(+0x1C)",
+    "8B 57 ?? 44 8B C2",
+    0x80, 2, 1, false, 0x1C, true, 0, 0
+};
+
 // 调色板与播放线布局常量（由上述 ABI 探针与动态虚表定位印证）
 constexpr size_t kMusicTimeLineDrawBgVtableOffset = 0x158;
 constexpr size_t kDrawContextPalettePtrOffset = 0x20;
@@ -90,6 +96,9 @@ constexpr size_t kHostContextRecorderOffset = 0x2E8;
 constexpr size_t kRecorderIsRecordingVtableOffset = 0xA8;
 constexpr size_t kTimeLineViewCursorSpriteOffset = 0x100;
 constexpr size_t kTimeLineViewAuxCursorSpriteOffset = 0x108;
+constexpr size_t kCursorSpriteInnerOffset = 0x38;
+constexpr size_t kCursorSpriteGetHolderVtableOffset = 0x28;
+constexpr size_t kCursorSpriteBrushColorOffset = 0x1C;
 
 using DrawGridFn = void (*)(void*, void*, const void*, uint32_t, uint64_t, uint64_t, uint64_t);
 using DrawMusicTimeLineFn = void (*)(void*, void*);
@@ -105,15 +114,27 @@ enum class LightPaletteKind : uint8_t {
     kOutside,
 };
 
+enum class CursorThemeState : uint8_t {
+    kNative = 0,      // 未修改过光标色，或已彻底恢复原生色
+    kDarkApplied = 1, // 浅色主题下已将播放线设为深炭黑
+    kRestoring = 2,   // 切回默认主题/关闭 Mod 后的短暂恢复窗口：恢复全部可见视图后立即物理脱钩
+};
+
 HookHandle g_drawMusicBgHook;
 HookHandle g_drawVertGridHook;
 HookHandle g_drawGridHook;
 HookHandle g_updateCursorHook;
 CursorSpriteSetColorFn g_cursorSpriteSetColorFn = nullptr;
+UpdateCursorColorFn g_rawUpdateCursorFn = nullptr;
 
 std::atomic<int> g_pianoRollTheme{0};
 std::atomic<uintptr_t> g_musicTimeLineVtable{0};
-std::atomic<bool> g_darkCursorApplied{false};
+std::atomic<uint8_t> g_cursorState{static_cast<uint8_t>(CursorThemeState::kNative)};
+std::atomic<bool> g_cursorColorReadSafe{false};
+std::atomic<uint32_t> g_savedMainCursorColor{0};
+std::atomic<uint32_t> g_savedAuxCursorColor{0};
+std::atomic<uint32_t> g_restoreGen{0};
+std::atomic<bool> g_restoreDetachScheduled{false};
 
 thread_local LightPaletteKind g_activeLightDrawKind = LightPaletteKind::kNone;
 thread_local int g_activeLightDrawTheme = 0;
@@ -124,6 +145,9 @@ constexpr uint32_t MakeAbgr(uint8_t r, uint8_t g, uint8_t b, uint8_t a = 0xFF) n
            (static_cast<uint32_t>(g) << 8) |
            static_cast<uint32_t>(r);
 }
+
+constexpr uint32_t kDarkCursorColor = MakeAbgr(20, 24, 30);
+constexpr uint32_t kFallbackLightAuxColor = MakeAbgr(220, 220, 220);
 
 template <typename Fn>
 Fn GetVtableMethod(void* obj, size_t offset) noexcept {
@@ -311,37 +335,127 @@ bool IsTimeLineRecording(void* timeLineView) noexcept {
     return GetVtableMethod<IsRecordingFn>(recorder, kRecorderIsRecordingVtableOffset)(recorder);
 }
 
-void ApplyDarkPlayheadCursorIfNeeded(void* musicTimeLine) noexcept {
-    if (!musicTimeLine || !g_cursorSpriteSetColorFn || IsTimeLineRecording(musicTimeLine)) {
-        return;
+bool ReadCursorSpriteColor(void* cursorSprite, uint32_t& outColor) noexcept {
+    if (!cursorSprite || !g_cursorColorReadSafe.load(std::memory_order_acquire)) {
+        return false;
     }
-    const uint32_t darkCursorColor = MakeAbgr(20, 24, 30);
-    auto* base = static_cast<uint8_t*>(musicTimeLine);
-    bool applied = false;
-    if (void* mainCursor = *reinterpret_cast<void**>(base + kTimeLineViewCursorSpriteOffset)) {
-        g_cursorSpriteSetColorFn(mainCursor, &darkCursorColor);
-        applied = true;
-    }
-    // 同步处理 +0x108 的定位/返回起点光标（Z-order 在 +0x100 上层，避免停止态重合时白色盖住深炭黑）
-    if (void* auxCursor = *reinterpret_cast<void**>(base + kTimeLineViewAuxCursorSpriteOffset)) {
-        g_cursorSpriteSetColorFn(auxCursor, &darkCursorColor);
-        applied = true;
-    }
-    if (applied) {
-        g_darkCursorApplied.store(true, std::memory_order_relaxed);
+    void* inner = *reinterpret_cast<void**>(static_cast<uint8_t*>(cursorSprite) + kCursorSpriteInnerOffset);
+    if (!inner) return false;
+    using GetHolderFn = uint8_t* (*)(void*);
+    uint8_t* holder = GetVtableMethod<GetHolderFn>(inner, kCursorSpriteGetHolderVtableOffset)(inner);
+    if (!holder) return false;
+    const uint8_t* brush = holder - 0x10;
+    std::memcpy(&outColor, brush + kCursorSpriteBrushColorOffset, sizeof(outColor));
+    return true;
+}
+
+void UiFinalizeCursorRestoreTask(void* userData) {
+    const uint32_t expectedGen = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(userData));
+    g_restoreDetachScheduled.store(false, std::memory_order_release);
+    if (g_pianoRollTheme.load(std::memory_order_acquire) == 0 &&
+        g_restoreGen.load(std::memory_order_acquire) == expectedGen &&
+        g_cursorState.load(std::memory_order_acquire) == static_cast<uint8_t>(CursorThemeState::kRestoring)) {
+        g_cursorState.store(static_cast<uint8_t>(CursorThemeState::kNative), std::memory_order_release);
+        HookRegistry::SetHookEnabled(g_drawMusicBgHook, false);
     }
 }
 
-void RestoreLightThemePlayheadCursor(void* musicTimeLine) noexcept {
-    if (!musicTimeLine) return;
-    if (auto origUpdateCursor = g_updateCursorHook.Next<UpdateCursorColorFn>()) {
-        origUpdateCursor(musicTimeLine);
+void ApplyDarkPlayheadCursorIfNeeded(void* musicTimeLine) noexcept {
+    if (!musicTimeLine || !g_cursorSpriteSetColorFn) {
+        return;
     }
-    if (g_cursorSpriteSetColorFn) {
-        auto* base = static_cast<uint8_t*>(musicTimeLine);
-        if (void* auxCursor = *reinterpret_cast<void**>(base + kTimeLineViewAuxCursorSpriteOffset)) {
-            const uint32_t lightCursorColor = MakeAbgr(235, 235, 235);
-            g_cursorSpriteSetColorFn(auxCursor, &lightCursorColor);
+    auto* base = static_cast<uint8_t*>(musicTimeLine);
+    void* mainCursor = *reinterpret_cast<void**>(base + kTimeLineViewCursorSpriteOffset);
+    void* auxCursor = *reinterpret_cast<void**>(base + kTimeLineViewAuxCursorSpriteOffset);
+
+    // 极速热路径：若主/辅光标色均已是深炭黑，直接返回（零 IsTimeLineRecording 虚调用与设色调用）
+    uint32_t mainColor = 0;
+    uint32_t auxColor = 0;
+    const bool hasMainColor = mainCursor && ReadCursorSpriteColor(mainCursor, mainColor);
+    const bool hasAuxColor = auxCursor && ReadCursorSpriteColor(auxCursor, auxColor);
+    const bool mainNeedsSet = mainCursor && (!hasMainColor || mainColor != kDarkCursorColor);
+    const bool auxNeedsSet = auxCursor && (!hasAuxColor || auxColor != kDarkCursorColor);
+    if (!mainNeedsSet && !auxNeedsSet) {
+        return;
+    }
+
+    if (IsTimeLineRecording(musicTimeLine)) {
+        return;
+    }
+
+    bool applied = false;
+    if (mainNeedsSet) {
+        if (hasMainColor && mainColor != kDarkCursorColor &&
+            g_savedMainCursorColor.load(std::memory_order_relaxed) == 0) {
+            g_savedMainCursorColor.store(mainColor, std::memory_order_release);
+        }
+        g_cursorSpriteSetColorFn(mainCursor, &kDarkCursorColor);
+        applied = true;
+    }
+    // 同步处理 +0x108 的定位/返回起点光标（Z-order 在 +0x100 上层，避免停止态重合时浅色盖住深炭黑）
+    if (auxNeedsSet) {
+        if (hasAuxColor && auxColor != kDarkCursorColor &&
+            g_savedAuxCursorColor.load(std::memory_order_relaxed) == 0) {
+            g_savedAuxCursorColor.store(auxColor, std::memory_order_release);
+        }
+        g_cursorSpriteSetColorFn(auxCursor, &kDarkCursorColor);
+        applied = true;
+    }
+    if (applied) {
+        g_cursorState.store(static_cast<uint8_t>(CursorThemeState::kDarkApplied), std::memory_order_release);
+    }
+}
+
+void RestoreNativePlayheadCursor(void* musicTimeLine) noexcept {
+    if (!musicTimeLine) return;
+    auto* base = static_cast<uint8_t*>(musicTimeLine);
+    void* mainCursor = *reinterpret_cast<void**>(base + kTimeLineViewCursorSpriteOffset);
+    void* auxCursor = *reinterpret_cast<void**>(base + kTimeLineViewAuxCursorSpriteOffset);
+
+    uint32_t mainColor = 0;
+    const bool hasMainColor = mainCursor && ReadCursorSpriteColor(mainCursor, mainColor);
+    if (mainCursor && (!hasMainColor || mainColor == kDarkCursorColor)) {
+        UpdateCursorColorFn nativeUpdate = g_updateCursorHook.IsEnabled()
+            ? g_updateCursorHook.Next<UpdateCursorColorFn>()
+            : g_rawUpdateCursorFn;
+        if (nativeUpdate) {
+            nativeUpdate(musicTimeLine);
+        }
+        // 兜底：若宿主原函数因状态未刷新导致主光标仍为深炭黑，直接回写改色前记录的宿主原色
+        uint32_t afterMainColor = 0;
+        if (g_cursorSpriteSetColorFn && !IsTimeLineRecording(musicTimeLine) &&
+            ReadCursorSpriteColor(mainCursor, afterMainColor) && afterMainColor == kDarkCursorColor) {
+            const uint32_t savedMain = g_savedMainCursorColor.load(std::memory_order_acquire);
+            if (savedMain != 0 && savedMain != kDarkCursorColor) {
+                g_cursorSpriteSetColorFn(mainCursor, &savedMain);
+            }
+        }
+    }
+
+    if (auxCursor && g_cursorSpriteSetColorFn) {
+        uint32_t auxColor = 0;
+        const bool hasAuxColor = ReadCursorSpriteColor(auxCursor, auxColor);
+        if (!hasAuxColor || auxColor == kDarkCursorColor) {
+            uint32_t savedAux = g_savedAuxCursorColor.load(std::memory_order_acquire);
+            if (savedAux == 0 || savedAux == kDarkCursorColor) {
+                savedAux = kFallbackLightAuxColor;
+            }
+            g_cursorSpriteSetColorFn(auxCursor, &savedAux);
+        }
+    }
+
+    // 延后 250ms 彻底物理脱钩 drawMusicBg，给同窗口/多编辑器中的所有 MusicTimeLine 充足的还原时机
+    if (!g_restoreDetachScheduled.exchange(true, std::memory_order_acq_rel)) {
+        const uint32_t gen = g_restoreGen.load(std::memory_order_acquire);
+        if (HostBridge::EnsureUiDispatcherOnCurrentThread()) {
+            if (!HostBridge::PostUiTask(
+                    &UiFinalizeCursorRestoreTask,
+                    reinterpret_cast<void*>(static_cast<uintptr_t>(gen)),
+                    250)) {
+                g_restoreDetachScheduled.store(false, std::memory_order_release);
+            }
+        } else {
+            g_restoreDetachScheduled.store(false, std::memory_order_release);
         }
     }
 }
@@ -391,8 +505,8 @@ void DetourDrawMusicBackground(void* musicTimeLine, void* drawContext) {
         ScopedLightPalette lightPalette(musicTimeLine, drawContext, theme, true);
         origFn(musicTimeLine, drawContext);
     } else {
-        if (g_darkCursorApplied.exchange(false, std::memory_order_relaxed)) {
-            RestoreLightThemePlayheadCursor(musicTimeLine);
+        if (g_cursorState.load(std::memory_order_acquire) != static_cast<uint8_t>(CursorThemeState::kNative)) {
+            RestoreNativePlayheadCursor(musicTimeLine);
         }
         origFn(musicTimeLine, drawContext);
     }
@@ -420,12 +534,23 @@ void DetourUpdateCursorColor(void* timeLineView) {
     ScopedHookCall guard(g_updateCursorHook);
     auto origFn = g_updateCursorHook.Next<UpdateCursorColorFn>();
     if (!origFn) return;
-    origFn(timeLineView);
-    if (!guard.ShouldRun()) return;
-
-    if (g_pianoRollTheme.load(std::memory_order_relaxed) > 0 && IsMusicTimeLineObject(timeLineView)) {
-        ApplyDarkPlayheadCursorIfNeeded(timeLineView);
+    if (!guard.ShouldRun()) {
+        origFn(timeLineView);
+        return;
     }
+
+    if (g_pianoRollTheme.load(std::memory_order_relaxed) > 0 &&
+        IsMusicTimeLineObject(timeLineView) &&
+        !IsTimeLineRecording(timeLineView)) {
+        // 浅色主题非录音态直接设为深炭黑，避免先调 origFn 刷白再改黑导致同帧两次 Sprite 失效重绘
+        if (g_savedMainCursorColor.load(std::memory_order_relaxed) == 0) {
+            origFn(timeLineView);
+        }
+        ApplyDarkPlayheadCursorIfNeeded(timeLineView);
+        return;
+    }
+
+    origFn(timeLineView);
 }
 
 class LightPianoRollMod final : public IMod {
@@ -446,7 +571,7 @@ public:
         uint8_t* vgAddr = SignatureResolver::ResolvePattern(pe, kPatDrawVertGrid);
         uint8_t* gridAddr = SignatureResolver::ResolvePattern(pe, kPatDrawGrid);
 
-        res.abiChecksTotal = 4;
+        res.abiChecksTotal = 5;
         if (!bgAddr || !vgAddr) {
             res.detail = "drawMusicBg/drawVertGrid signature missing";
             return res;
@@ -467,10 +592,10 @@ public:
 
         const bool okBg = HookRegistry::RegisterHook(
             Id(), "drawMusicBg", bgAddr, reinterpret_cast<void*>(&DetourDrawMusicBackground),
-            g_drawMusicBgHook, HookPolicy::Exclusive);
+            g_drawMusicBgHook, HookPolicy::Exclusive, false);
         const bool okVg = okBg && HookRegistry::RegisterHook(
             Id(), "drawVertGrid", vgAddr, reinterpret_cast<void*>(&DetourDrawVertGrid),
-            g_drawVertGridHook, HookPolicy::Exclusive);
+            g_drawVertGridHook, HookPolicy::Exclusive, false);
 
         if (!okVg) {
             HookRegistry::DisableModHooks(Id(), true, 100);
@@ -484,12 +609,12 @@ public:
         bool gridLineReady = false;
         if (gridAddr && HookRegistry::RegisterHook(
                 Id(), "drawGrid.lightLines", gridAddr, reinterpret_cast<void*>(&DetourDrawGridLightLines),
-                g_drawGridHook, HookPolicy::Chainable)) {
+                g_drawGridHook, HookPolicy::Chainable, false)) {
             gridLineReady = true;
             res.installedHooks += 1;
         }
 
-        // 可选子能力：深炭黑播放线（带 3 项 ABI 探针）
+        // 可选子能力：深炭黑播放线（带 4 项 ABI 探针，含原色读取保护）
         bool cursorReady = false;
         uint8_t* updCursorAddr = SignatureResolver::ResolvePattern(pe, kPatUpdateCursorColor);
         uint8_t* setCursorAddr = SignatureResolver::ResolvePattern(pe, kPatCursorSpriteSetColor);
@@ -497,20 +622,27 @@ public:
             const auto pRec = SignatureResolver::VerifyAbiProbe(pe, updCursorAddr, kProbeCursorRecorderOff);
             const auto pSpr = SignatureResolver::VerifyAbiProbe(pe, updCursorAddr, kProbeCursorSpriteOff);
             const auto pIso = SignatureResolver::VerifyAbiProbe(pe, updCursorAddr, kProbeIsRecordingSlot);
+            const auto pCol = SignatureResolver::VerifyAbiProbe(pe, setCursorAddr, kProbeCursorSpriteColorField);
             if (pRec.ok) ++res.abiChecksPassed;
             if (pSpr.ok) ++res.abiChecksPassed;
             if (pIso.ok) ++res.abiChecksPassed;
+            if (pCol.ok) {
+                ++res.abiChecksPassed;
+                g_cursorColorReadSafe.store(true, std::memory_order_release);
+            }
 
             if (pRec.ok && pSpr.ok && pIso.ok) {
                 g_cursorSpriteSetColorFn = reinterpret_cast<CursorSpriteSetColorFn>(setCursorAddr);
+                g_rawUpdateCursorFn = reinterpret_cast<UpdateCursorColorFn>(updCursorAddr);
                 if (HookRegistry::RegisterHook(
                         Id(), "updateCursorColor", updCursorAddr,
                         reinterpret_cast<void*>(&DetourUpdateCursorColor),
-                        g_updateCursorHook, HookPolicy::Exclusive)) {
+                        g_updateCursorHook, HookPolicy::Exclusive, false)) {
                     cursorReady = true;
                     res.installedHooks += 1;
                 } else {
                     g_cursorSpriteSetColorFn = nullptr;
+                    g_rawUpdateCursorFn = nullptr;
                 }
             }
         }
@@ -522,18 +654,63 @@ public:
         return res;
     }
 
+    bool DeferHookDisableOnUnload() const noexcept override {
+        return g_cursorState.load(std::memory_order_acquire) != static_cast<uint8_t>(CursorThemeState::kNative);
+    }
+
     void OnStateChanged(const StateSnapshot& state) override {
-        int theme = state.GetInt("piano_roll_theme", 0, 3, -1);
-        if (theme < 0 && state.Has("light_piano_roll")) {
-            theme = state.GetBool("light_piano_roll", false) ? 1 : 0;
+        int theme = 0;
+        if (IsEnabledInState(state)) {
+            theme = state.GetInt("piano_roll_theme", 0, 3, -1);
+            if (theme < 0 && state.Has("light_piano_roll")) {
+                theme = state.GetBool("light_piano_roll", false) ? 1 : 0;
+            }
+            if (theme < 0) theme = 0;
         }
-        if (theme < 0) theme = 0;
+
         g_pianoRollTheme.store(theme, std::memory_order_release);
+        if (theme > 0) {
+            g_restoreGen.fetch_add(1, std::memory_order_acq_rel);
+            g_restoreDetachScheduled.store(false, std::memory_order_release);
+            HookRegistry::SetHookEnabled(g_drawMusicBgHook, true);
+            HookRegistry::SetHookEnabled(g_drawVertGridHook, true);
+            if (g_drawGridHook.IsRegistered()) {
+                HookRegistry::SetHookEnabled(g_drawGridHook, true);
+            }
+            if (g_updateCursorHook.IsRegistered()) {
+                HookRegistry::SetHookEnabled(g_updateCursorHook, true);
+            }
+            return;
+        }
+
+        // 默认深色主题或 Mod 已关闭：立即物理脱钩 3 个非恢复 Hook
+        HookRegistry::SetHookEnabled(g_drawVertGridHook, false);
+        if (g_drawGridHook.IsRegistered()) {
+            HookRegistry::SetHookEnabled(g_drawGridHook, false);
+        }
+        if (g_updateCursorHook.IsRegistered()) {
+            HookRegistry::SetHookEnabled(g_updateCursorHook, false);
+        }
+
+        const auto curState = static_cast<CursorThemeState>(g_cursorState.load(std::memory_order_acquire));
+        if (curState == CursorThemeState::kNative) {
+            // 从未涂黑过播放线：立刻物理脱钩 drawMusicBg，0 延迟、0 Hook 开销
+            HookRegistry::SetHookEnabled(g_drawMusicBgHook, false);
+        } else {
+            // 曾涂黑过播放线：短暂保留 drawMusicBg 进入恢复态，重绘还原全部可见视图后 250ms 自动脱钩
+            g_restoreGen.fetch_add(1, std::memory_order_acq_rel);
+            g_restoreDetachScheduled.store(false, std::memory_order_release);
+            g_cursorState.store(static_cast<uint8_t>(CursorThemeState::kRestoring), std::memory_order_release);
+            HookRegistry::SetHookEnabled(g_drawMusicBgHook, true);
+        }
     }
 
     void OnPostDisable(bool /*isProcessTerminating*/) override {
         g_cursorSpriteSetColorFn = nullptr;
-        g_darkCursorApplied.store(false, std::memory_order_release);
+        g_rawUpdateCursorFn = nullptr;
+        g_cursorColorReadSafe.store(false, std::memory_order_release);
+        g_cursorState.store(static_cast<uint8_t>(CursorThemeState::kNative), std::memory_order_release);
+        g_restoreDetachScheduled.store(false, std::memory_order_release);
     }
 };
 

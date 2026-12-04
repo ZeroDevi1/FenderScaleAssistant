@@ -2198,6 +2198,7 @@ ChordAssistantController.prototype.applySuggestedChord = function (chordText, ch
             }
         },
         onParamChanged: function (name, param, svc) {
+            if (!SomfRuntime.isModEnabled("chord-assistant")) return false;
             var ctrl = svc.modStore.chordAssistant;
             if (!ctrl) return false;
             return ctrl.handleParamChanged(name, param);

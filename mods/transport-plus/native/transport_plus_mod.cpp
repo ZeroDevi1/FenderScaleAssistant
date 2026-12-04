@@ -158,7 +158,7 @@ public:
         if (!HookRegistry::RegisterHook(
                 Id(), "transportParamChanged", addr,
                 reinterpret_cast<void*>(&DetourTransportParamChanged),
-                g_transportHook, HookPolicy::Exclusive)) {
+                g_transportHook, HookPolicy::Exclusive, false)) {
             res.status = ModHealthStatus::Failed;
             res.detail = "failed to hook transportParamChanged";
             return res;
@@ -171,9 +171,9 @@ public:
     }
 
     void OnStateChanged(const StateSnapshot& state) override {
-        g_lockPlayheadBarOnTempo.store(
-            state.GetBool("lock_playhead_bar_on_tempo", true),
-            std::memory_order_release);
+        const bool active = IsEnabledInState(state) && state.GetBool("lock_playhead_bar_on_tempo", true);
+        g_lockPlayheadBarOnTempo.store(active, std::memory_order_release);
+        HookRegistry::SetHookEnabled(g_transportHook, active);
     }
 };
 

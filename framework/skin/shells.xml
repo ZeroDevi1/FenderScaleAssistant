@@ -334,6 +334,11 @@
             <DialogGroup title="Studio One Mod Framework" attach="left right top">
               <Vertical spacing="4">
                 <Space height="15"/>
+                <CheckBox name="somfMasterEnabled" title="Enable Mod Framework (Uncheck to immediately unload all Native Hooks)" tooltip="Master switch: disabling immediately restores all patched host functions with zero overhead"/>
+                <Space height="4"/>
+                <Label title="Installed Mods (uncheck to disable / unload hooks):" attach="left right"/>
+                <!-- @SOMF_SLOT:mod_manager.en -->
+                <Space height="6"/>
                 <!-- @SOMF_SLOT:editing_options.en -->
               </Vertical>
             </DialogGroup>
@@ -374,6 +379,11 @@
             <DialogGroup title="Studio One Mod 框架" attach="left right top">
               <Vertical spacing="4">
                 <Space height="15"/>
+                <CheckBox name="somfMasterEnabled" title="启用 Mod 框架（取消勾选将立即物理卸载全部 Native Hook，零开销）" tooltip="框架总开关：关闭后立即还原全部宿主函数原始字节，不执行任何 Hook"/>
+                <Space height="4"/>
+                <Label title="已加载模块（取消勾选即关闭并卸载该 Mod 的 Hook）：" attach="left right"/>
+                <!-- @SOMF_SLOT:mod_manager.zh -->
+                <Space height="6"/>
                 <!-- @SOMF_SLOT:editing_options.zh -->
               </Vertical>
             </DialogGroup>

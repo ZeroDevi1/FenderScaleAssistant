@@ -34,20 +34,23 @@ struct HookHandle {
     }
 };
 
-// RAII 守卫：在每个 Detour 入口构造，自动维护在途调用计数以保证卸载期零 UAF
+// RAII 守卫：在每个 Detour 入口构造，自动维护在途调用计数以保证卸载/脱钩期零 UAF
 class ScopedHookCall {
 public:
     explicit ScopedHookCall(HookHandle& handle) noexcept
-        : handle_(handle), active_(handle.enabled.load(std::memory_order_acquire)) {
-        handle_.inFlight.fetch_add(1, std::memory_order_acq_rel);
-        // 双重读取：避免在 enabled 变为 false 的临界窗口进入业务逻辑
-        if (active_) {
+        : handle_(handle), active_(false), counted_(false) {
+        if (handle_.enabled.load(std::memory_order_acquire)) {
+            handle_.inFlight.fetch_add(1, std::memory_order_acq_rel);
+            counted_ = true;
+            // 双重读取：避免在 enabled 变为 false 的临界窗口进入业务逻辑
             active_ = handle_.enabled.load(std::memory_order_acquire);
         }
     }
 
     ~ScopedHookCall() noexcept {
-        handle_.inFlight.fetch_sub(1, std::memory_order_release);
+        if (counted_) {
+            handle_.inFlight.fetch_sub(1, std::memory_order_release);
+        }
     }
 
     ScopedHookCall(const ScopedHookCall&) = delete;
@@ -58,21 +61,31 @@ public:
 private:
     HookHandle& handle_;
     bool active_ = false;
+    bool counted_ = false;
 };
 
-// 基于 MinHook（HDE64 + RIP 重定位 + 线程冻结安全补丁）的通用 Hook 注册与冲突管理引擎
+// 基于 MinHook（HDE64 + RIP 重定位 + 线程冻结安全补丁）的通用 Hook 注册、冲突管理与动态物理脱钩引擎
 class HookRegistry {
 public:
     static bool Initialize();
 
-    // 为指定 Mod 注册并启用 Hook（失败自动回滚，冲突记录诊断信息）
+    // 为指定 Mod 注册 Hook（startEnabled=false 时仅准备跳板并记录原始字节，不修改宿主入口，
+    // 待后续 SetHookEnabled(true) 时再按需物理挂钩，实现闲置零开销）
     static bool RegisterHook(
         const char* modId,
         const char* hookName,
         void* target,
         void* detour,
         HookHandle& outHandle,
-        HookPolicy policy = HookPolicy::Exclusive);
+        HookPolicy policy = HookPolicy::Exclusive,
+        bool startEnabled = false);
+
+    // 运行时按单 Hook 粒度动态物理启用或禁用（当同一 target 下无活跃 Hook 时通过 MH_DisableHook
+    // 完全还原宿主原始函数入口字节，关闭后零 Hook 执行开销；禁止在自身 Detour 栈帧内调用）
+    static bool SetHookEnabled(HookHandle& handle, bool enabled, uint32_t drainTimeoutMs = 200);
+
+    // 运行时按 Mod 粒度批量物理启用或禁用其全部已注册 Hook（用于 Mod 开关 / 热卸载）
+    static void SetModHooksEnabled(const char* modId, bool enabled, uint32_t drainTimeoutMs = 200);
 
     // 按 Mod 停用并两阶段安全排空其全部 Hook（先恢复入口字节 -> 等在途调用归零 -> 可选释放跳板）
     static void DisableModHooks(const char* modId, bool removeTrampolines, uint32_t drainTimeoutMs = 500);
@@ -81,6 +94,7 @@ public:
     static void ShutdownAll(bool isProcessTerminating);
 
     static size_t ActiveHookCount() noexcept;
+    static size_t RegisteredHookCount() noexcept;
 
     // 供 SignatureResolver 查询已 Hook 目标的原始字节（防止前序 Mod 写入跳板后导致后置 Chainable Mod 失配）
     static bool ReadOriginalBytes(const void* target, uint8_t* outBuf, size_t maxLen, size_t& outLen) noexcept;

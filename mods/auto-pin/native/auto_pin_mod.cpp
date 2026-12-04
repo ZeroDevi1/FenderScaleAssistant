@@ -342,13 +342,13 @@ public:
 
         const bool ok1 = HookRegistry::RegisterHook(
             Id(), "plugInEditorCreateView", createViewAddr,
-            reinterpret_cast<void*>(&DetourPlugInEditorCreateView), g_createViewHook, HookPolicy::Exclusive);
+            reinterpret_cast<void*>(&DetourPlugInEditorCreateView), g_createViewHook, HookPolicy::Exclusive, false);
         const bool ok2 = ok1 && HookRegistry::RegisterHook(
             Id(), "deviceMgrRestore", restoreAddr,
-            reinterpret_cast<void*>(&DetourDeviceEditorManagerRestore), g_restoreHook, HookPolicy::Exclusive);
+            reinterpret_cast<void*>(&DetourDeviceEditorManagerRestore), g_restoreHook, HookPolicy::Exclusive, false);
         const bool ok3 = ok2 && HookRegistry::RegisterHook(
             Id(), "deviceMgrFollow", followAddr,
-            reinterpret_cast<void*>(&DetourDeviceEditorManagerFollow), g_followHook, HookPolicy::Exclusive);
+            reinterpret_cast<void*>(&DetourDeviceEditorManagerFollow), g_followHook, HookPolicy::Exclusive, false);
 
         if (!ok3) {
             HookRegistry::DisableModHooks(Id(), true, 100);
@@ -369,7 +369,12 @@ public:
     }
 
     void OnStateChanged(const StateSnapshot& state) override {
-        g_autoPinMode.store(state.GetInt("auto_pin_mode", 0, 2, 0), std::memory_order_release);
+        const int mode = IsEnabledInState(state) ? state.GetInt("auto_pin_mode", 0, 2, 0) : 0;
+        g_autoPinMode.store(mode, std::memory_order_release);
+        const bool wantHooks = (mode > 0) && g_available.load(std::memory_order_acquire);
+        HookRegistry::SetHookEnabled(g_createViewHook, wantHooks);
+        HookRegistry::SetHookEnabled(g_restoreHook, wantHooks);
+        HookRegistry::SetHookEnabled(g_followHook, wantHooks);
     }
 
     void OnPostDisable(bool /*isProcessTerminating*/) override {

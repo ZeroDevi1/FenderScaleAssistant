@@ -37,15 +37,39 @@ public:
     virtual const char* DisplayName() const noexcept = 0;
     virtual int Priority() const noexcept { return 100; }
 
-    // 1. 解析签名、验证 ABI 契约并安装 Hook；任何致命失配需内部回滚并返回 Skipped/Failed
+    // 1. 解析签名、验证 ABI 契约并注册 Hook（默认待机态注册，不立即修改宿主入口）
     virtual ModActivationResult Activate(const ModContext& ctx) = 0;
 
-    // 2. 当框架状态文件更新时回调（Mod 可在此处将自己的配置打包为单个 atomic 热路径快照）
+    // 2. 当框架状态文件更新时回调（Mod 可在此处更新原子快照并按需动态启停自己的 Hook）
     virtual void OnStateChanged(const StateSnapshot& state) = 0;
+
+    // 2b. 若某 Mod 在关闭/卸载前需要一次短暂的宿主视觉还原（如恢复改色光标），可返回 true
+    //     并自行在还原结束后调用 HookRegistry::SetModHooksEnabled(Id(), false)；
+    //     默认返回 false，由 ModManager 立即物理脱钩以保证关闭后零 Hook 执行。
+    virtual bool DeferHookDisableOnUnload() const noexcept {
+        return false;
+    }
 
     // 3. 在 HookRegistry 已恢复入口字节并排空在途调用后执行（安全释放缓存、资源）
     virtual void OnPostDisable(bool isProcessTerminating) {
         (void)isProcessTerminating;
+    }
+
+    // 辅助：根据通用约定（somf_master_enabled & mod_<id_underscored>_enabled）判断本 Mod 当前是否启用
+    bool IsEnabledInState(const StateSnapshot& state) const noexcept {
+        if (!state.GetBool("somf_master_enabled", true)) {
+            return false;
+        }
+        const char* id = Id();
+        if (!id || !*id) {
+            return true;
+        }
+        std::string key = "mod_";
+        for (const char* p = id; *p; ++p) {
+            key.push_back((*p == '-') ? '_' : *p);
+        }
+        key += "_enabled";
+        return state.GetBool(key, true);
     }
 };
 

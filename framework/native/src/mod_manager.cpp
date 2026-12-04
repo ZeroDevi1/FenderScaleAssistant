@@ -132,17 +132,34 @@ int ModManager::ActivateAll() {
 
     g_managerActive.store(true, std::memory_order_release);
 
-    // 统一订阅配置变更并分发至所有激活 Mod
-    StateStore::Subscribe([](const StateSnapshot& snap, bool /*changed*/) {
-        std::lock_guard<std::mutex> lock(g_modMutex);
-        for (auto& mod : g_activeMods) {
-            mod->OnStateChanged(snap);
+    // 统一订阅配置变更并分发至所有激活 Mod；若框架总开关或单个 Mod 被关闭，框架层兜底确保物理脱钩
+    StateStore::Subscribe([](const StateSnapshot& snap, bool changed) {
+        size_t activeHooks = 0;
+        {
+            std::lock_guard<std::mutex> lock(g_modMutex);
+            for (auto& mod : g_activeMods) {
+                mod->OnStateChanged(snap);
+                if (!mod->IsEnabledInState(snap) && !mod->DeferHookDisableOnUnload()) {
+                    HookRegistry::SetModHooksEnabled(mod->Id(), false, 200);
+                }
+            }
+        }
+        activeHooks = HookRegistry::ActiveHookCount();
+        if (changed) {
+            Diagnostics::LogFormat(
+                "ModManager state sync: master=%d, activeHooks=%zu/%zu.",
+                snap.GetBool("somf_master_enabled", true) ? 1 : 0,
+                activeHooks,
+                HookRegistry::RegisteredHookCount());
         }
     });
 
-    Diagnostics::LogFormat("ModManager active: %d/%zu mods running, %d total hooks installed.",
-                           activatedCount, candidates.size(), totalHooks);
-    HostBridge::RequestHostRepaint();
+    Diagnostics::LogFormat(
+        "ModManager active: %d/%zu mods registered, %d hooks prepared (%zu currently patched).",
+        activatedCount, candidates.size(), totalHooks, HookRegistry::ActiveHookCount());
+    if (HookRegistry::ActiveHookCount() > 0) {
+        HostBridge::RequestHostRepaint();
+    }
     return activatedCount;
 }
 
