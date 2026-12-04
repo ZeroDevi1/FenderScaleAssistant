@@ -1,0 +1,1890 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SomfSkinFragment>
+  <Imports>
+    <Import url="@musicshared" />
+  </Imports>
+
+  
+  <Resources>
+    <ShapeImage name="FsaRowButtonBgImg" url="FsaRowButtonBgShape" frames="embedded" />
+    <ShapeImage name="FsaCompactButtonBgImg" url="FsaCompactButtonBgShape" frames="embedded" />
+    <ShapeImage name="FsaProxNodeBtnBgImg" url="FsaProxNodeBtnBgShape" frames="embedded" />
+    <ShapeImage name="FsaColorPadBtnBgImg" url="FsaColorPadBtnBgShape" frames="embedded" />
+    <ShapeImage name="FsaScalePillBtnBgImg" url="FsaScalePillBtnBgShape" frames="embedded" />
+    <ShapeImage name="FsaScaleBarBtnBgImg" url="FsaScaleBarBtnBgShape" frames="embedded" />
+    <ShapeImage name="FsaProxLegendHarmImg" url="FsaProxLegendHarmShape" />
+    <ShapeImage name="FsaProxLegendPolarImg" url="FsaProxLegendPolarShape" />
+    <ShapeImage name="FsaProxRadarImg" url="FsaProxRadarShape" />
+    <ShapeImage name="FsaProxOriginCardImg" url="FsaProxOriginCardShape" />
+    <ShapeImage name="FsaCofWheelImg" url="FsaCofWheelShape" />
+    <ShapeImage name="FsaBadgeTier0Img" url="FsaBadgeTier0Shape" />
+    <ShapeImage name="FsaProxCard0Img" url="FsaProxCard0Shape" />
+    <ShapeImage name="FsaCardBar0Img" url="FsaCardBar0Shape" />
+    <ShapeImage name="FsaBadgeTier1Img" url="FsaBadgeTier1Shape" />
+    <ShapeImage name="FsaProxCard1Img" url="FsaProxCard1Shape" />
+    <ShapeImage name="FsaCardBar1Img" url="FsaCardBar1Shape" />
+    <ShapeImage name="FsaBadgeTier2Img" url="FsaBadgeTier2Shape" />
+    <ShapeImage name="FsaProxCard2Img" url="FsaProxCard2Shape" />
+    <ShapeImage name="FsaCardBar2Img" url="FsaCardBar2Shape" />
+    <ShapeImage name="FsaBadgeTier3Img" url="FsaBadgeTier3Shape" />
+    <ShapeImage name="FsaProxCard3Img" url="FsaProxCard3Shape" />
+    <ShapeImage name="FsaCardBar3Img" url="FsaCardBar3Shape" />
+    <ShapeImage name="FsaBadgeTier4Img" url="FsaBadgeTier4Shape" />
+    <ShapeImage name="FsaProxCard4Img" url="FsaProxCard4Shape" />
+    <ShapeImage name="FsaCardBar4Img" url="FsaCardBar4Shape" />
+    <ShapeImage name="FsaBadgeTier5Img" url="FsaBadgeTier5Shape" />
+    <ShapeImage name="FsaProxCard5Img" url="FsaProxCard5Shape" />
+    <ShapeImage name="FsaCardBar5Img" url="FsaCardBar5Shape" />
+    <ShapeImage name="FsaMeterCons0Img" url="FsaMeterCons0Shape" />
+    <ShapeImage name="FsaMeterTens0Img" url="FsaMeterTens0Shape" />
+    <ShapeImage name="FsaMeterTemp0Img" url="FsaMeterTemp0Shape" />
+    <ShapeImage name="FsaMeterCons1Img" url="FsaMeterCons1Shape" />
+    <ShapeImage name="FsaMeterTens1Img" url="FsaMeterTens1Shape" />
+    <ShapeImage name="FsaMeterTemp1Img" url="FsaMeterTemp1Shape" />
+    <ShapeImage name="FsaMeterCons2Img" url="FsaMeterCons2Shape" />
+    <ShapeImage name="FsaMeterTens2Img" url="FsaMeterTens2Shape" />
+    <ShapeImage name="FsaMeterTemp2Img" url="FsaMeterTemp2Shape" />
+    <ShapeImage name="FsaMeterCons3Img" url="FsaMeterCons3Shape" />
+    <ShapeImage name="FsaMeterTens3Img" url="FsaMeterTens3Shape" />
+    <ShapeImage name="FsaMeterTemp3Img" url="FsaMeterTemp3Shape" />
+    <ShapeImage name="FsaMeterCons4Img" url="FsaMeterCons4Shape" />
+    <ShapeImage name="FsaMeterTens4Img" url="FsaMeterTens4Shape" />
+    <ShapeImage name="FsaMeterTemp4Img" url="FsaMeterTemp4Shape" />
+    <ShapeImage name="FsaMeterCons5Img" url="FsaMeterCons5Shape" />
+    <ShapeImage name="FsaMeterTens5Img" url="FsaMeterTens5Shape" />
+    <ShapeImage name="FsaMeterTemp5Img" url="FsaMeterTemp5Shape" />
+    <ShapeImage name="FsaMeterCons6Img" url="FsaMeterCons6Shape" />
+    <ShapeImage name="FsaMeterTens6Img" url="FsaMeterTens6Shape" />
+    <ShapeImage name="FsaMeterTemp6Img" url="FsaMeterTemp6Shape" />
+    <ShapeImage name="FsaMeterCons7Img" url="FsaMeterCons7Shape" />
+    <ShapeImage name="FsaMeterTens7Img" url="FsaMeterTens7Shape" />
+    <ShapeImage name="FsaMeterTemp7Img" url="FsaMeterTemp7Shape" />
+    <ShapeImage name="FsaMeterCons8Img" url="FsaMeterCons8Shape" />
+    <ShapeImage name="FsaMeterTens8Img" url="FsaMeterTens8Shape" />
+    <ShapeImage name="FsaMeterTemp8Img" url="FsaMeterTemp8Shape" />
+  </Resources>
+
+  
+  <Shapes>
+    
+    <Shape name="FsaRowButtonBgShape" style="scale">
+      <Shape name="normal" size="0,0,556,24">
+        <Line start="6,23" end="550,23" Pen.color="@Main.ChordSelectorBackcolor" Pen.width="1" />
+      </Shape>
+      <Shape name="mouseover" size="0,0,556,24">
+        <Rectangle size="2,1,552,22" style="fill" Brush.color="rgb(255,255,255,26)" radius="4" />
+      </Shape>
+      <Shape name="normalOn" size="0,0,556,24">
+        <Rectangle size="2,1,552,22" style="fill" Brush.color="rgb(68,148,240,95)" radius="4" />
+      </Shape>
+      <Shape name="disabled" />
+    </Shape>
+
+    
+    <Shape name="FsaCompactButtonBgShape" style="scale">
+      <Shape name="normal" />
+      <Shape name="mouseover" size="0,0,64,64">
+        <Rectangle size="1,1,62,62" style="fill" Brush.color="@Main.ChordSelectorSectorHighlightColor" radius="4" />
+      </Shape>
+      <Shape name="normalOn" size="0,0,64,64">
+        <Rectangle size="1,1,62,62" style="fill" Brush.color="@Main.ActiveColor" radius="4" />
+      </Shape>
+      <Shape name="disabled" />
+    </Shape>
+
+    
+    <Shape name="FsaProxNodeBtnBgShape" style="scale">
+      <Shape name="normal" />
+      <Shape name="mouseover" size="0,0,46,22">
+        <Rectangle size="0,0,46,17" style="fill stroke" Brush.color="rgb(255,255,255,34)" Pen.color="@Main.ActiveColor" Pen.width="1" radius="3" />
+      </Shape>
+      <Shape name="normalOn" size="0,0,46,22">
+        <Rectangle size="0,0,46,17" style="fill" Brush.color="rgb(68,148,240,120)" radius="3" />
+      </Shape>
+      <Shape name="disabled" />
+    </Shape>
+
+    
+    <Shape name="FsaColorPadBtnBgShape" style="scale">
+      <Shape name="normal" size="0,0,83,55">
+        <Rectangle size="0,0,83,55" style="fill stroke" Brush.color="rgb(255,255,255,8)" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" radius="5" />
+      </Shape>
+      <Shape name="mouseover" size="0,0,83,55">
+        <Rectangle size="0,0,83,55" style="fill stroke" Brush.color="rgb(255,255,255,26)" Pen.color="@Main.ActiveColor" Pen.width="1" radius="5" />
+      </Shape>
+      <Shape name="normalOn" size="0,0,83,55">
+        <Rectangle size="0,0,83,55" style="fill" Brush.color="rgb(68,148,240,100)" radius="5" />
+      </Shape>
+      <Shape name="disabled" />
+    </Shape>
+
+    
+    <Shape name="FsaScalePillBtnBgShape" style="scale">
+      <Shape name="normal" size="0,0,200,24">
+        <Rectangle size="0,0,200,24" style="fill stroke" Brush.color="rgb(255,255,255,10)" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" radius="4" />
+      </Shape>
+      <Shape name="mouseover" size="0,0,200,24">
+        <Rectangle size="0,0,200,24" style="fill stroke" Brush.color="rgb(255,255,255,28)" Pen.color="@Main.ActiveColor" Pen.width="1" radius="4" />
+      </Shape>
+      <Shape name="normalOn" size="0,0,200,24">
+        <Rectangle size="0,0,200,24" style="fill" Brush.color="rgb(68,148,240,95)" radius="4" />
+      </Shape>
+      <Shape name="disabled" />
+    </Shape>
+
+    
+    <Shape name="FsaScaleBarBtnBgShape" style="scale">
+      <Shape name="normal" />
+      <Shape name="mouseover" size="0,0,326,28">
+        <Rectangle size="0,0,326,28" style="fill stroke" Brush.color="rgb(255,255,255,24)" Pen.color="@Main.ActiveColor" Pen.width="1" radius="4" />
+      </Shape>
+      <Shape name="normalOn" size="0,0,326,28">
+        <Rectangle size="0,0,326,28" style="fill" Brush.color="rgb(68,148,240,95)" radius="4" />
+      </Shape>
+      <Shape name="disabled" />
+    </Shape>
+
+    
+    <Shape name="FsaProxLegendHarmShape" size="0,0,58,14">
+      <Ellipse size="4,4,6,6" style="fill" Brush.color="#4CC868" />
+      <Ellipse size="19,4,6,6" style="fill" Brush.color="#E2C64A" />
+      <Ellipse size="34,4,6,6" style="fill" Brush.color="#EC963E" />
+      <Ellipse size="49,4,6,6" style="fill" Brush.color="#EA5E5E" />
+    </Shape>
+    <Shape name="FsaProxLegendPolarShape" size="0,0,72,14">
+      <Ellipse size="4,4,6,6" style="fill" Brush.color="#4A98E8" />
+      <Ellipse size="18,4,6,6" style="fill" Brush.color="#6BB0C8" />
+      <Ellipse size="32,4,6,6" style="fill" Brush.color="#CFD6DE" />
+      <Ellipse size="46,4,6,6" style="fill" Brush.color="#E5B44A" />
+      <Ellipse size="60,4,6,6" style="fill" Brush.color="#EB843A" />
+    </Shape>
+
+    
+    <Shape name="FsaBadgeTier0Shape" size="0,0,72,18">
+      <Rectangle size="0,0,72,18" style="fill" Brush.color="#3C8B4F" radius="3" />
+    </Shape>
+    <Shape name="FsaProxCard0Shape" size="0,0,46,22">
+      <Rectangle size="0,0,46,17" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" radius="3" />
+      <Triangle point1="19,17" point2="27,17" point3="23,22" style="fill" Brush.color="#4CC868" />
+    </Shape>
+    <Shape name="FsaCardBar0Shape" size="0,0,36,3">
+      <Rectangle size="0,0,36,3" style="fill" Brush.color="#4AC066" radius="1" />
+    </Shape>
+    <Shape name="FsaBadgeTier1Shape" size="0,0,72,18">
+      <Rectangle size="0,0,72,18" style="fill" Brush.color="#67A344" radius="3" />
+    </Shape>
+    <Shape name="FsaProxCard1Shape" size="0,0,46,22">
+      <Rectangle size="0,0,46,17" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" radius="3" />
+      <Triangle point1="19,17" point2="27,17" point3="23,22" style="fill" Brush.color="#88D154" />
+    </Shape>
+    <Shape name="FsaCardBar1Shape" size="0,0,36,3">
+      <Rectangle size="0,0,36,3" style="fill" Brush.color="#82CA52" radius="1" />
+    </Shape>
+    <Shape name="FsaBadgeTier2Shape" size="0,0,72,18">
+      <Rectangle size="0,0,72,18" style="fill" Brush.color="#B59C34" radius="3" />
+    </Shape>
+    <Shape name="FsaProxCard2Shape" size="0,0,46,22">
+      <Rectangle size="0,0,46,17" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" radius="3" />
+      <Triangle point1="19,17" point2="27,17" point3="23,22" style="fill" Brush.color="#E2C64A" />
+    </Shape>
+    <Shape name="FsaCardBar2Shape" size="0,0,36,3">
+      <Rectangle size="0,0,36,3" style="fill" Brush.color="#DFC146" radius="1" />
+    </Shape>
+    <Shape name="FsaBadgeTier3Shape" size="0,0,72,18">
+      <Rectangle size="0,0,72,18" style="fill" Brush.color="#C67A30" radius="3" />
+    </Shape>
+    <Shape name="FsaProxCard3Shape" size="0,0,46,22">
+      <Rectangle size="0,0,46,17" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" radius="3" />
+      <Triangle point1="19,17" point2="27,17" point3="23,22" style="fill" Brush.color="#EC963E" />
+    </Shape>
+    <Shape name="FsaCardBar3Shape" size="0,0,36,3">
+      <Rectangle size="0,0,36,3" style="fill" Brush.color="#E8913A" radius="1" />
+    </Shape>
+    <Shape name="FsaBadgeTier4Shape" size="0,0,72,18">
+      <Rectangle size="0,0,72,18" style="fill" Brush.color="#C45454" radius="3" />
+    </Shape>
+    <Shape name="FsaProxCard4Shape" size="0,0,46,22">
+      <Rectangle size="0,0,46,17" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" radius="3" />
+      <Triangle point1="19,17" point2="27,17" point3="23,22" style="fill" Brush.color="#EA5E5E" />
+    </Shape>
+    <Shape name="FsaCardBar4Shape" size="0,0,36,3">
+      <Rectangle size="0,0,36,3" style="fill" Brush.color="#E45A5A" radius="1" />
+    </Shape>
+    <Shape name="FsaBadgeTier5Shape" size="0,0,72,18">
+      <Rectangle size="0,0,72,18" style="fill" Brush.color="#3E7BB8" radius="3" />
+    </Shape>
+    <Shape name="FsaProxCard5Shape" size="0,0,46,22">
+      <Rectangle size="0,0,46,17" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" radius="3" />
+      <Triangle point1="19,17" point2="27,17" point3="23,22" style="fill" Brush.color="#56A6F2" />
+    </Shape>
+    <Shape name="FsaCardBar5Shape" size="0,0,36,3">
+      <Rectangle size="0,0,36,3" style="fill" Brush.color="#52A0EC" radius="1" />
+    </Shape>
+    
+    <Shape name="FsaMeterCons0Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,4,6" style="fill" Brush.color="#C48C44" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTens0Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,4,6" style="fill" Brush.color="#48BC64" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTemp0Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="rgb(74,152,232,48)" radius="3" />
+      <Rectangle size="54,1,54,6" style="fill" Brush.color="rgb(235,132,58,48)" radius="3" />
+      <Rectangle size="6,1,48,6" style="fill" Brush.color="#4A98E8" radius="2" />
+      <Line start="54,0" end="54,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Rectangle size="3,0,6,8" style="fill" Brush.color="#F2F5F8" radius="2" />
+    </Shape>
+    <Shape name="FsaMeterCons1Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,14,6" style="fill" Brush.color="#C48C44" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTens1Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,14,6" style="fill" Brush.color="#5CC25A" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTemp1Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="rgb(74,152,232,48)" radius="3" />
+      <Rectangle size="54,1,54,6" style="fill" Brush.color="rgb(235,132,58,48)" radius="3" />
+      <Rectangle size="18,1,36,6" style="fill" Brush.color="#4A98E8" radius="2" />
+      <Line start="54,0" end="54,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Rectangle size="15,0,6,8" style="fill" Brush.color="#F2F5F8" radius="2" />
+    </Shape>
+    <Shape name="FsaMeterCons2Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,27,6" style="fill" Brush.color="#C48C44" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTens2Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,27,6" style="fill" Brush.color="#7EC84E" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTemp2Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="rgb(74,152,232,48)" radius="3" />
+      <Rectangle size="54,1,54,6" style="fill" Brush.color="rgb(235,132,58,48)" radius="3" />
+      <Rectangle size="30,1,24,6" style="fill" Brush.color="#4A98E8" radius="2" />
+      <Line start="54,0" end="54,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Rectangle size="27,0,6,8" style="fill" Brush.color="#F2F5F8" radius="2" />
+    </Shape>
+    <Shape name="FsaMeterCons3Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,40,6" style="fill" Brush.color="#84B854" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTens3Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,40,6" style="fill" Brush.color="#B2C444" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTemp3Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="rgb(74,152,232,48)" radius="3" />
+      <Rectangle size="54,1,54,6" style="fill" Brush.color="rgb(235,132,58,48)" radius="3" />
+      <Rectangle size="42,1,12,6" style="fill" Brush.color="#6BB0C8" radius="2" />
+      <Line start="54,0" end="54,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Rectangle size="39,0,6,8" style="fill" Brush.color="#F2F5F8" radius="2" />
+    </Shape>
+    <Shape name="FsaMeterCons4Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="#84B854" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTens4Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="#DEC042" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTemp4Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="rgb(74,152,232,48)" radius="3" />
+      <Rectangle size="54,1,54,6" style="fill" Brush.color="rgb(235,132,58,48)" radius="3" />
+      <Rectangle size="54,1,4,6" style="fill" Brush.color="#CFD6DE" radius="2" />
+      <Line start="54,0" end="54,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Rectangle size="51,0,6,8" style="fill" Brush.color="#F2F5F8" radius="2" />
+    </Shape>
+    <Shape name="FsaMeterCons5Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,68,6" style="fill" Brush.color="#46B87A" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTens5Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,68,6" style="fill" Brush.color="#E8A23C" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTemp5Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="rgb(74,152,232,48)" radius="3" />
+      <Rectangle size="54,1,54,6" style="fill" Brush.color="rgb(235,132,58,48)" radius="3" />
+      <Rectangle size="54,1,12,6" style="fill" Brush.color="#E5B44A" radius="2" />
+      <Line start="54,0" end="54,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Rectangle size="63,0,6,8" style="fill" Brush.color="#F2F5F8" radius="2" />
+    </Shape>
+    <Shape name="FsaMeterCons6Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,81,6" style="fill" Brush.color="#46B87A" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTens6Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,81,6" style="fill" Brush.color="#E8823A" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTemp6Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="rgb(74,152,232,48)" radius="3" />
+      <Rectangle size="54,1,54,6" style="fill" Brush.color="rgb(235,132,58,48)" radius="3" />
+      <Rectangle size="54,1,24,6" style="fill" Brush.color="#EB843A" radius="2" />
+      <Line start="54,0" end="54,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Rectangle size="75,0,6,8" style="fill" Brush.color="#F2F5F8" radius="2" />
+    </Shape>
+    <Shape name="FsaMeterCons7Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,94,6" style="fill" Brush.color="#46B87A" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTens7Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,94,6" style="fill" Brush.color="#E4624A" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTemp7Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="rgb(74,152,232,48)" radius="3" />
+      <Rectangle size="54,1,54,6" style="fill" Brush.color="rgb(235,132,58,48)" radius="3" />
+      <Rectangle size="54,1,36,6" style="fill" Brush.color="#EB843A" radius="2" />
+      <Line start="54,0" end="54,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Rectangle size="87,0,6,8" style="fill" Brush.color="#F2F5F8" radius="2" />
+    </Shape>
+    <Shape name="FsaMeterCons8Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="#46B87A" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTens8Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="#DF4C54" radius="3" />
+    </Shape>
+    <Shape name="FsaMeterTemp8Shape" size="0,0,108,8">
+      <Rectangle size="0,1,108,6" style="fill" Brush.color="@Main.ChordSelectorBackcolor" radius="3" />
+      <Rectangle size="0,1,54,6" style="fill" Brush.color="rgb(74,152,232,48)" radius="3" />
+      <Rectangle size="54,1,54,6" style="fill" Brush.color="rgb(235,132,58,48)" radius="3" />
+      <Rectangle size="54,1,48,6" style="fill" Brush.color="#EB843A" radius="2" />
+      <Line start="54,0" end="54,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Rectangle size="99,0,6,8" style="fill" Brush.color="#F2F5F8" radius="2" />
+    </Shape>
+
+    
+    <Shape name="FsaProxRadarShape" size="0,0,580,196">
+      <Rectangle size="0,0,580,196" style="fill" Brush.color="@Main.ChordSelectorSectionColor" radius="8" />
+      <Ellipse size="24,36,532,328" style="stroke" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Ellipse size="80,72,420,256" style="stroke" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Ellipse size="135,108,310,184" style="stroke" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Ellipse size="190,144,200,112" style="stroke" Pen.color="@Main.ActiveColor" Pen.width="1" />
+    </Shape>
+
+    
+    <Shape name="FsaProxOriginCardShape" size="0,0,68,25">
+      <Rectangle size="0,0,68,20" style="fill stroke" Brush.color="@Main.ChordSelectorBackcolor" Pen.color="@Main.ActiveColor" Pen.width="1" radius="4" />
+      <Triangle point1="30,20" point2="38,20" point3="34,25" style="fill" Brush.color="@Main.ActiveColor" />
+    </Shape>
+
+    
+    <Shape name="FsaCofWheelShape" size="0,0,216,216">
+      <Ellipse size="4,4,208,208" style="fill stroke" Brush.color="@Main.OuterRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Ellipse size="39,39,138,138" style="fill stroke" Brush.color="@Main.InnerRingBackcolor" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="117,76" end="135,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="140,99" end="208,81" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="140,117" end="208,135" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="131,131" end="182,182" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="117,140" end="135,208" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="99,140" end="81,208" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="85,131" end="34,182" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="76,117" end="8,135" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="76,99" end="8,81" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="99,76" end="81,8" Pen.color="@Main.ChordSelectorSectorDividerColor" Pen.width="1" />
+      <Line start="131,85" end="182,34" Pen.color="@Main.ActiveColor" Pen.width="2" />
+      <Line start="85,85" end="34,34" Pen.color="@Main.ActiveColor" Pen.width="2" />
+      <Triangle point1="105,30" point2="111,30" point3="108,34" style="fill" Brush.color="#4CC868" />
+      <Triangle point1="143,41" point2="149,41" point3="146,45" style="fill" Brush.color="#4CC868" />
+      <Triangle point1="67,41" point2="73,41" point3="70,45" style="fill" Brush.color="#4CC868" />
+      <Triangle point1="105,66" point2="111,66" point3="108,70" style="fill" Brush.color="#EC963E" />
+      <Triangle point1="125,72" point2="131,72" point3="128,76" style="fill" Brush.color="#EC963E" />
+      <Triangle point1="85,72" point2="91,72" point3="88,76" style="fill" Brush.color="#EC963E" />
+      <Ellipse size="75,75,66,66" style="fill stroke" Brush.color="@Main.ChordSelectorSectionColor" Pen.color="@Main.ActiveColor" Pen.width="1" />
+    </Shape>
+  </Shapes>
+
+  
+  <Styles>
+    <Style name="FsaRowButtonStyle">
+      <Metric name="buttonstyle" value="1" />
+      <Image name="background" image="FsaRowButtonBgImg" />
+    </Style>
+    <Style name="FsaCompactButtonStyle">
+      <Metric name="buttonstyle" value="1" />
+      <Font name="textfont" themeid="StandardUI" size="11" />
+      <Image name="background" image="FsaCompactButtonBgImg" />
+      <Color name="textcolor" color="@Main.LabelColorSecondary" />
+      <Color name="textcolor.on" color="@Main.LabelColorNoInvert" />
+      <Color name="textcolor.mouseover" color="@Main.LabelColorPrimary" />
+    </Style>
+    <Style name="FsaProxNodeBtnStyle">
+      <Metric name="buttonstyle" value="1" />
+      <Image name="background" image="FsaProxNodeBtnBgImg" />
+    </Style>
+    <Style name="FsaColorPadBtnStyle">
+      <Metric name="buttonstyle" value="1" />
+      <Image name="background" image="FsaColorPadBtnBgImg" />
+    </Style>
+    <Style name="FsaScalePillBtnStyle">
+      <Metric name="buttonstyle" value="1" />
+      <Image name="background" image="FsaScalePillBtnBgImg" />
+    </Style>
+    <Style name="FsaScaleBarBtnStyle">
+      <Metric name="buttonstyle" value="1" />
+      <Image name="background" image="FsaScaleBarBtnBgImg" />
+    </Style>
+    <Style name="FsaProxRadarStyle">
+      <Image name="background" image="FsaProxRadarImg" />
+    </Style>
+    <Style name="FsaCofWheelStyle">
+      <Image name="background" image="FsaCofWheelImg" />
+    </Style>
+    <Style name="FsaRefBadgeLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="12" />
+      <Color name="textcolor" color="@Main.LabelColorPrimary" />
+      <Align name="textalign" align="center vcenter" />
+      <Metric name="scaletext.maxfont" value="12" />
+    </Style>
+    <Style name="FsaBadgeChordLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11" style="bold" />
+      <Color name="textcolor" color="#F4F6F8" />
+      <Align name="textalign" align="center vcenter" />
+      <Metric name="scaletext.maxfont" value="11" />
+    </Style>
+    <Style name="FsaListFormulaLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11" />
+      <Color name="textcolor" color="@Main.LabelColorPrimary" />
+      <Align name="textalign" align="left vcenter" />
+    </Style>
+    <Style name="FsaListRoleLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10" />
+      <Color name="textcolor" color="@Main.LabelColorSecondary" />
+      <Align name="textalign" align="right vcenter" />
+    </Style>
+    <Style name="FsaSubHintLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10" />
+      <Color name="textcolor" color="@Main.LabelColorSecondary" />
+      <Align name="textalign" align="left vcenter" />
+    </Style>
+    <Style name="FsaProxNodeLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10" />
+      <Color name="textcolor" color="@Main.LabelColorPrimary" />
+      <Align name="textalign" align="center vcenter" />
+      <Metric name="scaletext.maxfont" value="10" />
+    </Style>
+    <Style name="FsaWheelMajCoreLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="12" />
+      <Color name="textcolor" color="@Main.LabelColorPrimary" />
+      <Align name="textalign" align="center vcenter" />
+      <Metric name="scaletext.maxfont" value="12" />
+    </Style>
+    <Style name="FsaWheelTonicLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="12" style="bold" />
+      <Color name="textcolor" color="@Main.ActiveColor" />
+      <Align name="textalign" align="center vcenter" />
+      <Metric name="scaletext.maxfont" value="12" />
+    </Style>
+    <Style name="FsaWheelMajLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11" />
+      <Color name="textcolor" color="@Main.LabelColorSecondary" />
+      <Align name="textalign" align="center vcenter" />
+      <Metric name="scaletext.maxfont" value="11" />
+    </Style>
+    <Style name="FsaWheelMinCoreLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10" />
+      <Color name="textcolor" color="@Main.LabelColorPrimary" />
+      <Align name="textalign" align="center vcenter" />
+      <Metric name="scaletext.maxfont" value="10" />
+    </Style>
+    <Style name="FsaWheelMinLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10" />
+      <Color name="textcolor" color="@Main.LabelColorSecondary" />
+      <Align name="textalign" align="center vcenter" />
+      <Metric name="scaletext.maxfont" value="10" />
+    </Style>
+    <Style name="FsaCofHubLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11" />
+      <Color name="textcolor" color="@Main.LabelColorPrimary" />
+      <Align name="textalign" align="center vcenter" />
+      <Metric name="scaletext.maxfont" value="11" />
+    </Style>
+    <Style name="FsaCofDiaDegLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10" />
+      <Color name="textcolor" color="@Main.ActiveColor" />
+      <Align name="textalign" align="center vcenter" />
+    </Style>
+    <Style name="FsaColorHeroLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="15" style="bold" />
+      <Color name="textcolor" color="@Main.LabelColorPrimary" />
+      <Align name="textalign" align="left vcenter" />
+      <Metric name="scaletext.maxfont" value="15" />
+    </Style>
+    <Style name="FsaColorMoodLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11" />
+      <Color name="textcolor" color="@Main.LabelColorSecondary" />
+      <Align name="textalign" align="right vcenter" />
+    </Style>
+    <Style name="FsaColorValLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10" />
+      <Color name="textcolor" color="@Main.LabelColorPrimary" />
+      <Align name="textalign" align="right vcenter" />
+    </Style>
+    <Style name="FsaScalePrimaryLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11" style="bold" />
+      <Color name="textcolor" color="@Main.ActiveColor" />
+      <Align name="textalign" align="left vcenter" />
+      <Metric name="scaletext.maxfont" value="11" />
+    </Style>
+    <Style name="FsaScaleAltLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="11" />
+      <Color name="textcolor" color="@Main.LabelColorPrimary" />
+      <Align name="textalign" align="left vcenter" />
+      <Metric name="scaletext.maxfont" value="11" />
+    </Style>
+    <Style name="FsaScaleActionLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10" />
+      <Color name="textcolor" color="@Main.LabelColorSecondary" />
+      <Align name="textalign" align="right vcenter" />
+    </Style>
+    <Style name="FsaColorPadChordLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="14" style="bold" />
+      <Color name="textcolor" color="@Main.LabelColorPrimary" />
+      <Align name="textalign" align="center vcenter" />
+      <Metric name="scaletext.maxfont" value="14" />
+    </Style>
+    <Style name="FsaLegendEdgeLabel" inherit="Standard.Label">
+      <Font name="textfont" themeid="StandardUI" size="10" />
+      <Color name="textcolor" color="@Main.LabelColorSecondary" />
+      <Align name="textalign" align="center vcenter" />
+    </Style>
+  </Styles>
+
+  
+  <Forms>
+    <Form name="FsaChordInspectorContent" size="0,0,600,400" sizelimits="600,400,600,400" attach="all">
+      <switch property="eventType">
+        <case value="ChordEvent">
+          <using controller="inspector">
+            <View name="FsaChordSelector" attach="all" />
+          </using>
+        </case>
+        <case value="AudioChordEvent">
+          <using controller="inspector/ChordEvent">
+            <View name="FsaChordSelector" attach="all" />
+          </using>
+        </case>
+        <default>
+          <Label title="No chord selected" size="10,0,170,24" style="skin://hostapp/Shared/LabelNorm" />
+        </default>
+      </switch>
+    </Form>
+
+    
+    <Form name="FsaChordSelector">
+      <using controller="ChordSelector">
+        <define headerHeight="53" bottomPanelHeight="108">
+          
+          <Vertical margin="0" spacing="0" width="600" height="400" attach="all">
+            <Horizontal spacing="0" margin="0" width="600" height="$headerHeight" attach="left right top">
+              <Variant name="object://StudioOneModFramework/caIsAssistant" width="180" height="$headerHeight" attach="left">
+                <Space width="180" height="$headerHeight" />
+                <View name="FsaChordRefBar" width="180" height="$headerHeight" />
+              </Variant>
+              <View name="skin://hostapp/Engine/ChordSelectorHeader" attach="left right" />
+            </Horizontal>
+
+            <Variant name="object://StudioOneModFramework/caTab" width="600" height="239" attach="left right">
+              <Space width="600" height="239" />
+              <View name="FsaChordProgressionsView" width="600" height="239" />
+              <View name="FsaChordProximityView" width="600" height="239" />
+              <View name="FsaChordCofView" width="600" height="239" />
+              <View name="FsaChordColorView" width="600" height="239" />
+            </Variant>
+
+            
+            <View name="skin://hostapp/Engine/ChordSelectorBottomPanel" width="600" height="$bottomPanelHeight" attach="left right bottom" />
+          </Vertical>
+
+          
+          <Variant name="object://StudioOneModFramework/caIsAssistant" width="600" height="400" attach="all">
+            <View name="skin://hostapp/ChordSelectorPartsHorizontal" width="600" height="400" attach="all" />
+            <Null />
+          </Variant>
+
+          
+          <Vertical margin="0" spacing="0" width="600" height="400" attach="all">
+            <Space height="292" />
+            <Horizontal margin="0" spacing="0" width="600" height="40" attach="left right">
+              <Space width="160" height="40" />
+              <using controller="object://StudioOneModFramework">
+                <Variant name="langZh" width="396" height="40">
+                  <Horizontal margin="0" spacing="0" width="396" height="40">
+                    <RadioButton name="caTab" value="0" title="Editor" tooltip="Native Chord Selector" style="ChordSelectorUnderlineButtonStyle" width="54" height="40" sizelimits="none" options="immediate" />
+                    <RadioButton name="caTab" value="1" title="List" tooltip="Cubase-style Cadence, Common Notes, Pop/Jazz &amp; Color Progressions" style="ChordSelectorUnderlineButtonStyle" width="44" height="40" sizelimits="none" options="immediate" />
+                    <RadioButton name="caTab" value="2" title="Prox" tooltip="4-Ring Harmonic Proximity &amp; Color Polar Radar" style="ChordSelectorUnderlineButtonStyle" width="48" height="40" sizelimits="none" options="immediate" />
+                    <RadioButton name="caTab" value="3" title="5ths" tooltip="360° Major/Minor Circle of Fifths" style="ChordSelectorUnderlineButtonStyle" width="46" height="40" sizelimits="none" options="immediate" />
+                    <RadioButton name="caTab" value="4" title="Color" tooltip="Color Harmony Polar Metrics, Tension/Temperature &amp; Scale Inference" style="ChordSelectorUnderlineButtonStyle" width="52" height="40" sizelimits="none" options="immediate" />
+                    <Space attach="left right" />
+                    <Toggle name="caAutoNext" title="Auto→" tooltip="Step to next chord event after applying" style="ChordSelectorUnderlineButtonStyle" width="56" height="40" sizelimits="none" options="immediate" />
+                  </Horizontal>
+                  <Horizontal margin="0" spacing="0" width="396" height="40">
+                    <RadioButton name="caTab" value="0" title="编辑" tooltip="原生和弦选择器" style="ChordSelectorUnderlineButtonStyle" width="48" height="40" sizelimits="none" options="immediate" />
+                    <RadioButton name="caTab" value="1" title="列表" tooltip="Cubase 风格色块终止式 / 共同音 / 流行爵士 / 色彩进行" style="ChordSelectorUnderlineButtonStyle" width="48" height="40" sizelimits="none" options="immediate" />
+                    <RadioButton name="caTab" value="2" title="邻近" tooltip="4 层同心弧和声距离与色彩极坐标雷达" style="ChordSelectorUnderlineButtonStyle" width="48" height="40" sizelimits="none" options="immediate" />
+                    <RadioButton name="caTab" value="3" title="五度圈" tooltip="360° 大小调联动五度循环与调内速选" style="ChordSelectorUnderlineButtonStyle" width="58" height="40" sizelimits="none" options="immediate" />
+                    <RadioButton name="caTab" value="4" title="色彩" tooltip="色彩和声工作台：纯五跨度、谐和度、温张力与智能调式推算" style="ChordSelectorUnderlineButtonStyle" width="48" height="40" sizelimits="none" options="immediate" />
+                    <Space attach="left right" />
+                    <Toggle name="caAutoNext" title="自动→" tooltip="写入和弦后自动跳至下一个和弦事件" style="ChordSelectorUnderlineButtonStyle" width="58" height="40" sizelimits="none" options="immediate" />
+                  </Horizontal>
+                </Variant>
+              </using>
+              <Space width="44" height="40" />
+            </Horizontal>
+            <Space height="68" />
+          </Vertical>
+        </define>
+      </using>
+    </Form>
+
+    
+    
+    <Form name="FsaChordRefBar" width="180" height="53">
+      <Variant name="object://StudioOneModFramework/langZh" width="180" height="53">
+        <View name="FsaChordRefBarEn" width="180" height="53" />
+        <View name="FsaChordRefBarZh" width="180" height="53" />
+      </Variant>
+    </Form>
+
+    
+    <Form name="FsaChordRefBarEn" width="180" height="53">
+      <using controller="object://StudioOneModFramework">
+        <Horizontal margin="8,10,4,10" spacing="0" width="180" height="53">
+          <ImageView style="ButtonGroupBackground" width="168" height="33">
+            <Horizontal margin="2,1,2,1" spacing="0" width="164" height="31">
+              <TextBox name="caRefLabel" options="transparent scaletext" style="FsaRefBadgeLabel" width="56" height="31" sizelimits="none" />
+              <RadioButton name="caRefMinor" value="0" title="Maj" tooltip="Major Context" style="ChordSelectorButtonStyle" width="32" height="31" sizelimits="none" options="immediate" />
+              <RadioButton name="caRefMinor" value="1" title="Min" tooltip="Minor Context" style="ChordSelectorButtonStyle" width="32" height="31" sizelimits="none" options="immediate" />
+              <Button name="caSyncRef" title="Origin" tooltip="Sync selected chord as Origin" style="ChordSelectorButtonStyle" width="44" height="31" sizelimits="none" options="immediate" />
+            </Horizontal>
+          </ImageView>
+        </Horizontal>
+      </using>
+    </Form>
+
+    
+    <Form name="FsaChordRefBarZh" width="180" height="53">
+      <using controller="object://StudioOneModFramework">
+        <Horizontal margin="8,10,4,10" spacing="0" width="180" height="53">
+          <ImageView style="ButtonGroupBackground" width="168" height="33">
+            <Horizontal margin="2,1,2,1" spacing="0" width="164" height="31">
+              <TextBox name="caRefLabel" options="transparent scaletext" style="FsaRefBadgeLabel" width="58" height="31" sizelimits="none" />
+              <RadioButton name="caRefMinor" value="0" title="大" tooltip="大调环境" style="ChordSelectorButtonStyle" width="30" height="31" sizelimits="none" options="immediate" />
+              <RadioButton name="caRefMinor" value="1" title="小" tooltip="小调环境" style="ChordSelectorButtonStyle" width="30" height="31" sizelimits="none" options="immediate" />
+              <Button name="caSyncRef" title="原点" tooltip="将当前选中的和弦设为参考原点" style="ChordSelectorButtonStyle" width="46" height="31" sizelimits="none" options="immediate" />
+            </Horizontal>
+          </ImageView>
+        </Horizontal>
+      </using>
+    </Form>
+
+    
+    
+    <Form name="FsaChordProgressionsView" width="600" height="239">
+      <using controller="object://StudioOneModFramework">
+        <Vertical margin="10,3,10,4" spacing="5" width="600" height="239">
+          <Variant name="langZh" width="580" height="32">
+            <Horizontal margin="0" spacing="5" width="580" height="32">
+              <ImageView style="ButtonGroupBackground" width="234" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="230" height="30">
+                  <RadioButton name="caAlgo" value="0" title="Cadence" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caAlgo" value="1" title="Common" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caAlgo" value="2" title="Pop/Jazz" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caAlgo" value="3" title="Color" style="ChordSelectorButtonStyle" width="50" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+              <Variant name="caListSubBarMode" width="236" height="32">
+                <Space width="236" height="32" />
+                <ImageView style="ButtonGroupBackground" width="236" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="232" height="30">
+                    <RadioButton name="caCadenceType" value="0" title="All" style="ChordSelectorButtonStyle" width="38" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCadenceType" value="1" title="Full" style="ChordSelectorButtonStyle" width="44" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCadenceType" value="2" title="Plagal" style="ChordSelectorButtonStyle" width="52" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCadenceType" value="3" title="Half" style="ChordSelectorButtonStyle" width="44" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCadenceType" value="4" title="Blues" style="ChordSelectorButtonStyle" width="54" height="30" sizelimits="none" options="immediate" />
+                  </Horizontal>
+                </ImageView>
+                <ImageView style="ButtonGroupBackground" width="236" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="232" height="30">
+                    <RadioButton name="caColorMode" value="0" title="Warm" style="ChordSelectorButtonStyle" width="56" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caColorMode" value="1" title="Cool" style="ChordSelectorButtonStyle" width="54" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caColorMode" value="2" title="Tense" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caColorMode" value="3" title="Resolve" style="ChordSelectorButtonStyle" width="64" height="30" sizelimits="none" options="immediate" />
+                  </Horizontal>
+                </ImageView>
+              </Variant>
+              <Space attach="left right" />
+              <ImageView style="ButtonGroupBackground" width="98" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="94" height="30">
+                  <RadioButton name="caComplexity" value="0" title="Basic" tooltip="Simple Diatonic" style="ChordSelectorButtonStyle" width="47" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caComplexity" value="1" title="Rich" tooltip="Jazz / Extended" style="ChordSelectorButtonStyle" width="47" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+            </Horizontal>
+
+            <Horizontal margin="0" spacing="5" width="580" height="32">
+              <ImageView style="ButtonGroupBackground" width="234" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="230" height="30">
+                  <RadioButton name="caAlgo" value="0" title="终止式" style="ChordSelectorButtonStyle" width="56" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caAlgo" value="1" title="共同音" style="ChordSelectorButtonStyle" width="56" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caAlgo" value="2" title="流行爵士" style="ChordSelectorButtonStyle" width="64" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caAlgo" value="3" title="色彩进行" style="ChordSelectorButtonStyle" width="54" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+              <Variant name="caListSubBarMode" width="236" height="32">
+                <Space width="236" height="32" />
+                <ImageView style="ButtonGroupBackground" width="236" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="232" height="30">
+                    <RadioButton name="caCadenceType" value="0" title="全部" tooltip="所有韵律（按亲密度色标排序）" style="ChordSelectorButtonStyle" width="44" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCadenceType" value="1" title="全止" style="ChordSelectorButtonStyle" width="46" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCadenceType" value="2" title="变格" style="ChordSelectorButtonStyle" width="46" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCadenceType" value="3" title="半止" style="ChordSelectorButtonStyle" width="46" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCadenceType" value="4" title="蓝调" style="ChordSelectorButtonStyle" width="50" height="30" sizelimits="none" options="immediate" />
+                  </Horizontal>
+                </ImageView>
+                <ImageView style="ButtonGroupBackground" width="236" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="232" height="30">
+                    <RadioButton name="caColorMode" value="0" title="明朗" tooltip="向暖色明亮方向推进" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caColorMode" value="1" title="深邃" tooltip="向冷色抒情方向转幽" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caColorMode" value="2" title="增张" tooltip="引入属七/副属/半减推升张力" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caColorMode" value="3" title="释放" tooltip="向低张力稳定点平滑解决" style="ChordSelectorButtonStyle" width="58" height="30" sizelimits="none" options="immediate" />
+                  </Horizontal>
+                </ImageView>
+              </Variant>
+              <Space attach="left right" />
+              <ImageView style="ButtonGroupBackground" width="98" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="94" height="30">
+                  <RadioButton name="caComplexity" value="0" title="自然" tooltip="复杂度：自然顺阶" style="ChordSelectorButtonStyle" width="47" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caComplexity" value="1" title="丰富" tooltip="复杂度：七/九/爵士色彩" style="ChordSelectorButtonStyle" width="47" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+            </Horizontal>
+          </Variant>
+
+          <ImageView style="ButtonGroupBackground" width="580" height="195">
+            <ScrollView name="caProgScroll" size="4,4,572,187" options="autohidev small transparent noscreenscroll mousescroll">
+              <Target name="FsaChordProgListItems" width="556" />
+            </ScrollView>
+          </ImageView>
+        </Vertical>
+      </using>
+    </Form>
+
+    
+    <Form name="FsaChordProgListItems" width="556" height="576">
+      <using controller="object://StudioOneModFramework">
+        <Vertical margin="0" spacing="0" width="556" height="576">
+          <View width="556" height="24">
+            <Variant name="caProgTier0" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn0" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord0" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula0" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole0" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier1" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn1" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord1" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula1" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole1" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier2" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn2" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord2" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula2" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole2" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier3" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn3" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord3" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula3" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole3" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier4" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn4" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord4" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula4" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole4" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier5" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn5" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord5" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula5" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole5" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier6" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn6" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord6" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula6" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole6" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier7" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn7" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord7" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula7" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole7" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier8" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn8" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord8" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula8" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole8" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier9" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn9" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord9" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula9" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole9" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier10" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn10" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord10" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula10" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole10" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier11" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn11" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord11" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula11" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole11" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier12" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn12" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord12" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula12" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole12" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier13" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn13" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord13" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula13" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole13" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier14" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn14" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord14" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula14" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole14" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier15" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn15" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord15" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula15" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole15" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier16" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn16" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord16" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula16" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole16" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier17" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn17" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord17" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula17" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole17" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier18" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn18" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord18" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula18" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole18" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier19" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn19" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord19" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula19" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole19" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier20" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn20" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord20" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula20" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole20" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier21" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn21" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord21" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula21" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole21" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier22" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn22" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord22" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula22" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole22" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+          <View width="556" height="24">
+            <Variant name="caProgTier23" size="6,3,72,18">
+              <ImageView image="FsaBadgeTier0Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier1Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier2Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier3Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier4Img" size="0,0,72,18" />
+              <ImageView image="FsaBadgeTier5Img" size="0,0,72,18" />
+            </Variant>
+            <Button name="caProgBtn23" style="FsaRowButtonStyle" size="0,0,556,24" sizelimits="none" options="immediate">
+              <TextBox name="caProgChord23" options="transparent scaletext" style="FsaBadgeChordLabel" size="6,3,72,18" sizelimits="none" />
+              <TextBox name="caProgFormula23" options="transparent" style="FsaListFormulaLabel" size="86,0,290,24" sizelimits="none" />
+              <TextBox name="caProgRole23" options="transparent" style="FsaListRoleLabel" size="380,0,168,24" sizelimits="none" />
+            </Button>
+          </View>
+        </Vertical>
+      </using>
+    </Form>
+
+    
+    
+    <Form name="FsaChordProximityView" width="600" height="239">
+      <using controller="object://StudioOneModFramework">
+        <Vertical margin="10,2,10,4" spacing="5" width="600" height="239">
+          <Variant name="langZh" width="580" height="32">
+            <Horizontal margin="0" spacing="6" width="580" height="32">
+              <ImageView style="ButtonGroupBackground" width="146" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="142" height="30">
+                  <RadioButton name="caProxMode" value="0" title="Harmonic" tooltip="Cubase-style harmonic proximity rings" style="ChordSelectorButtonStyle" width="72" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caProxMode" value="1" title="Polar" tooltip="Color Harmony Polar: radius=tension, angle=cool-to-warm" style="ChordSelectorButtonStyle" width="70" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+              <ImageView style="ButtonGroupBackground" width="98" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="94" height="30">
+                  <RadioButton name="caComplexity" value="0" title="Basic" style="ChordSelectorButtonStyle" width="47" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caComplexity" value="1" title="Rich" style="ChordSelectorButtonStyle" width="47" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+              <Space attach="left right" />
+              <Variant name="caProxMode" width="148" height="32">
+                <Horizontal margin="0,9,4,9" spacing="4" width="148" height="14">
+                  <Space attach="left right" />
+                  <Label title="Near" width="32" height="14" style="FsaLegendEdgeLabel" />
+                  <ImageView image="FsaProxLegendHarmImg" width="58" height="14" />
+                  <Label title="Far" width="24" height="14" style="FsaLegendEdgeLabel" />
+                </Horizontal>
+                <Horizontal margin="0,9,4,9" spacing="4" width="148" height="14">
+                  <Space attach="left right" />
+                  <Label title="Cool" width="30" height="14" style="FsaLegendEdgeLabel" />
+                  <ImageView image="FsaProxLegendPolarImg" width="72" height="14" />
+                  <Label title="Warm" width="34" height="14" style="FsaLegendEdgeLabel" />
+                </Horizontal>
+              </Variant>
+            </Horizontal>
+
+            <Horizontal margin="0" spacing="6" width="580" height="32">
+              <ImageView style="ButtonGroupBackground" width="150" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="146" height="30">
+                  <RadioButton name="caProxMode" value="0" title="和声距离" tooltip="Cubase 风格同心和声亲近度分布" style="ChordSelectorButtonStyle" width="72" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caProxMode" value="1" title="色彩极坐标" tooltip="极径=张力(内低外高) · 极角=冷暖(左冷右暖)" style="ChordSelectorButtonStyle" width="74" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+              <ImageView style="ButtonGroupBackground" width="96" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="92" height="30">
+                  <RadioButton name="caComplexity" value="0" title="自然" style="ChordSelectorButtonStyle" width="46" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caComplexity" value="1" title="丰富" style="ChordSelectorButtonStyle" width="46" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+              <Space attach="left right" />
+              <Variant name="caProxMode" width="124" height="32">
+                <Horizontal margin="0,9,4,9" spacing="4" width="124" height="14">
+                  <Space attach="left right" />
+                  <Label title="近" width="16" height="14" style="FsaLegendEdgeLabel" />
+                  <ImageView image="FsaProxLegendHarmImg" width="58" height="14" />
+                  <Label title="远" width="16" height="14" style="FsaLegendEdgeLabel" />
+                </Horizontal>
+                <Horizontal margin="0,9,4,9" spacing="4" width="124" height="14">
+                  <Space attach="left right" />
+                  <Label title="冷" width="16" height="14" style="FsaLegendEdgeLabel" />
+                  <ImageView image="FsaProxLegendPolarImg" width="72" height="14" />
+                  <Label title="暖" width="16" height="14" style="FsaLegendEdgeLabel" />
+                </Horizontal>
+              </Variant>
+            </Horizontal>
+          </Variant>
+
+          <ImageView style="FsaProxRadarStyle" width="580" height="196">
+            <Variant name="caProxTier0" size="171,171,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn0" style="FsaProxNodeBtnStyle" size="171,171,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt0" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier1" size="207,136,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn1" style="FsaProxNodeBtnStyle" size="207,136,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt1" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier2" size="267,123,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn2" style="FsaProxNodeBtnStyle" size="267,123,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt2" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier3" size="327,136,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn3" style="FsaProxNodeBtnStyle" size="327,136,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt3" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier4" size="363,171,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn4" style="FsaProxNodeBtnStyle" size="363,171,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt4" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier5" size="116,166,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn5" style="FsaProxNodeBtnStyle" size="116,166,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt5" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier6" size="155,118,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn6" style="FsaProxNodeBtnStyle" size="155,118,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt6" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier7" size="226,91,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn7" style="FsaProxNodeBtnStyle" size="226,91,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt7" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier8" size="308,91,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn8" style="FsaProxNodeBtnStyle" size="308,91,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt8" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier9" size="379,118,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn9" style="FsaProxNodeBtnStyle" size="379,118,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt9" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier10" size="418,166,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn10" style="FsaProxNodeBtnStyle" size="418,166,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt10" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier11" size="61,163,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn11" style="FsaProxNodeBtnStyle" size="61,163,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt11" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier12" size="100,105,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn12" style="FsaProxNodeBtnStyle" size="100,105,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt12" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier13" size="174,65,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn13" style="FsaProxNodeBtnStyle" size="174,65,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt13" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier14" size="267,51,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn14" style="FsaProxNodeBtnStyle" size="267,51,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt14" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier15" size="360,65,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn15" style="FsaProxNodeBtnStyle" size="360,65,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt15" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier16" size="434,105,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn16" style="FsaProxNodeBtnStyle" size="434,105,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt16" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier17" size="473,163,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn17" style="FsaProxNodeBtnStyle" size="473,163,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt17" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier18" size="4,162,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn18" style="FsaProxNodeBtnStyle" size="4,162,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt18" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier19" size="42,96,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn19" style="FsaProxNodeBtnStyle" size="42,96,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt19" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier20" size="116,46,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn20" style="FsaProxNodeBtnStyle" size="116,46,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt20" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier21" size="214,19,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn21" style="FsaProxNodeBtnStyle" size="214,19,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt21" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier22" size="320,19,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn22" style="FsaProxNodeBtnStyle" size="320,19,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt22" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier23" size="418,46,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn23" style="FsaProxNodeBtnStyle" size="418,46,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt23" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier24" size="492,96,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn24" style="FsaProxNodeBtnStyle" size="492,96,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt24" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <Variant name="caProxTier25" size="530,162,46,22">
+              <ImageView image="FsaProxCard0Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard1Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard2Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard3Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard4Img" size="0,0,46,22" />
+              <ImageView image="FsaProxCard5Img" size="0,0,46,22" />
+            </Variant>
+            <Button name="caProxBtn25" style="FsaProxNodeBtnStyle" size="530,162,46,22" sizelimits="none" options="immediate"><TextBox name="caProxTxt25" options="transparent scaletext" style="FsaProxNodeLabel" size="0,0,46,17" sizelimits="none" /></Button>
+            <ImageView image="FsaProxOriginCardImg" size="256,168,68,25" />
+            <Button name="caSyncRef" style="FsaCompactButtonStyle" size="256,168,68,20" sizelimits="none" options="immediate" tooltip="原点和弦（点击同步当前选中和弦）">
+              <TextBox name="caRefLabel" options="transparent scaletext" style="FsaRefBadgeLabel" size="0,0,68,20" sizelimits="none" />
+            </Button>
+          </ImageView>
+        </Vertical>
+      </using>
+    </Form>
+
+    
+    
+    <Form name="FsaChordCofView" width="600" height="239">
+      <using controller="object://StudioOneModFramework">
+        <Horizontal margin="14,5,14,6" spacing="14" width="600" height="239">
+          <ImageView style="FsaCofWheelStyle" width="216" height="216">
+            <Button name="caCofMajBtn0" style="FsaCompactButtonStyle" size="93,13,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt0" options="transparent scaletext" style="FsaWheelTonicLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn1" style="FsaCompactButtonStyle" size="136,24,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt1" options="transparent scaletext" style="FsaWheelMajCoreLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn2" style="FsaCompactButtonStyle" size="168,56,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt2" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn3" style="FsaCompactButtonStyle" size="179,99,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt3" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn4" style="FsaCompactButtonStyle" size="168,142,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt4" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn5" style="FsaCompactButtonStyle" size="136,174,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt5" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn6" style="FsaCompactButtonStyle" size="93,185,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt6" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn7" style="FsaCompactButtonStyle" size="50,174,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt7" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn8" style="FsaCompactButtonStyle" size="18,142,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt8" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn9" style="FsaCompactButtonStyle" size="7,99,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt9" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn10" style="FsaCompactButtonStyle" size="18,56,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt10" options="transparent scaletext" style="FsaWheelMajLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMajBtn11" style="FsaCompactButtonStyle" size="50,24,30,18" sizelimits="none" options="immediate"><TextBox name="caCofMajTxt11" options="transparent scaletext" style="FsaWheelMajCoreLabel" size="0,0,30,18" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn0" style="FsaCompactButtonStyle" size="95,50,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt0" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn1" style="FsaCompactButtonStyle" size="121,57,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt1" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn2" style="FsaCompactButtonStyle" size="139,75,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt2" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn3" style="FsaCompactButtonStyle" size="146,101,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt3" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn4" style="FsaCompactButtonStyle" size="139,127,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt4" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn5" style="FsaCompactButtonStyle" size="121,145,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt5" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn6" style="FsaCompactButtonStyle" size="95,152,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt6" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn7" style="FsaCompactButtonStyle" size="69,145,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt7" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn8" style="FsaCompactButtonStyle" size="51,127,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt8" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn9" style="FsaCompactButtonStyle" size="44,101,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt9" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn10" style="FsaCompactButtonStyle" size="51,75,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt10" options="transparent scaletext" style="FsaWheelMinLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caCofMinBtn11" style="FsaCompactButtonStyle" size="69,57,26,15" sizelimits="none" options="immediate"><TextBox name="caCofMinTxt11" options="transparent scaletext" style="FsaWheelMinCoreLabel" size="0,0,26,15" sizelimits="none" /></Button>
+            <Button name="caSyncRef" style="FsaCompactButtonStyle" size="78,90,60,36" sizelimits="none" options="immediate" tooltip="同步当前选中和弦为 12 点主调">
+              <TextBox name="caCofHubTxt" options="transparent scaletext" style="FsaCofHubLabel" size="0,0,60,36" sizelimits="none" />
+            </Button>
+          </ImageView>
+
+          <Vertical margin="0,4,0,4" spacing="7" width="330" height="228">
+            <Horizontal margin="0" spacing="6" width="330" height="32">
+              <Variant name="langZh" width="240" height="32">
+                <ImageView style="ButtonGroupBackground" width="240" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="236" height="30">
+                    <RadioButton name="caCofVoice" value="0" title="Triad" style="ChordSelectorButtonStyle" width="59" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCofVoice" value="1" title="7th" style="ChordSelectorButtonStyle" width="59" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCofVoice" value="2" title="9th" style="ChordSelectorButtonStyle" width="59" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCofVoice" value="3" title="Sus" style="ChordSelectorButtonStyle" width="59" height="30" sizelimits="none" options="immediate" />
+                  </Horizontal>
+                </ImageView>
+                <ImageView style="ButtonGroupBackground" width="240" height="32">
+                  <Horizontal margin="2,1,2,1" spacing="0" width="236" height="30">
+                    <RadioButton name="caCofVoice" value="0" title="三和弦" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCofVoice" value="1" title="七和弦" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCofVoice" value="2" title="九和弦" style="ChordSelectorButtonStyle" width="60" height="30" sizelimits="none" options="immediate" />
+                    <RadioButton name="caCofVoice" value="3" title="挂留" style="ChordSelectorButtonStyle" width="56" height="30" sizelimits="none" options="immediate" />
+                  </Horizontal>
+                </ImageView>
+              </Variant>
+              <ImageView style="ButtonGroupBackground" width="84" height="32">
+                <Horizontal margin="2,1,2,1" spacing="0" width="80" height="30">
+                  <Button name="caCofPrev" icon="ChordLeftArrowIcon" tooltip="逆时针旋转五度（降号/冷色方向）" style="ChordSelectorButtonStyle" width="40" height="30" sizelimits="none" options="immediate" />
+                  <Button name="caCofNext" icon="ChordRightArrowIcon" tooltip="顺时针旋转五度（升号/暖色方向）" style="ChordSelectorButtonStyle" width="40" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+            </Horizontal>
+
+            <TextBox name="caCofTitleTxt" options="transparent" style="FsaSubHintLabel" width="330" height="16" sizelimits="none" />
+
+            
+            <ImageView style="ButtonGroupBackground" width="330" height="54">
+              <Horizontal margin="3,2,3,2" spacing="0" width="324" height="50">
+                <Button name="caCofDiaBtn0" style="FsaCompactButtonStyle" width="81" height="50" sizelimits="none" options="immediate">
+                  <Vertical margin="0,5,0,5" spacing="2" width="81" height="40">
+                    <TextBox name="caCofDiaTxt0" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="81" height="22" sizelimits="none" />
+                    <TextBox name="caCofDiaDeg0" options="transparent" style="FsaCofDiaDegLabel" width="81" height="16" sizelimits="none" />
+                  </Vertical>
+                </Button>
+                <Button name="caCofDiaBtn1" style="FsaCompactButtonStyle" width="81" height="50" sizelimits="none" options="immediate">
+                  <Vertical margin="0,5,0,5" spacing="2" width="81" height="40">
+                    <TextBox name="caCofDiaTxt1" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="81" height="22" sizelimits="none" />
+                    <TextBox name="caCofDiaDeg1" options="transparent" style="FsaCofDiaDegLabel" width="81" height="16" sizelimits="none" />
+                  </Vertical>
+                </Button>
+                <Button name="caCofDiaBtn2" style="FsaCompactButtonStyle" width="81" height="50" sizelimits="none" options="immediate">
+                  <Vertical margin="0,5,0,5" spacing="2" width="81" height="40">
+                    <TextBox name="caCofDiaTxt2" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="81" height="22" sizelimits="none" />
+                    <TextBox name="caCofDiaDeg2" options="transparent" style="FsaCofDiaDegLabel" width="81" height="16" sizelimits="none" />
+                  </Vertical>
+                </Button>
+                <Button name="caCofDiaBtn3" style="FsaCompactButtonStyle" width="81" height="50" sizelimits="none" options="immediate">
+                  <Vertical margin="0,5,0,5" spacing="2" width="81" height="40">
+                    <TextBox name="caCofDiaTxt3" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="81" height="22" sizelimits="none" />
+                    <TextBox name="caCofDiaDeg3" options="transparent" style="FsaCofDiaDegLabel" width="81" height="16" sizelimits="none" />
+                  </Vertical>
+                </Button>
+              </Horizontal>
+            </ImageView>
+
+            
+            <ImageView style="ButtonGroupBackground" width="330" height="54">
+              <Horizontal margin="3,2,3,2" spacing="0" width="324" height="50">
+                <Button name="caCofDiaBtn4" style="FsaCompactButtonStyle" width="108" height="50" sizelimits="none" options="immediate">
+                  <Vertical margin="0,5,0,5" spacing="2" width="108" height="40">
+                    <TextBox name="caCofDiaTxt4" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="108" height="22" sizelimits="none" />
+                    <TextBox name="caCofDiaDeg4" options="transparent" style="FsaCofDiaDegLabel" width="108" height="16" sizelimits="none" />
+                  </Vertical>
+                </Button>
+                <Button name="caCofDiaBtn5" style="FsaCompactButtonStyle" width="108" height="50" sizelimits="none" options="immediate">
+                  <Vertical margin="0,5,0,5" spacing="2" width="108" height="40">
+                    <TextBox name="caCofDiaTxt5" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="108" height="22" sizelimits="none" />
+                    <TextBox name="caCofDiaDeg5" options="transparent" style="FsaCofDiaDegLabel" width="108" height="16" sizelimits="none" />
+                  </Vertical>
+                </Button>
+                <Button name="caCofDiaBtn6" style="FsaCompactButtonStyle" width="108" height="50" sizelimits="none" options="immediate">
+                  <Vertical margin="0,5,0,5" spacing="2" width="108" height="40">
+                    <TextBox name="caCofDiaTxt6" options="transparent scaletext" style="FsaWheelMajCoreLabel" width="108" height="22" sizelimits="none" />
+                    <TextBox name="caCofDiaDeg6" options="transparent" style="FsaCofDiaDegLabel" width="108" height="16" sizelimits="none" />
+                  </Vertical>
+                </Button>
+              </Horizontal>
+            </ImageView>
+
+            
+            <ImageView style="ButtonGroupBackground" width="330" height="32">
+              <Variant name="langZh" size="2,2,326,28">
+                <Button name="caApplyScale0" style="FsaScaleBarBtnStyle" size="0,0,326,28" sizelimits="none" options="immediate" tooltip="Apply inferred scale to Scale Assistant">
+                  <Label title="Scale" size="10,0,46,28" style="FsaSubHintLabel" />
+                  <TextBox name="caColScaleTxt0" options="transparent scaletext" style="FsaScalePrimaryLabel" size="58,0,204,28" sizelimits="none" />
+                  <Label title="Sync →" size="264,0,52,28" style="FsaScaleActionLabel" />
+                </Button>
+                <Button name="caApplyScale0" style="FsaScaleBarBtnStyle" size="0,0,326,28" sizelimits="none" options="immediate" tooltip="点击将推算出的音阶同步至音阶助理（高亮钢琴卷帘）">
+                  <Label title="音阶" size="10,0,38,28" style="FsaSubHintLabel" />
+                  <TextBox name="caColScaleTxt0" options="transparent scaletext" style="FsaScalePrimaryLabel" size="50,0,214,28" sizelimits="none" />
+                  <Label title="同步 →" size="264,0,52,28" style="FsaScaleActionLabel" />
+                </Button>
+              </Variant>
+            </ImageView>
+          </Vertical>
+        </Horizontal>
+      </using>
+    </Form>
+
+    
+    
+    <Form name="FsaChordColorView" width="600" height="239">
+      <using controller="object://StudioOneModFramework">
+        <Horizontal margin="12,8,12,10" spacing="10" width="600" height="239">
+          
+          <Vertical margin="0" spacing="8" width="216" height="221">
+            
+            <ImageView style="ButtonGroupBackground" width="216" height="106">
+              <View size="0,0,216,106">
+                <TextBox name="caColChordTxt" options="transparent scaletext" style="FsaColorHeroLabel" size="10,7,118,22" sizelimits="none" />
+                <TextBox name="caColMoodTxt" options="transparent" style="FsaColorMoodLabel" size="130,9,76,18" sizelimits="none" />
+                <Variant name="langZh" size="10,35,40,62">
+                  <Vertical margin="0" spacing="4" width="40" height="62">
+                    <Label title="Cons" width="40" height="18" style="FsaSubHintLabel" tooltip="Harmonic Consonance" />
+                    <Label title="Tens" width="40" height="18" style="FsaSubHintLabel" tooltip="Spatial Tension" />
+                    <Label title="Warm" width="40" height="18" style="FsaSubHintLabel" tooltip="Color Temperature (Cool to Warm)" />
+                  </Vertical>
+                  <Vertical margin="0" spacing="4" width="40" height="62">
+                    <Label title="和谐" width="40" height="18" style="FsaSubHintLabel" tooltip="静态谐和度" />
+                    <Label title="张力" width="40" height="18" style="FsaSubHintLabel" tooltip="空间张力" />
+                    <Label title="冷暖" width="40" height="18" style="FsaSubHintLabel" tooltip="色彩冷暖温度（左冷右暖）" />
+                  </Vertical>
+                </Variant>
+                <Variant name="caColConsLvl" size="54,40,108,8">
+                  <ImageView image="FsaMeterCons0Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterCons1Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterCons2Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterCons3Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterCons4Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterCons5Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterCons6Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterCons7Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterCons8Img" size="0,0,108,8" />
+                </Variant>
+                <TextBox name="caColConsTxt" options="transparent" style="FsaColorValLabel" size="166,35,40,18" sizelimits="none" />
+                <Variant name="caColTensLvl" size="54,62,108,8">
+                  <ImageView image="FsaMeterTens0Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTens1Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTens2Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTens3Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTens4Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTens5Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTens6Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTens7Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTens8Img" size="0,0,108,8" />
+                </Variant>
+                <TextBox name="caColTensTxt" options="transparent" style="FsaColorValLabel" size="166,57,40,18" sizelimits="none" />
+                <Variant name="caColTempLvl" size="54,84,108,8">
+                  <ImageView image="FsaMeterTemp0Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTemp1Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTemp2Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTemp3Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTemp4Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTemp5Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTemp6Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTemp7Img" size="0,0,108,8" />
+                  <ImageView image="FsaMeterTemp8Img" size="0,0,108,8" />
+                </Variant>
+                <TextBox name="caColTempTxt" options="transparent" style="FsaColorValLabel" size="166,79,40,18" sizelimits="none" />
+              </View>
+            </ImageView>
+
+            
+            <ImageView style="ButtonGroupBackground" width="216" height="107">
+              <Variant name="langZh" size="0,0,216,107">
+                <View size="0,0,216,107">
+                  <Label title="Scales" size="10,5,196,16" style="FsaSubHintLabel" tooltip="Click any inferred scale to sync to Scale Assistant" />
+                  <Button name="caApplyScale0" style="FsaScalePillBtnStyle" size="8,24,200,24" sizelimits="none" options="immediate" tooltip="Apply best-matching scale to Scale Assistant">
+                    <TextBox name="caColScaleTxt0" options="transparent scaletext" style="FsaScalePrimaryLabel" size="8,0,184,24" sizelimits="none" />
+                  </Button>
+                  <Button name="caApplyScale1" style="FsaScalePillBtnStyle" size="8,51,200,24" sizelimits="none" options="immediate" tooltip="Apply alternate scale to Scale Assistant">
+                    <TextBox name="caColScaleTxt1" options="transparent scaletext" style="FsaScaleAltLabel" size="8,0,184,24" sizelimits="none" />
+                  </Button>
+                  <Button name="caApplyScale2" style="FsaScalePillBtnStyle" size="8,78,200,24" sizelimits="none" options="immediate" tooltip="Apply alternate scale to Scale Assistant">
+                    <TextBox name="caColScaleTxt2" options="transparent scaletext" style="FsaScaleAltLabel" size="8,0,184,24" sizelimits="none" />
+                  </Button>
+                </View>
+                <View size="0,0,216,107">
+                  <Label title="推荐音阶" size="10,5,196,16" style="FsaSubHintLabel" tooltip="点击任意推算音阶即可同步至音阶助理并高亮钢琴卷帘" />
+                  <Button name="caApplyScale0" style="FsaScalePillBtnStyle" size="8,24,200,24" sizelimits="none" options="immediate" tooltip="点击将最佳匹配音阶同步至音阶助理">
+                    <TextBox name="caColScaleTxt0" options="transparent scaletext" style="FsaScalePrimaryLabel" size="8,0,184,24" sizelimits="none" />
+                  </Button>
+                  <Button name="caApplyScale1" style="FsaScalePillBtnStyle" size="8,51,200,24" sizelimits="none" options="immediate" tooltip="点击将该备选音阶同步至音阶助理">
+                    <TextBox name="caColScaleTxt1" options="transparent scaletext" style="FsaScaleAltLabel" size="8,0,184,24" sizelimits="none" />
+                  </Button>
+                  <Button name="caApplyScale2" style="FsaScalePillBtnStyle" size="8,78,200,24" sizelimits="none" options="immediate" tooltip="点击将该备选音阶同步至音阶助理">
+                    <TextBox name="caColScaleTxt2" options="transparent scaletext" style="FsaScaleAltLabel" size="8,0,184,24" sizelimits="none" />
+                  </Button>
+                </View>
+              </Variant>
+            </ImageView>
+          </Vertical>
+
+          
+          <Vertical margin="0" spacing="8" width="350" height="221">
+            <Variant name="langZh" width="350" height="32">
+              <ImageView style="ButtonGroupBackground" width="350" height="32">
+                <Horizontal margin="3,1,3,1" spacing="0" width="344" height="30">
+                  <RadioButton name="caColorMode" value="0" title="Warm" tooltip="Shift toward brighter, warmer harmony" style="ChordSelectorButtonStyle" width="86" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caColorMode" value="1" title="Cool" tooltip="Shift toward deeper, cooler modal colors" style="ChordSelectorButtonStyle" width="86" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caColorMode" value="2" title="Tense" tooltip="Build harmonic tension and dominant pull" style="ChordSelectorButtonStyle" width="86" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caColorMode" value="3" title="Resolve" tooltip="Release tension to a stable harmonic target" style="ChordSelectorButtonStyle" width="86" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+              <ImageView style="ButtonGroupBackground" width="350" height="32">
+                <Horizontal margin="3,1,3,1" spacing="0" width="344" height="30">
+                  <RadioButton name="caColorMode" value="0" title="明朗" tooltip="向暖色/升号/明亮方向推进" style="ChordSelectorButtonStyle" width="86" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caColorMode" value="1" title="深邃" tooltip="向冷色/降号/抒情借用方向转幽" style="ChordSelectorButtonStyle" width="86" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caColorMode" value="2" title="增张" tooltip="引入属七/副属/半减/减七积累势能" style="ChordSelectorButtonStyle" width="86" height="30" sizelimits="none" options="immediate" />
+                  <RadioButton name="caColorMode" value="3" title="释放" tooltip="向低张力高谐和稳定点平滑解决" style="ChordSelectorButtonStyle" width="86" height="30" sizelimits="none" options="immediate" />
+                </Horizontal>
+              </ImageView>
+            </Variant>
+
+            
+            <Vertical margin="0" spacing="8" width="350" height="181">
+              <Horizontal margin="0" spacing="6" width="350" height="55">
+                <View width="83" height="55">
+                  <Variant name="caColCardTier0" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn0" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord0" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+                <View width="83" height="55">
+                  <Variant name="caColCardTier1" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn1" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord1" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+                <View width="83" height="55">
+                  <Variant name="caColCardTier2" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn2" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord2" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+                <View width="83" height="55">
+                  <Variant name="caColCardTier3" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn3" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord3" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+              </Horizontal>
+              <Horizontal margin="0" spacing="6" width="350" height="55">
+                <View width="83" height="55">
+                  <Variant name="caColCardTier4" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn4" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord4" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+                <View width="83" height="55">
+                  <Variant name="caColCardTier5" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn5" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord5" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+                <View width="83" height="55">
+                  <Variant name="caColCardTier6" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn6" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord6" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+                <View width="83" height="55">
+                  <Variant name="caColCardTier7" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn7" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord7" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+              </Horizontal>
+              <Horizontal margin="0" spacing="6" width="350" height="55">
+                <View width="83" height="55">
+                  <Variant name="caColCardTier8" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn8" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord8" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+                <View width="83" height="55">
+                  <Variant name="caColCardTier9" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn9" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord9" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+                <View width="83" height="55">
+                  <Variant name="caColCardTier10" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn10" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord10" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+                <View width="83" height="55">
+                  <Variant name="caColCardTier11" size="23,45,36,3">
+                    <ImageView image="FsaCardBar0Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar1Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar2Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar3Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar4Img" size="0,0,36,3" />
+                    <ImageView image="FsaCardBar5Img" size="0,0,36,3" />
+                  </Variant>
+                  <Button name="caColCardBtn11" style="FsaColorPadBtnStyle" size="0,0,83,55" sizelimits="none" options="immediate">
+                    <TextBox name="caColCardChord11" options="transparent scaletext" style="FsaColorPadChordLabel" size="4,8,75,32" sizelimits="none" />
+                  </Button>
+                </View>
+              </Horizontal>
+            </Vertical>
+          </Vertical>
+        </Horizontal>
+      </using>
+    </Form>
+    
+  </Forms>
+</SomfSkinFragment>

@@ -1,0 +1,36 @@
+{
+  "id": "light-piano-roll",
+  "name": "Light Piano Roll",
+  "localizedNameZh": "浅色钢琴卷帘",
+  "version": "1.0.0",
+  "priority": 20,
+  "enabled": true,
+  "description": "Cubase Light / Warm Light / Crisp Light piano roll presets with high-contrast dark playhead cursor.",
+  "native": {
+    "sources": ["native/light_piano_roll_mod.cpp"]
+  },
+  "js": {
+    "scripts": ["js/light_piano_roll_mod.js"]
+  },
+  "skin": {
+    "slots": [
+      {
+        "slot": "color_scheme_score",
+        "priority": 10,
+        "en": "skin/color_scheme.en.xml",
+        "zh": "skin/color_scheme.zh.xml"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "classID": "{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A015}",
+      "name": "Studio One Mod: Toggle Light Piano Roll",
+      "localizedNameZh": "浅色钢琴卷帘：切换深浅主题",
+      "functionName": "createToggleLightRollTask",
+      "commandKey": "light-piano-roll:toggle",
+      "menuGroup": "Scripts",
+      "commandCategory": "Musical Functions"
+    }
+  ]
+}

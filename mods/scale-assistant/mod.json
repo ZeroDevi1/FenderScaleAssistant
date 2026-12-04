@@ -1,0 +1,93 @@
+{
+  "id": "scale-assistant",
+  "name": "Scale Assistant",
+  "localizedNameZh": "音阶助理",
+  "version": "1.0.0",
+  "priority": 10,
+  "enabled": true,
+  "description": "Cubase-style Scale Guide, independent Root Marker, Movable-Do Piano Key Degrees, Out-of-Scale Note Alert, and Chord Track Scale Follow with free chromatic mouse editing.",
+  "native": {
+    "sources": ["native/scale_assistant_mod.cpp"]
+  },
+  "js": {
+    "scripts": ["js/scale_assistant_mod.js"]
+  },
+  "skin": {
+    "slots": [
+      {
+        "slot": "music_scale_panel",
+        "priority": 10,
+        "en": "skin/scale_panel.en.xml",
+        "zh": "skin/scale_panel.zh.xml"
+      },
+      {
+        "slot": "music_editor_inspector.scale",
+        "priority": 10,
+        "en": "skin/inspector_scale.en.xml",
+        "zh": "skin/inspector_scale.zh.xml"
+      },
+      {
+        "slot": "editing_options",
+        "priority": 20,
+        "en": "skin/editing_options.en.xml",
+        "zh": "skin/editing_options.zh.xml"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "classID": "{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A012}",
+      "name": "Scale Assistant: Toggle Scale Guide",
+      "localizedNameZh": "音阶助理：切换跟随调式",
+      "functionName": "createToggleScaleGuideTask",
+      "commandKey": "scale-assistant:toggle-guide",
+      "menuGroup": "Scripts",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A013}",
+      "name": "Scale Assistant: Toggle Root Mark",
+      "localizedNameZh": "音阶助理：切换主音标记",
+      "functionName": "createToggleRootMarkTask",
+      "commandKey": "scale-assistant:toggle-root",
+      "menuGroup": "Scripts",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A017}",
+      "name": "Scale Assistant: Toggle Out-of-Scale Alert",
+      "localizedNameZh": "音阶助理：切换调外音警示",
+      "functionName": "createToggleOutOfScaleAlertTask",
+      "commandKey": "scale-assistant:toggle-alert",
+      "menuGroup": "Scripts",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A018}",
+      "name": "Scale Assistant: Toggle Key Scale Degrees",
+      "localizedNameZh": "音阶助理：切换琴键音级",
+      "functionName": "createToggleScaleDegreesTask",
+      "commandKey": "scale-assistant:toggle-degrees",
+      "menuGroup": "Scripts",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A019}",
+      "name": "Scale Assistant: Cycle Scale Source",
+      "localizedNameZh": "音阶助理：切换参考音阶来源",
+      "functionName": "createCycleScaleSourceTask",
+      "commandKey": "scale-assistant:cycle-source",
+      "menuGroup": "Scripts",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A014}",
+      "name": "Scale Assistant: Refresh View",
+      "localizedNameZh": "音阶助理：刷新音阶视图",
+      "functionName": "createRefreshScaleGuideTask",
+      "commandKey": "scale-assistant:refresh",
+      "menuGroup": "Scripts",
+      "commandCategory": "Musical Functions"
+    }
+  ]
+}

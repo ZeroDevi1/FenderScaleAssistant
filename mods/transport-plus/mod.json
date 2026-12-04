@@ -1,0 +1,36 @@
+{
+  "id": "transport-plus",
+  "name": "Transport Plus",
+  "localizedNameZh": "走带增强",
+  "version": "1.0.0",
+  "priority": 30,
+  "enabled": true,
+  "description": "Keep playhead anchored to current musical bar when changing tempo while stopped.",
+  "native": {
+    "sources": ["native/transport_plus_mod.cpp"]
+  },
+  "js": {
+    "scripts": ["js/transport_plus_mod.js"]
+  },
+  "skin": {
+    "slots": [
+      {
+        "slot": "editing_options",
+        "priority": 10,
+        "en": "skin/editing_options.en.xml",
+        "zh": "skin/editing_options.zh.xml"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "classID": "{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A016}",
+      "name": "Studio One Mod: Toggle Tempo Bar Lock",
+      "localizedNameZh": "走带增强：切换变速锚定小节",
+      "functionName": "createToggleTempoBarLockTask",
+      "commandKey": "transport-plus:toggle-tempo-lock",
+      "menuGroup": "Scripts",
+      "commandCategory": "Musical Functions"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<Horizontal margin="0" spacing="12" attach="left right">
+  <Label title="插件默认独立窗口：" width="130"/>
+  <RadioButton name="autoPinMode" title="关闭" value="0" sizelimits="64,-1,-1,-1"/>
+  <RadioButton name="autoPinMode" title="仅乐器" value="1" sizelimits="84,-1,-1,-1"/>
+  <RadioButton name="autoPinMode" title="乐器与效果器" value="2" sizelimits="120,-1,-1,-1"/>
+  <Space attach="left right"/>
+</Horizontal>

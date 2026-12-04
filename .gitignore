@@ -1,2 +1,6 @@
 /dist/
 /probe/reports/
+/tools/__pycache__/
+/showcase/node_modules/
+/showcase/out/
+*.pyc

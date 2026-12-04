@@ -1,0 +1,15 @@
+<using controller="object://StudioOneModFramework">
+  <DialogGroup options="secondary" attach="left right">
+    <Horizontal margin="8" spacing="0" attach="left right">
+      <Space width="2"/>
+      <Label title="Piano Roll" width="80"/>
+      <Space attach="left right"/>
+      <RadioButton name="pianoRollTheme" title="Dark" value="0" sizelimits="64,-1,-1,-1"/>
+      <RadioButton name="pianoRollTheme" title="Cubase Light" value="1" sizelimits="106,-1,-1,-1"/>
+      <RadioButton name="pianoRollTheme" title="Warm Light" value="2" sizelimits="90,-1,-1,-1"/>
+      <RadioButton name="pianoRollTheme" title="Crisp Light" value="3" sizelimits="96,-1,-1,-1"/>
+      <Space attach="left right"/>
+      <Space width="2"/>
+    </Horizontal>
+  </DialogGroup>
+</using>

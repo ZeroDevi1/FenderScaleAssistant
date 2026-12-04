@@ -1,0 +1,7 @@
+<Horizontal margin="0" spacing="12" attach="left right">
+  <Label title="Auto-Pin Plugin Windows:" width="160"/>
+  <RadioButton name="autoPinMode" title="Off" value="0" sizelimits="64,-1,-1,-1"/>
+  <RadioButton name="autoPinMode" title="Instruments Only" value="1" sizelimits="130,-1,-1,-1"/>
+  <RadioButton name="autoPinMode" title="Instruments &amp; FX" value="2" sizelimits="130,-1,-1,-1"/>
+  <Space attach="left right"/>
+</Horizontal>

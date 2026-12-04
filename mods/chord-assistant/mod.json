@@ -1,0 +1,29 @@
+{
+  "id": "chord-assistant",
+  "name": "Chord Assistant & Color Harmony",
+  "localizedNameZh": "和弦助手与色彩和声工作台",
+  "version": "1.0.0",
+  "priority": 50,
+  "enabled": true,
+  "description": "Native 600x400 Chord Selector extension with Cubase-style Progressions list, 4-ring Proximity radar, 360-degree dual-ring Circle of Fifths, and Color Harmony Workbench.",
+  "native": {
+    "sources": []
+  },
+  "js": {
+    "scripts": ["js/chord_assistant_mod.js"]
+  },
+  "skin": {
+    "fragments": ["skin/chord_selector.xml"],
+    "exclusiveOverlays": [
+      {
+        "target": "Engine/ChordInspectorContent",
+        "source": "FsaChordInspectorContent"
+      },
+      {
+        "target": "Engine/ChordSelector",
+        "source": "FsaChordSelector"
+      }
+    ]
+  },
+  "commands": []
+}

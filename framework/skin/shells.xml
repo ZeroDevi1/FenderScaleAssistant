@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Studio One Mod Framework — 宿主共享面板原生外壳与插槽定义
+  SkinComposer 仅在存在启用 Mod 向某个插槽贡献内容时，才为对应宿主 target 生成 <Overlay>。
+  多个 Mod 向同一宿主面板贡献控件时，按 priority 顺序自动合入，避免 CCL 单源 Overlay 互相覆盖。
+-->
+<SomfShellRegistry>
+  <CommonForms>
+    <Form name="SomfRoundedCornersMask">
+      <ImageView image="skin://hostapp/Shared/SectionOverlayRoundedCorners" attach="all"/>
+    </Form>
+  </CommonForms>
+
+  <!-- 1. 顶部 Scale 面板 -->
+  <Shell id="music_scale_panel" target="Engine/MusicScalePanelContent" formName="SomfMusicScalePanelContent" variantAttach="all" formStyle="skin://hostapp/Shared/PanelBackground">
+    <En>
+      <Form name="SomfMusicScalePanelContentEn" style="skin://hostapp/Shared/PanelBackground">
+        <Horizontal margin="0" spacing="0" attach="left right">
+          <Space attach="left right"/>
+          <Horizontal size="0,10" margin="0" spacing="16">
+            <using controller="MusicalScale">
+              <Flexbox>
+                <Horizontal margin="0" spacing="1" options="unifysizes">
+                  <Vertical margin="0" spacing="1" options="unifysizes">
+                    <Horizontal margin="0" spacing="1" height="24" options="unifysizes">
+                      <SelectBox name="rootNote" tooltip="Root" width="50" attach="top bottom" style="skin://hostapp/Shared/PanelSelectBox"/>
+                      <using controller="Presets">
+                        <ComboBox name="../scale" editname="presetName" width="140" options="fittext hidefocus doubleclick" style="skin://hostapp/Shared/PanelSelectBox" attach="all"/>
+                        <SelectBox name="presetMenu" width="24" style="skin://hostapp/Engine/PresetCommandSelectBox" options="hidetext hidefocus" tooltip="Load / Store" attach="top bottom"/>
+                      </using>
+                    </Horizontal>
+                    <Toggle name="snap" title="Snap to Scale" height="24" style="skin://hostapp/Shared/PanelButton" attach="left right"/>
+                  </Vertical>
+                  <View name="Claviature" width="150" attach="top bottom" style="skin://hostapp/Engine/Claviature"/>
+                  <Button name="reset" title="Reset" attach="top bottom" style="skin://hostapp/Engine/ScaleResetButton"/>
+                </Horizontal>
+                <View name="SomfRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
+              </Flexbox>
+            </using>
+
+            <!-- @SOMF_SLOT:music_scale_panel.en -->
+
+            <Flexbox>
+              <Vertical margin="0" spacing="1" options="unifysizes">
+                <Label title="Pitch Visibility" attach="left right" height="24" style="skin://hostapp/Engine/PanelGroupLabel" options="colorize"/>
+                <Horizontal margin="0" spacing="1" attach="left right" options="unifysizes">
+                  <ToolButton name="MusicPitchScaleManager/pitchVisibility" height="24" value="0" title="All" sizelimits="72,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                  <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="1" title="In Scale" sizelimits="72,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                  <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="2" title="Used" sizelimits="72,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                </Horizontal>
+              </Vertical>
+              <View name="SomfRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
+            </Flexbox>
+          </Horizontal>
+          <Space attach="left right"/>
+          <Toggle name=":://WindowManager/ScalePanel" size="0,6,28,15" tooltip="Close" style="skin://hostapp/UUX/WindowCloseButton" attach="top right"/>
+        </Horizontal>
+      </Form>
+    </En>
+    <Zh>
+      <Form name="SomfMusicScalePanelContentZh" style="skin://hostapp/Shared/PanelBackground">
+        <Horizontal margin="0" spacing="0" attach="left right">
+          <Space attach="left right"/>
+          <Horizontal size="0,10" margin="0" spacing="16">
+            <using controller="MusicalScale">
+              <Flexbox>
+                <Horizontal margin="0" spacing="1" options="unifysizes">
+                  <Vertical margin="0" spacing="1" options="unifysizes">
+                    <Horizontal margin="0" spacing="1" height="24" options="unifysizes">
+                      <SelectBox name="rootNote" tooltip="根音" width="50" attach="top bottom" style="skin://hostapp/Shared/PanelSelectBox"/>
+                      <using controller="Presets">
+                        <ComboBox name="../scale" editname="presetName" width="140" options="fittext hidefocus doubleclick" style="skin://hostapp/Shared/PanelSelectBox" attach="all"/>
+                        <SelectBox name="presetMenu" width="24" style="skin://hostapp/Engine/PresetCommandSelectBox" options="hidetext hidefocus" tooltip="载入 / 保存" attach="top bottom"/>
+                      </using>
+                    </Horizontal>
+                    <Toggle name="snap" title="吸附到音阶" height="24" style="skin://hostapp/Shared/PanelButton" attach="left right"/>
+                  </Vertical>
+                  <View name="Claviature" width="150" attach="top bottom" style="skin://hostapp/Engine/Claviature"/>
+                  <Button name="reset" title="重置" attach="top bottom" style="skin://hostapp/Engine/ScaleResetButton"/>
+                </Horizontal>
+                <View name="SomfRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
+              </Flexbox>
+            </using>
+
+            <!-- @SOMF_SLOT:music_scale_panel.zh -->
+
+            <Flexbox>
+              <Vertical margin="0" spacing="1" options="unifysizes">
+                <Label title="音高可见性" attach="left right" height="24" style="skin://hostapp/Engine/PanelGroupLabel" options="colorize"/>
+                <Horizontal margin="0" spacing="1" attach="left right" options="unifysizes">
+                  <ToolButton name="MusicPitchScaleManager/pitchVisibility" height="24" value="0" title="全部" sizelimits="68,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                  <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="1" title="音阶内" sizelimits="68,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                  <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="2" title="已使用" sizelimits="68,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                </Horizontal>
+              </Vertical>
+              <View name="SomfRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
+            </Flexbox>
+          </Horizontal>
+          <Space attach="left right"/>
+          <Toggle name=":://WindowManager/ScalePanel" size="0,6,28,15" tooltip="关闭" style="skin://hostapp/UUX/WindowCloseButton" attach="top right"/>
+        </Horizontal>
+      </Form>
+    </Zh>
+  </Shell>
+
+  <!-- 2. Note Editor 左侧检查器 -->
+  <Shell id="music_editor_inspector" target="Engine/MusicEditorInspectorContent" formName="SomfMusicEditorInspectorContent" formAttach="left right vfit" variantAttach="left right vfit">
+    <En>
+      <Form name="SomfMusicEditorInspectorContentEn" attach="left right vfit">
+        <Vertical margin="0" spacing="0" attach="left right vfit" options="unifysizes">
+          <using controller="NoteLength">
+            <Horizontal width="182" margin="0" spacing="0" attach="left right">
+              <Space width="4"/>
+              <Label title="Length" height="25" style="skin://hostapp/Shared/LabelNorm" attach="left right"/>
+              <Toggle name="followQuantize" width="25" height="25" tooltip="Follow Quantize" style="skin://hostapp/Shared/ButtonBoxNorm" icon="skin://hostapp/Shared/EditorQuantizeIcon" attach="right"/>
+            </Horizontal>
+            <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+            <Horizontal margin="0" spacing="0" width="182" attach="left right">
+              <SelectBox name="base" width="50" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left"/>
+              <SelectBox name="type" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left right"/>
+              <Toggle name="dotted" width="25" height="25" title="•" tooltip="Dotted" style="skin://hostapp/Shared/ButtonBoxNorm" attach="right"/>
+            </Horizontal>
+            <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+          </using>
+
+          <Variant name="drumMode" width="182" options="invert" attach="left right vfit">
+            <Vertical margin="0" spacing="0" attach="left right vfit">
+              <Label title="Scale" size="4,0,-1,25" style="skin://hostapp/Shared/LabelNorm"/>
+              <using controller="MusicalScale">
+                <Horizontal width="182" attach="left right" margin="0" spacing="0">
+                  <SelectBox name="rootNote" tooltip="Root" width="50" height="25" style="skin://hostapp/Shared/SelectBoxNorm"/>
+                  <using controller="Presets">
+                    <PopupBox name="PresetBrowser" height="25" options="nowheel" attach="left right">
+                      <ComboBox editname="presetName" options="fittext hidefocus" style="skin://hostapp/Shared/SelectBoxNorm" attach="all"/>
+                    </PopupBox>
+                  </using>
+                  <CheckBox name="snap" style="skin://hostapp/Shared/CheckBoxNorm" width="25" height="25" options="hidefocus immediate" attach="right"/>
+                </Horizontal>
+              </using>
+              <!-- @SOMF_SLOT:music_editor_inspector.scale.en -->
+            </Vertical>
+          </Variant>
+
+          <Space height="11" attach="left right"/>
+          <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+
+          <using controller="Inspector">
+            <View name="skin://hostapp/Engine/NoteEventInspector" height="25" attach="left right fitsize"/>
+          </using>
+
+          <if controller="object://studioapp/Application" property="isChordTrackEnabled" value="1">
+            <Variant name="drumMode" attach="left right vfit">
+              <Vertical margin="0" spacing="0" attach="left right vfit">
+                <TriggerView style="skin://hostapp/Engine/TriggerInputChordDisplayStyle" attach="left right">
+                  <using controller="://studioapp/DocumentManager/ActiveDocument/TrackList/InputChord/ChordSelector">
+                    <define title="Input Chord" param="chord" type="TextBox100Markup">
+                      <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                    </define>
+                  </using>
+                </TriggerView>
+                <TriggerView style="skin://hostapp/Engine/TriggerEditorChordDisplayStyle" attach="left right">
+                  <using controller="EditorChords">
+                    <Variant name="showCursorChord" attach="left right">
+                      <define title="Selected Chord" param="selectionChord" type="TextBox100TrimRMarkup">
+                        <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                      </define>
+                      <define title="Current Chord" param="cursorChord" type="TextBox100TrimRMarkup">
+                        <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                      </define>
+                    </Variant>
+                  </using>
+                </TriggerView>
+              </Vertical>
+              <Null/>
+            </Variant>
+          </if>
+
+          <!-- @SOMF_SLOT:music_editor_inspector.bottom.en -->
+        </Vertical>
+      </Form>
+    </En>
+    <Zh>
+      <Form name="SomfMusicEditorInspectorContentZh" attach="left right vfit">
+        <Vertical margin="0" spacing="0" attach="left right vfit" options="unifysizes">
+          <using controller="NoteLength">
+            <Horizontal width="182" margin="0" spacing="0" attach="left right">
+              <Space width="4"/>
+              <Label title="长度" height="25" style="skin://hostapp/Shared/LabelNorm" attach="left right"/>
+              <Toggle name="followQuantize" width="25" height="25" tooltip="跟随量化" style="skin://hostapp/Shared/ButtonBoxNorm" icon="skin://hostapp/Shared/EditorQuantizeIcon" attach="right"/>
+            </Horizontal>
+            <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+            <Horizontal margin="0" spacing="0" width="182" attach="left right">
+              <SelectBox name="base" width="50" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left"/>
+              <SelectBox name="type" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left right"/>
+              <Toggle name="dotted" width="25" height="25" title="•" tooltip="附点" style="skin://hostapp/Shared/ButtonBoxNorm" attach="right"/>
+            </Horizontal>
+            <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+          </using>
+
+          <Variant name="drumMode" width="182" options="invert" attach="left right vfit">
+            <Vertical margin="0" spacing="0" attach="left right vfit">
+              <Label title="音阶" size="4,0,-1,25" style="skin://hostapp/Shared/LabelNorm"/>
+              <using controller="MusicalScale">
+                <Horizontal width="182" attach="left right" margin="0" spacing="0">
+                  <SelectBox name="rootNote" tooltip="根音" width="50" height="25" style="skin://hostapp/Shared/SelectBoxNorm"/>
+                  <using controller="Presets">
+                    <PopupBox name="PresetBrowser" height="25" options="nowheel" attach="left right">
+                      <ComboBox editname="presetName" options="fittext hidefocus" style="skin://hostapp/Shared/SelectBoxNorm" attach="all"/>
+                    </PopupBox>
+                  </using>
+                  <CheckBox name="snap" tooltip="吸附到音阶" style="skin://hostapp/Shared/CheckBoxNorm" width="25" height="25" options="hidefocus immediate" attach="right"/>
+                </Horizontal>
+              </using>
+              <!-- @SOMF_SLOT:music_editor_inspector.scale.zh -->
+            </Vertical>
+          </Variant>
+
+          <Space height="11" attach="left right"/>
+          <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+
+          <using controller="Inspector">
+            <View name="skin://hostapp/Engine/NoteEventInspector" height="25" attach="left right fitsize"/>
+          </using>
+
+          <if controller="object://studioapp/Application" property="isChordTrackEnabled" value="1">
+            <Variant name="drumMode" attach="left right vfit">
+              <Vertical margin="0" spacing="0" attach="left right vfit">
+                <TriggerView style="skin://hostapp/Engine/TriggerInputChordDisplayStyle" attach="left right">
+                  <using controller="://studioapp/DocumentManager/ActiveDocument/TrackList/InputChord/ChordSelector">
+                    <define title="输入和弦" param="chord" type="TextBox100Markup">
+                      <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                    </define>
+                  </using>
+                </TriggerView>
+                <TriggerView style="skin://hostapp/Engine/TriggerEditorChordDisplayStyle" attach="left right">
+                  <using controller="EditorChords">
+                    <Variant name="showCursorChord" attach="left right">
+                      <define title="选定和弦" param="selectionChord" type="TextBox100TrimRMarkup">
+                        <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                      </define>
+                      <define title="当前和弦" param="cursorChord" type="TextBox100TrimRMarkup">
+                        <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                      </define>
+                    </Variant>
+                  </using>
+                </TriggerView>
+              </Vertical>
+              <Null/>
+            </Variant>
+          </if>
+
+          <!-- @SOMF_SLOT:music_editor_inspector.bottom.zh -->
+        </Vertical>
+      </Form>
+    </Zh>
+  </Shell>
+
+  <!-- 3. 选项 -> 常规 -> 外观（乐谱主题下方插槽） -->
+  <Shell id="color_scheme_score" target="CCL/ColorSchemeOption.Score" formName="SomfColorSchemeOptionScore" variantAttach="left right vfit">
+    <En>
+      <Form name="SomfColorSchemeOptionScoreEn">
+        <Vertical margin="0" spacing="6" attach="left right">
+          <DialogGroup options="secondary" attach="left right">
+            <Horizontal margin="8" spacing="0" attach="left right">
+              <Space width="2"/>
+              <Label title="Score" width="80"/>
+              <Space attach="left right"/>
+              <RadioButton name="colorInversion" title="Dark" value="1" sizelimits="100,-1,-1,-1"/>
+              <RadioButton name="colorInversion" title="Light" value="0" sizelimits="100,-1,-1,-1"/>
+              <Space width="100"/>
+              <Space attach="left right"/>
+              <Space width="2"/>
+            </Horizontal>
+          </DialogGroup>
+
+          <!-- @SOMF_SLOT:color_scheme_score.en -->
+        </Vertical>
+      </Form>
+    </En>
+    <Zh>
+      <Form name="SomfColorSchemeOptionScoreZh">
+        <Vertical margin="0" spacing="6" attach="left right">
+          <DialogGroup options="secondary" attach="left right">
+            <Horizontal margin="8" spacing="0" attach="left right">
+              <Space width="2"/>
+              <Label title="乐谱" width="80"/>
+              <Space attach="left right"/>
+              <RadioButton name="colorInversion" title="深色" value="1" sizelimits="100,-1,-1,-1"/>
+              <RadioButton name="colorInversion" title="浅色" value="0" sizelimits="100,-1,-1,-1"/>
+              <Space width="100"/>
+              <Space attach="left right"/>
+              <Space width="2"/>
+            </Horizontal>
+          </DialogGroup>
+
+          <!-- @SOMF_SLOT:color_scheme_score.zh -->
+        </Vertical>
+      </Form>
+    </Zh>
+  </Shell>
+
+  <!-- 4. 选项 -> 高级 -> 编辑（多 Mod 共享配置区插槽） -->
+  <Shell id="editing_options" target="EditingOptionsContent" formName="SomfEditingOptionsContent" formAttach="vfit left right" variantAttach="vfit left right">
+    <En>
+      <Form name="SomfEditingOptionsContentEn" attach="vfit left right">
+        <Vertical margin="0" options="unifysizes" attach="left right top">
+          <DialogGroup options="secondary" attach="left right top">
+            <Vertical>
+              <CheckBox name="Editing.crossCursorEnabled" title="Enable crosshair cursor for tools"/>
+              <CheckBox name="TimeEdit.Editing.locateInEmptySpace" title="Locate when clicked in empty space"/>
+              <CheckBox name="Engine.Editing.expandLayersAfterRecordingTakes" title="Expand layers after recording takes"/>
+              <CheckBox name="Engine.MediaTrack.followLayerName" title="Track / Channel names follow active layer"/>
+              <CheckBox name="Engine.Editing.trackColorFollowsFolder" title="Apply folder track color to content"/>
+              <CheckBox name="Engine.Editing.trackColorEnabled" title="Colorize track controls"/>
+              <CheckBox name="Engine.Song.autoColorTracks" title="Auto-colorize tracks and layers"/>
+              <CheckBox name="Engine.Editing.tracksShowChannelNumbers" title="Show channel numbers in tracks"/>
+              <CheckBox name="Engine.Editing.removeOverlaps" title="No overlap when editing events"/>
+            </Vertical>
+          </DialogGroup>
+
+          <DialogGroup title="Event Appearance" attach="left right top">
+            <Vertical>
+              <Space height="15"/>
+              <CheckBox name="Engine.EventTheme.showEventNames" title="Show event names"/>
+              <CheckBox name="Engine.MusicPartTheme.showInstrumentPartEnvelopes" title="Show envelopes on instrument parts"/>
+              <if controller="object://studioapp/Application" property="isChordTrackEnabled" value="1">
+                <CheckBox name="Engine.EventTheme.showChords" title="Show chords on events"/>
+              </if>
+              <CheckBox name="Engine.EventTheme.transparencyEnabled" title="Show grid on events"/>
+            </Vertical>
+          </DialogGroup>
+
+          <using controller="object://StudioOneModFramework">
+            <DialogGroup title="Studio One Mod Framework" attach="left right top">
+              <Vertical spacing="4">
+                <Space height="15"/>
+                <!-- @SOMF_SLOT:editing_options.en -->
+              </Vertical>
+            </DialogGroup>
+          </using>
+        </Vertical>
+      </Form>
+    </En>
+    <Zh>
+      <Form name="SomfEditingOptionsContentZh" attach="vfit left right">
+        <Vertical margin="0" options="unifysizes" attach="left right top">
+          <DialogGroup options="secondary" attach="left right top">
+            <Vertical>
+              <CheckBox name="Editing.crossCursorEnabled" title="为鼠标工具启用十字光标"/>
+              <CheckBox name="TimeEdit.Editing.locateInEmptySpace" title="点击空白区域时定位"/>
+              <CheckBox name="Engine.Editing.expandLayersAfterRecordingTakes" title="录音后展开分层"/>
+              <CheckBox name="Engine.MediaTrack.followLayerName" title="轨道 / 通道名称跟随激活的分层"/>
+              <CheckBox name="Engine.Editing.trackColorFollowsFolder" title="将文件夹轨道颜色应用到文件夹内轨道"/>
+              <CheckBox name="Engine.Editing.trackColorEnabled" title="为轨道控件着色"/>
+              <CheckBox name="Engine.Song.autoColorTracks" title="自动为轨道和分层着色"/>
+              <CheckBox name="Engine.Editing.tracksShowChannelNumbers" title="在轨道中显示通道编号"/>
+              <CheckBox name="Engine.Editing.removeOverlaps" title="事件之间不可重叠"/>
+            </Vertical>
+          </DialogGroup>
+
+          <DialogGroup title="事件外观" attach="left right top">
+            <Vertical>
+              <Space height="15"/>
+              <CheckBox name="Engine.EventTheme.showEventNames" title="显示事件名称"/>
+              <CheckBox name="Engine.MusicPartTheme.showInstrumentPartEnvelopes" title="显示乐器片段的自动化曲线"/>
+              <if controller="object://studioapp/Application" property="isChordTrackEnabled" value="1">
+                <CheckBox name="Engine.EventTheme.showChords" title="显示事件上的和弦"/>
+              </if>
+              <CheckBox name="Engine.EventTheme.transparencyEnabled" title="显示事件上的网格"/>
+            </Vertical>
+          </DialogGroup>
+
+          <using controller="object://StudioOneModFramework">
+            <DialogGroup title="Studio One Mod 框架" attach="left right top">
+              <Vertical spacing="4">
+                <Space height="15"/>
+                <!-- @SOMF_SLOT:editing_options.zh -->
+              </Vertical>
+            </DialogGroup>
+          </using>
+        </Vertical>
+      </Form>
+    </Zh>
+  </Shell>
+</SomfShellRegistry>

@@ -1,0 +1,26 @@
+{
+  "id": "auto-pin",
+  "name": "Plugin Auto-Pin",
+  "localizedNameZh": "插件自动图钉",
+  "version": "1.0.0",
+  "priority": 40,
+  "enabled": true,
+  "description": "Automatically pin newly opened Instrument or FX plugin windows using native cclgui PopupFrameItem::setPinned.",
+  "native": {
+    "sources": ["native/auto_pin_mod.cpp"]
+  },
+  "js": {
+    "scripts": ["js/auto_pin_mod.js"]
+  },
+  "skin": {
+    "slots": [
+      {
+        "slot": "editing_options",
+        "priority": 30,
+        "en": "skin/editing_options.en.xml",
+        "zh": "skin/editing_options.zh.xml"
+      }
+    ]
+  },
+  "commands": []
+}

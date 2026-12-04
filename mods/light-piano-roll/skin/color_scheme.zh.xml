@@ -1,0 +1,15 @@
+<using controller="object://StudioOneModFramework">
+  <DialogGroup options="secondary" attach="left right">
+    <Horizontal margin="8" spacing="0" attach="left right">
+      <Space width="2"/>
+      <Label title="钢琴卷帘" width="80"/>
+      <Space attach="left right"/>
+      <RadioButton name="pianoRollTheme" title="默认深色" value="0" sizelimits="76,-1,-1,-1"/>
+      <RadioButton name="pianoRollTheme" title="Cubase 浅灰" value="1" sizelimits="102,-1,-1,-1"/>
+      <RadioButton name="pianoRollTheme" title="护眼暖灰" value="2" sizelimits="84,-1,-1,-1"/>
+      <RadioButton name="pianoRollTheme" title="高对比浅色" value="3" sizelimits="94,-1,-1,-1"/>
+      <Space attach="left right"/>
+      <Space width="2"/>
+    </Horizontal>
+  </DialogGroup>
+</using>
