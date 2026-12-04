@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaInformation>
+  <Attribute id="Package:ID" value="fenderscaleassistant.scaleassistant"/>
+  <Attribute id="Package:Name" value="Fender Scale Assistant"/>
+  <Attribute id="Package:Description" value="Scale background and keyboard guide with chromatic mouse input for Studio Pro Note Editor"/>
+  <Attribute id="Package:Version" value="1.0.0.0"/>
+  <Attribute id="Package:Vendor" value="FenderScaleAssistant"/>
+</MetaInformation>

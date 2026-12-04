@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClassFactory>
+  <ScriptClass classID="{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A011}"
+    category="FrameworkService"
+    name="Fender Scale Assistant Service"
+    sourceFile="ScaleAssistant.js"
+    functionName="createScaleAssistantService"/>
+
+  <ScriptClass classID="{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A012}"
+    category="EditTask"
+    subCategory="MusicEdit"
+    name="Scale Assistant: Toggle Scale Guide"
+    sourceFile="ScaleAssistant.js"
+    functionName="createToggleScaleGuideTask">
+    <Attribute id="menuGroup" value="Scripts"/>
+    <Attribute id="commandCategory" value="Musical Functions"/>
+  </ScriptClass>
+
+  <ScriptClass classID="{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A013}"
+    category="EditTask"
+    subCategory="MusicEdit"
+    name="Scale Assistant: Toggle Root Mark"
+    sourceFile="ScaleAssistant.js"
+    functionName="createToggleRootMarkTask">
+    <Attribute id="menuGroup" value="Scripts"/>
+    <Attribute id="commandCategory" value="Musical Functions"/>
+  </ScriptClass>
+
+  <ScriptClass classID="{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A015}"
+    category="EditTask"
+    subCategory="MusicEdit"
+    name="Scale Assistant: Toggle Light Piano Roll"
+    sourceFile="ScaleAssistant.js"
+    functionName="createToggleLightRollTask">
+    <Attribute id="menuGroup" value="Scripts"/>
+    <Attribute id="commandCategory" value="Musical Functions"/>
+  </ScriptClass>
+
+  <ScriptClass classID="{8F2C6E41-3A9B-4D17-9E08-7B51C4D2A014}"
+    category="EditTask"
+    subCategory="MusicEdit"
+    name="Scale Assistant: Refresh View"
+    sourceFile="ScaleAssistant.js"
+    functionName="createRefreshScaleGuideTask">
+    <Attribute id="menuGroup" value="Scripts"/>
+    <Attribute id="commandCategory" value="Musical Functions"/>
+  </ScriptClass>
+</ClassFactory>

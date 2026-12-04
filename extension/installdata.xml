@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<InstallManifest>
+  <InstallFile>
+    <RequiredApp id="studioapp.*" minVersion="8.0.0.0" maxVersion="*"/>
+    <RequiredFramework id="ccl-abi" minVersion="28" maxVersion="28"/>
+  </InstallFile>
+</InstallManifest>

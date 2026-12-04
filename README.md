@@ -1,12 +1,58 @@
 # FenderScaleAssistant
 
-目标是在 Windows 版 Studio Pro 的原生 Note Editor 中按独立参考音阶标记琴键与背景，并保留全部半音的原生编辑行为。本机 **Studio Pro 8.2.0 Build 114903（x64）** 已完成只读探针、用户 Skin 实验及原生 Hook 验证。实机确认能在 Snap 关闭时单独改变 F3 的琴键和背景行。
+目标是在 Windows 版 Studio Pro 的原生 Note Editor 中实现类似 Cubase Scale Assistant 的音阶助理：指定调式后，可独立开关背景网格与琴键音阶提示跟随调式，同时保持 `Snap to Scale = Off`，完整支持鼠标绘制、拖拽输入调外音阶。
+
+本机 **Studio Pro 8.2.0 Build 114903（x64）** 已完成静态逆向、只读探针、用户 Skin 实验、原生单音高 Hook 验证，并基于验证结果实现了可长期加载的原生 CCL 扩展（`native/` + `extension/`）。
 
 - [可行性结论与下一步实验](research/feasibility.md)
 - [本机安装、包格式、资源位置与哈希](research/host-analysis.md)
 - [参考项目、固定提交与源码位置](research/references.md)
 - [Windows 实测、状态差分与原生键图对照](research/runtime-analysis.md)
 - [原生琴键与背景行 Hook 验证](research/hook-validation.md)
+
+## 原生音阶助理实现
+
+### 工作原理
+
+静态反汇编确认，Studio Pro 8.2.0 Build 114903 的背景行绘制（`0x10D2650`）与琴键绘制（`0x111EB10`）均从 `PitchScaleModel + 0xF8` 读取音阶对象（`+0x38` 主音、`+0x3C` 12 位音阶掩码、`+0x40` `snap` 标志、`+0x41` `In Scale` 折叠标志）：
+
+- **默认关闭、按需开关**：`Follow Scale` 与 `Light Roll` 均默认关闭（保留 Studio Pro 原生排布与深色主题，不打扰习惯原生半音排布的用户）。在 Note Editor 左侧检查器 `Scale` 下方及顶部 **Scale 面板** 提供带点亮状态的原生 `<Toggle>` 开关，并同步支持菜单与自定义快捷键。
+- **背景网格跟随调式**：`native/src/scale_hooks.cpp` 通过内联 Hook 拦截 `0x10D2650`。当 `Follow Scale` 开启且宿主处于 `All` + `Snap Off` 时，仅在本次同步绘制期间将 `PitchScaleModel + 0xF8` 指向栈上的影子拷贝（`snap = 1`），绘制结束即刻恢复原指针。宿主原生网格渲染会自动将调内音行高亮、调外音行压暗，并将八度分隔线移至主音。
+- **琴键音阶与主音提示**：同步拦截 `0x111EB10`，在绘制期间同样提供 `snap = 1` 的栈上影子音阶对象，让左侧钢琴琴键绘制原生蓝色调内音阶标记条，并可独立开关主音左侧高亮条（`KeyboardRenderer + 0xF7`）。
+- **旧版 Cubase 风格浅色钢琴卷帘**：同步拦截 `MusicTimeLine::drawBackground`（`0x10BC280`）与 `TimeLineView::drawVerticalGrid`（`0x10E12A0`，按 `MusicTimeLine` vtable `0x1814B68` 严格过滤，不影响编曲视图与力度轨）。开启 `Light` / `Light Roll` 后，在同步绘制期间将 52 字节调色板替换为高对比度浅灰/白行底色、清晰水平音高/八度分隔线与半透明黑垂直拍/小节线；关闭即刻恢复原生深色主题。
+- **无吸附鼠标输入调外音阶**：宿主原始 `MusicalScale` 对象全程不被改写，`Snap to Scale` 始终保持关闭，鼠标画笔点画、拖拽、微调、撤销、录音与播放均保持原生半音自由输入；主动勾选原生 `Snap to Scale` 时仍按原生逻辑吸附。
+- **版本门控与安全卸载**：加载时校验宿主 `StringFileInfo\FileVersion == 8.2.0.114903` 及 6 处精确字节签名，不匹配则自动保持禁用；退出时恢复全部原始字节并停止监听线程。
+
+### 目录结构
+
+- `native/src/`：原生 x64 CCL 模块（`CCLModuleMain` / `CCLGetClassFactory`），实现内联 Hook、`FenderScaleAssistant.state` 文件变更监听、实时重绘与日志输出。
+- `extension/`：Studio Pro 扩展清单、JS 服务与命令（`ScaleAssistant.js`）及 `MusicScalePanelContent` 原生面板 Skin Overlay（`skin/skin.xml`）。
+- `build.py`：自动定位本机 Visual Studio x64 MSVC 工具链编译 `FenderScaleAssistant.dll` 并打包 `fenderscaleassistant.package` 到 `dist/fenderscaleassistant.scaleassistant/`。
+- `scripts/install.ps1`、`scripts/uninstall.ps1`：安全安装至 `%APPDATA%\Fender\Studio Pro 8\Extensions\` 与完整卸载回滚。
+
+### 构建、安装与使用
+
+1. 在工作区根目录执行构建：
+
+```powershell
+python .\build.py
+```
+
+2. 保存工程并退出 Studio Pro 8，运行安装脚本：
+
+```powershell
+.\scripts\install.ps1
+```
+
+3. 启动 Studio Pro 8，打开任意 MIDI Part 的 Piano View：
+   - 在左侧检查器或顶部 **Scale 面板** 选择主音与调式（例如 `D Major`），保持 **Snap to Scale 关闭**。
+   - 默认状态下 `Guide`（跟随调式）与 `Light`（浅色卷帘）均为关闭，保持原生排布与深色主题；可通过以下任一方式随时开关（状态实时同步）：
+     - Note Editor 左侧检查器 `Scale` 下方新增的 **Guide** / **Root** / **Light** 状态开关；
+     - 顶部 **Scale 面板** 新增的 **Scale Assistant → Follow Scale** / **Root Mark** / **Light Roll** 状态开关；
+     - Note Editor **操作 → Scripts** 菜单或 **键盘快捷键**（`Musical Functions` 分类）中的 `Scale Assistant: Toggle Scale Guide` / `Toggle Root Mark` / `Toggle Light Piano Roll` / `Refresh View`。
+   - 在关闭 `Snap to Scale` 的情况下，直接用鼠标画笔或拖拽即可自由输入调外音。
+4. 诊断日志位于 `%APPDATA%\Fender\Studio Pro 8\FenderScaleAssistant.log`，状态文件位于 `FenderScaleAssistant.state`。
+5. 卸载回滚：退出 Studio Pro 8 后运行 `.\scripts\uninstall.ps1`（加 `-PurgeState` 可同时清理状态与日志）。
 
 ## 脚本探针归档
 

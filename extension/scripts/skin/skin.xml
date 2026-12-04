@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skin>
+  <Overlays>
+    <Overlay target="skin://hostapp/Engine/MusicScalePanelContent" source="FsaMusicScalePanelContent"/>
+    <Overlay target="skin://studioapp/Engine/MusicScalePanelContent" source="FsaMusicScalePanelContent"/>
+    <Overlay target="skin://hostapp/Engine/MusicEditorInspectorContent" source="FsaMusicEditorInspectorContent"/>
+    <Overlay target="skin://studioapp/Engine/MusicEditorInspectorContent" source="FsaMusicEditorInspectorContent"/>
+  </Overlays>
+  <Forms>
+    <!-- 保留 Studio Pro 8.2.0 Build 114903 原生 MusicScalePanelContent 全部控件，并新增带状态指示的开关 -->
+    <Form name="FsaMusicScalePanelContent" style="skin://hostapp/Shared/PanelBackground">
+      <Horizontal margin="0" spacing="0" attach="left right">
+        <Space attach="left right"/>
+
+        <Horizontal size="0,10" margin="0" spacing="20">
+          <using controller="MusicalScale">
+            <Flexbox>
+              <Horizontal margin="0" spacing="1" options="unifysizes">
+                <Vertical margin="0" spacing="1" options="unifysizes">
+                  <Horizontal margin="0" spacing="1" height="24" options="unifysizes">
+                    <SelectBox name="rootNote" tooltip="Root" width="50" attach="top bottom" style="skin://hostapp/Shared/PanelSelectBox"/>
+                    <using controller="Presets">
+                      <ComboBox name="../scale" editname="presetName" width="140" options="fittext hidefocus doubleclick" style="skin://hostapp/Shared/PanelSelectBox" attach="all"/>
+                      <SelectBox name="presetMenu" width="24" style="skin://hostapp/Engine/PresetCommandSelectBox" options="hidetext hidefocus" tooltip="Load / Store" attach="top bottom"/>
+                    </using>
+                  </Horizontal>
+                  <Toggle name="snap" title="Snap to Scale" height="24" style="skin://hostapp/Shared/PanelButton" attach="left right"/>
+                </Vertical>
+                <View name="Claviature" width="150" attach="top bottom" style="skin://hostapp/Engine/Claviature"/>
+                <Button name="reset" title="Reset" attach="top bottom" style="skin://hostapp/Engine/ScaleResetButton"/>
+              </Horizontal>
+
+              <View name="FsaRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
+            </Flexbox>
+          </using>
+
+          <using controller="object://FenderScaleAssistant">
+            <Flexbox>
+              <Vertical margin="0" spacing="1" options="unifysizes">
+                <Label title="Scale Assistant" attach="left right" height="24" style="skin://hostapp/Engine/PanelGroupLabel" options="colorize"/>
+                <Horizontal margin="0" spacing="1" attach="left right" options="unifysizes">
+                  <Toggle name="followScale" height="24" title="Follow Scale"
+                    tooltip="Toggle keyboard &amp; background guide following scale (off by default; chromatic mouse input stays enabled)"
+                    sizelimits="96,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                  <Toggle name="rootMark" height="24" title="Root Mark"
+                    tooltip="Toggle root key left-edge marker when Follow Scale is enabled"
+                    sizelimits="80,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                  <Toggle name="lightRoll" height="24" title="Light Roll"
+                    tooltip="Toggle classic Cubase light piano roll grid"
+                    sizelimits="80,-1,-1,-1" style="skin://hostapp/Shared/PanelButton" attach="top bottom"/>
+                </Horizontal>
+              </Vertical>
+
+              <View name="FsaRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
+            </Flexbox>
+          </using>
+
+          <Flexbox>
+            <Vertical margin="0" spacing="1" options="unifysizes">
+              <Label title="Pitch Visibility" attach="left right" height="24" style="skin://hostapp/Engine/PanelGroupLabel" options="colorize"/>
+              <Horizontal margin="0" spacing="1" attach="left right" options="unifysizes">
+                <ToolButton name="MusicPitchScaleManager/pitchVisibility" height="24" value="0" title="All" sizelimits="80,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="1" title="In Scale" sizelimits="80,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+                <ToolButton name="MusicPitchScaleManager/pitchVisibility" value="2" title="Used" sizelimits="80,-1,-1,-1" style="skin://hostapp/Shared/PanelButtonMargin" attach="top bottom"/>
+              </Horizontal>
+            </Vertical>
+
+            <View name="FsaRoundedCornersMask" flex.inset="0" flex.positiontype="absolute"/>
+          </Flexbox>
+        </Horizontal>
+
+        <Space attach="left right"/>
+        <Toggle name=":://WindowManager/ScalePanel" size="0,6,28,15" tooltip="Close" style="skin://hostapp/UUX/WindowCloseButton" attach="top right"/>
+      </Horizontal>
+    </Form>
+
+    <!-- 保留 Note Editor 左侧检查器全部原生控件，并在 Scale 下方提供类似 Cubase 的独立开关 -->
+    <Form name="FsaMusicEditorInspectorContent" attach="left right vfit">
+      <Vertical margin="0" spacing="0" attach="left right vfit" options="unifysizes">
+        <using controller="NoteLength">
+          <Horizontal width="182" margin="0" spacing="0" attach="left right">
+            <Space width="4"/>
+            <Label title="Length" height="25" style="skin://hostapp/Shared/LabelNorm" attach="left right"/>
+            <Toggle name="followQuantize" width="25" height="25" tooltip="Follow Quantize" style="skin://hostapp/Shared/ButtonBoxNorm" icon="skin://hostapp/Shared/EditorQuantizeIcon" attach="right"/>
+          </Horizontal>
+          <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+          <Horizontal margin="0" spacing="0" width="182" attach="left right">
+            <SelectBox name="base" width="50" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left"/>
+            <SelectBox name="type" height="25" style="skin://hostapp/Shared/SelectBoxNorm" attach="left right"/>
+            <Toggle name="dotted" width="25" height="25" title="•" tooltip="Dotted" style="skin://hostapp/Shared/ButtonBoxNorm" attach="right"/>
+          </Horizontal>
+          <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+        </using>
+
+        <Variant name="drumMode" width="182" options="invert" attach="left right vfit">
+          <Vertical margin="0" spacing="0" attach="left right vfit">
+            <Label title="Scale" size="4,0,-1,25" style="skin://hostapp/Shared/LabelNorm"/>
+            <using controller="MusicalScale">
+              <Horizontal width="182" attach="left right" margin="0" spacing="0">
+                <SelectBox name="rootNote" tooltip="Root" width="50" height="25" style="skin://hostapp/Shared/SelectBoxNorm"/>
+                <using controller="Presets">
+                  <PopupBox name="PresetBrowser" height="25" options="nowheel" attach="left right">
+                    <ComboBox editname="presetName" options="fittext hidefocus" style="skin://hostapp/Shared/SelectBoxNorm" attach="all"/>
+                  </PopupBox>
+                </using>
+                <CheckBox name="snap" style="skin://hostapp/Shared/CheckBoxNorm" width="25" height="25" options="hidefocus immediate" attach="right"/>
+              </Horizontal>
+            </using>
+            <Space height="2" attach="left right"/>
+            <using controller="object://FenderScaleAssistant">
+              <Horizontal width="182" attach="left right" margin="0" spacing="1" options="unifysizes">
+                <Toggle name="followScale" title="Guide" height="24"
+                  tooltip="Scale Assistant: follow scale on grid &amp; keyboard (off by default; chromatic input stays free)"
+                  style="skin://hostapp/Shared/ButtonBoxNorm" attach="left right"/>
+                <Toggle name="rootMark" title="Root" height="24"
+                  tooltip="Scale Assistant: show root key left-edge marker"
+                  style="skin://hostapp/Shared/ButtonBoxNorm" attach="left right"/>
+                <Toggle name="lightRoll" title="Light" height="24"
+                  tooltip="Scale Assistant: classic Cubase light piano roll grid"
+                  style="skin://hostapp/Shared/ButtonBoxNorm" attach="left right"/>
+              </Horizontal>
+            </using>
+          </Vertical>
+        </Variant>
+
+        <Space height="11" attach="left right"/>
+
+        <ImageView image="skin://hostapp/Shared/SectionEditorDividerH" height="2" attach="left right"/>
+
+        <using controller="Inspector">
+          <View name="skin://hostapp/Engine/NoteEventInspector" height="25" attach="left right fitsize"/>
+        </using>
+
+        <if controller="object://studioapp/Application" property="isChordTrackEnabled" value="1">
+          <Variant name="drumMode" attach="left right vfit">
+            <Vertical margin="0" spacing="0" attach="left right vfit">
+              <TriggerView style="skin://hostapp/Engine/TriggerInputChordDisplayStyle" attach="left right">
+                <using controller="://studioapp/DocumentManager/ActiveDocument/TrackList/InputChord/ChordSelector">
+                  <define title="Input Chord" param="chord" type="TextBox100Markup">
+                    <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                  </define>
+                </using>
+              </TriggerView>
+              <TriggerView style="skin://hostapp/Engine/TriggerEditorChordDisplayStyle" attach="left right">
+                <using controller="EditorChords">
+                  <Variant name="showCursorChord" attach="left right">
+                    <define title="Selected Chord" param="selectionChord" type="TextBox100TrimRMarkup">
+                      <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                    </define>
+                    <define title="Current Chord" param="cursorChord" type="TextBox100TrimRMarkup">
+                      <View name="skin://hostapp/Shared/MutableEditorProperty" width="182" attach="left right"/>
+                    </define>
+                  </Variant>
+                </using>
+              </TriggerView>
+            </Vertical>
+            <Null/>
+          </Variant>
+        </if>
+      </Vertical>
+    </Form>
+
+    <Form name="FsaRoundedCornersMask">
+      <Flexbox flex.direction="row" flex.justify="spacebetween" attach="all">
+        <ImageView style="skin://hostapp/Shared/PanelButtonMaskL" width="10" attach="top bottom"/>
+        <ImageView style="skin://hostapp/Shared/PanelButtonMaskR" width="10" attach="top bottom"/>
+      </Flexbox>
+    </Form>
+  </Forms>
+</Skin>
