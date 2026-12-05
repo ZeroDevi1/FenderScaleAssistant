@@ -1,0 +1,15 @@
+<Vertical margin="0" spacing="4" attach="left right">
+  <Horizontal margin="0" spacing="10" attach="left right">
+    <Label title="Harmony Pro Defaults:" width="160"/>
+    <SelectBox name="harmonyVoicingStyle" width="155" tooltip="Default R&amp;B / Jazz Voicing style"/>
+    <SelectBox name="harmonyTensionMode" width="145" tooltip="Default Tension recommendation mode"/>
+    <SelectBox name="harmonySlashMode" width="125" tooltip="Default Slash Chord bass mode"/>
+    <Space attach="left right"/>
+  </Horizontal>
+  <Horizontal margin="0" spacing="10" attach="left right">
+    <Label title="Harmony Chord Window:" width="160"/>
+    <SelectBox name="harmonyClusterTol" width="155" tooltip="Time tolerance to group slightly strummed notes into one chord"/>
+    <CheckBox name="harmonyLockBass" title="Lock Bass in Auto Voice Leading" tooltip="Keep lowest bass voice fixed during Auto Voice Leading"/>
+    <Space attach="left right"/>
+  </Horizontal>
+</Vertical>

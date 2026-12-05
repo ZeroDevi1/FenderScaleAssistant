@@ -29,7 +29,9 @@
       "localizedNameZh": "走带增强：切换变速锚定小节",
       "functionName": "createToggleTempoBarLockTask",
       "commandKey": "transport-plus:toggle-tempo-lock",
-      "menuGroup": "Scripts",
+      "menuGroup": "MusicGlobal",
+      "menuPriority": 81,
+      "icon": "SomfIconTransportLock",
       "commandCategory": "Musical Functions"
     }
   ]

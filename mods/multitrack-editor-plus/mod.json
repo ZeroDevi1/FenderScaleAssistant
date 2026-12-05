@@ -1,0 +1,121 @@
+{
+  "id": "multitrack-editor-plus",
+  "name": "Multi-track Editor Plus",
+  "localizedNameZh": "多轨编辑增强",
+  "version": "1.0.0",
+  "priority": 60,
+  "enabled": true,
+  "description": "Cubase-style Multi-track Piano Roll enhancements: one-click / hotkey Edit Active Track Only vs Multi-track toggle, isolate selected note's track, background note opacity & ghost tint, and cross-track voice selection.",
+  "native": {
+    "sources": ["native/multitrack_editor_mod.cpp"]
+  },
+  "js": {
+    "scripts": ["js/multitrack_editor_mod.js"]
+  },
+  "skin": {
+    "slots": [
+      {
+        "slot": "music_tracklist_header",
+        "priority": 60,
+        "en": "skin/tracklist_header.en.xml",
+        "zh": "skin/tracklist_header.zh.xml"
+      },
+      {
+        "slot": "editing_options",
+        "priority": 60,
+        "en": "skin/editing_options.en.xml",
+        "zh": "skin/editing_options.zh.xml"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "classID": "{D4B82E30-6F1A-4C92-8B47-3A19F5E02106}",
+      "name": "Multi-track Plus: Toggle Edit Active Track Only",
+      "localizedNameZh": "多轨增强：切换仅编辑当前轨 / 允许编辑多轨",
+      "functionName": "createMtToggleEditActiveOnlyTask",
+      "commandKey": "multitrack-plus:toggle-edit-active-only",
+      "menuGroup": "MusicGlobal",
+      "menuPriority": 7,
+      "icon": "SomfIconMultiTrackEditMode",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{D4B82E30-6F1A-4C92-8B47-3A19F5E02107}",
+      "name": "Multi-track Plus: Isolate Selected Note Track",
+      "localizedNameZh": "多轨增强：独编选中音符所在轨",
+      "functionName": "createMtIsolateSelectedTrackTask",
+      "commandKey": "multitrack-plus:isolate-selected-track",
+      "menuGroup": "MusicGlobal",
+      "menuPriority": 8,
+      "icon": "SomfIconMultiTrackIsolate",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{D4B82E30-6F1A-4C92-8B47-3A19F5E02108}",
+      "name": "Multi-track Plus: Switch to Next Visible Track",
+      "localizedNameZh": "多轨增强：切换到下一可见轨",
+      "functionName": "createMtNextVisibleTrackTask",
+      "commandKey": "multitrack-plus:next-visible-track",
+      "menuGroup": "MusicGlobal",
+      "menuPriority": 9,
+      "icon": "SomfIconMultiTrackNext",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{D4B82E30-6F1A-4C92-8B47-3A19F5E02101}",
+      "name": "Multi-track Plus: Cycle Background Note Opacity",
+      "localizedNameZh": "多轨增强：切换背景音符透明度",
+      "functionName": "createMtCycleOpacityTask",
+      "commandKey": "multitrack-plus:cycle-opacity",
+      "menuGroup": "MusicGlobal",
+      "menuPriority": 10,
+      "icon": "SomfIconMultiTrackOpacity",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{D4B82E30-6F1A-4C92-8B47-3A19F5E02102}",
+      "name": "Multi-track Plus: Toggle Background Ghost Gray",
+      "localizedNameZh": "多轨增强：切换背景鬼影色彩",
+      "functionName": "createMtToggleGhostTask",
+      "commandKey": "multitrack-plus:toggle-ghost",
+      "menuGroup": "MusicGlobal",
+      "menuPriority": 11,
+      "icon": "SomfIconMultiTrackGhost",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{D4B82E30-6F1A-4C92-8B47-3A19F5E02103}",
+      "name": "Multi-track Plus: Select Top Voice Across Tracks",
+      "localizedNameZh": "多轨增强：跨轨选中最高声部",
+      "functionName": "createMtSelectTopVoiceTask",
+      "commandKey": "multitrack-plus:select-top-voice",
+      "menuGroup": "MusicGlobal",
+      "menuPriority": 12,
+      "icon": "SomfIconMultiTrackSelectTop",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{D4B82E30-6F1A-4C92-8B47-3A19F5E02104}",
+      "name": "Multi-track Plus: Select Bass Voice Across Tracks",
+      "localizedNameZh": "多轨增强：跨轨选中最低声部",
+      "functionName": "createMtSelectBassVoiceTask",
+      "commandKey": "multitrack-plus:select-bass-voice",
+      "menuGroup": "MusicGlobal",
+      "menuPriority": 13,
+      "icon": "SomfIconMultiTrackSelectBot",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{D4B82E30-6F1A-4C92-8B47-3A19F5E02105}",
+      "name": "Multi-track Plus: Select Active Track Notes Only",
+      "localizedNameZh": "多轨增强：仅选中当前活动轨音符",
+      "functionName": "createMtSelectActiveOnlyTask",
+      "commandKey": "multitrack-plus:select-active-only",
+      "menuGroup": "MusicGlobal",
+      "menuPriority": 14,
+      "icon": "SomfIconMultiTrackFilter",
+      "commandCategory": "Musical Functions"
+    }
+  ]
+}

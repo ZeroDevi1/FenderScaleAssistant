@@ -5,6 +5,215 @@
   多个 Mod 向同一宿主面板贡献控件时，按 priority 顺序自动合入，避免 CCL 单源 Overlay 互相覆盖。
 -->
 <SomfShellRegistry>
+  <!-- 公共 20x20 矢量菜单图标（严格使用 CCL 整数坐标与 @Main 配色，深浅主题自适应） -->
+  <CommonShapes>
+    <Shape name="SomfIconFrameworkMaster" size="0,0,20,20">
+      <Ellipse size="4,4,12,12" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Line start="10,2" end="10,9" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+    </Shape>
+    <Shape name="SomfIconLightTheme" size="0,0,20,20">
+      <Ellipse size="5,5,10,10" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Rectangle size="10,5,5,10" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Line start="10,1" end="10,3" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Line start="10,17" end="10,19" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Line start="1,10" end="3,10" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Line start="17,10" end="19,10" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+    </Shape>
+    <Shape name="SomfIconTransportLock" size="0,0,20,20">
+      <Line start="10,2" end="10,18" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Triangle point1="6,3" point2="14,3" point3="10,8" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="5,13,10,4" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+    </Shape>
+
+    <!-- 音阶助理图标 -->
+    <Shape name="SomfIconScaleGuide" size="0,0,20,20">
+      <Rectangle size="2,3,16,14" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Rectangle size="2,5,8,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,9,12,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,13,9,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+    <Shape name="SomfIconRootMark" size="0,0,20,20">
+      <Rectangle size="3,3,3,14" style="fill" Brush.color="@Main.ActiveColor"/>
+      <Rectangle size="8,4,9,3" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Rectangle size="8,9,9,3" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="8,14,9,3" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+    </Shape>
+    <Shape name="SomfIconOutOfScale" size="0,0,20,20">
+      <Triangle point1="10,3" point2="18,17" point3="2,17" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Line start="10,8" end="10,12" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Rectangle size="9,14,2,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+    <Shape name="SomfIconKeyDegrees" size="0,0,20,20">
+      <Rectangle size="2,3,16,14" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Line start="7,3" end="7,17" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Line start="13,3" end="13,17" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Rectangle size="5,3,3,7" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="11,3,3,7" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+    <Shape name="SomfIconScaleSource" size="0,0,20,20">
+      <Ellipse size="4,4,12,12" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Triangle point1="14,3" point2="18,7" point3="13,8" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Ellipse size="8,8,4,4" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+    <Shape name="SomfIconRefresh" size="0,0,20,20">
+      <Ellipse size="4,4,12,12" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Triangle point1="13,2" point2="18,6" point3="13,8" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Triangle point1="7,18" point2="2,14" point3="7,12" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+
+    <!-- 和声编配 Pro 图标 -->
+    <Shape name="SomfIconInvertUp" size="0,0,20,20">
+      <Rectangle size="2,13,8,3" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Rectangle size="2,9,8,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,5,8,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Line start="14,16" end="14,6" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Triangle point1="14,2" point2="18,7" point3="10,7" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+    <Shape name="SomfIconInvertDown" size="0,0,20,20">
+      <Rectangle size="2,4,8,3" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Rectangle size="2,9,8,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,13,8,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Line start="14,4" end="14,14" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Triangle point1="14,18" point2="18,13" point3="10,13" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+    <Shape name="SomfIconRootPos" size="0,0,20,20">
+      <Rectangle size="3,4,14,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="3,9,14,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="3,13,14,3" style="fill" Brush.color="@Main.ActiveColor"/>
+    </Shape>
+    <Shape name="SomfIconDrop2" size="0,0,20,20">
+      <Rectangle size="2,3,10,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,7,6,2" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Rectangle size="2,11,10,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,15,10,3" style="fill" Brush.color="@Main.ActiveColor"/>
+      <Line start="15,7" end="15,14" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Triangle point1="15,18" point2="18,14" point3="12,14" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+    <Shape name="SomfIconDrop3" size="0,0,20,20">
+      <Rectangle size="2,3,10,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,7,10,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,11,6,2" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Rectangle size="2,15,10,3" style="fill" Brush.color="@Main.ActiveColor"/>
+      <Line start="15,10" end="15,15" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Triangle point1="15,18" point2="18,14" point3="12,14" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+    <Shape name="SomfIconDrop24" size="0,0,20,20">
+      <Rectangle size="2,3,16,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,8,16,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,12,16,2" style="fill" Brush.color="@Main.ActiveColor"/>
+      <Rectangle size="2,16,16,2" style="fill" Brush.color="@Main.ActiveColor"/>
+    </Shape>
+    <Shape name="SomfIconCloseVoice" size="0,0,20,20">
+      <Rectangle size="3,7,14,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="3,10,14,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="3,13,14,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Triangle point1="10,6" point2="13,2" point3="7,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Triangle point1="10,16" point2="13,19" point3="7,19" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+    <Shape name="SomfIconOpenVoice" size="0,0,20,20">
+      <Rectangle size="3,3,14,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="3,9,14,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="3,15,14,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Line start="10,6" end="10,14" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+    </Shape>
+    <Shape name="SomfIconVoiceLead" size="0,0,20,20">
+      <Rectangle size="2,4,5,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,9,5,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,14,5,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="13,5,5,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="13,9,5,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="13,13,5,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Line start="7,5" end="13,6" Pen.color="@Main.ActiveColor" Pen.width="1"/>
+      <Line start="7,10" end="13,10" Pen.color="@Main.ActiveColor" Pen.width="1"/>
+      <Line start="7,15" end="13,14" Pen.color="@Main.ActiveColor" Pen.width="1"/>
+    </Shape>
+    <Shape name="SomfIconRbJazz" size="0,0,20,20">
+      <Rectangle size="2,14,8,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,10,8,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,6,8,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Triangle point1="15,2" point2="18,6" point3="12,6" style="fill" Brush.color="@Main.ActiveColor"/>
+      <Triangle point1="15,10" point2="18,6" point3="12,6" style="fill" Brush.color="@Main.ActiveColor"/>
+    </Shape>
+    <Shape name="SomfIconTension" size="0,0,20,20">
+      <Rectangle size="2,14,10,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,10,10,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Line start="14,3" end="14,10" Pen.color="@Main.ActiveColor" Pen.width="2"/>
+      <Line start="10,6" end="18,6" Pen.color="@Main.ActiveColor" Pen.width="2"/>
+    </Shape>
+    <Shape name="SomfIconSlashBass" size="0,0,20,20">
+      <Rectangle size="2,4,8,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,8,8,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Line start="13,4" end="7,16" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Rectangle size="10,14,8,3" style="fill" Brush.color="@Main.ActiveColor"/>
+    </Shape>
+    <Shape name="SomfIconDoubleBass" size="0,0,20,20">
+      <Rectangle size="3,4,14,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="3,9,14,2" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="3,14,14,3" style="fill" Brush.color="@Main.ActiveColor"/>
+      <Line start="10,11" end="10,14" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+    </Shape>
+    <Shape name="SomfIconChordSync" size="0,0,20,20">
+      <Rectangle size="2,4,7,12" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Line start="9,10" end="14,10" Pen.color="@Main.ActiveColor" Pen.width="2"/>
+      <Triangle point1="18,10" point2="14,7" point3="14,13" style="fill" Brush.color="@Main.ActiveColor"/>
+    </Shape>
+
+    <!-- 多轨编辑增强图标 -->
+    <Shape name="SomfIconMultiTrackOpacity" size="0,0,20,20">
+      <Rectangle size="2,4,10,5" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+      <Rectangle size="8,11,10,5" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="5,8,9,4" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+    </Shape>
+    <Shape name="SomfIconMultiTrackGhost" size="0,0,20,20">
+      <Rectangle size="2,5,16,3" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+      <Rectangle size="2,12,16,4" style="fill" Brush.color="@Main.ActiveColor"/>
+    </Shape>
+    <Shape name="SomfIconMultiTrackSelectTop" size="0,0,20,20">
+      <Rectangle size="2,4,16,3" style="fill" Brush.color="@Main.ActiveColor"/>
+      <Rectangle size="2,9,16,2" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+      <Rectangle size="2,14,16,2" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+    </Shape>
+    <Shape name="SomfIconMultiTrackSelectBot" size="0,0,20,20">
+      <Rectangle size="2,4,16,2" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+      <Rectangle size="2,9,16,2" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+      <Rectangle size="2,14,16,3" style="fill" Brush.color="@Main.ActiveColor"/>
+    </Shape>
+    <Shape name="SomfIconMultiTrackFilter" size="0,0,20,20">
+      <Triangle point1="2,4" point2="18,4" point3="10,13" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Line start="10,12" end="10,18" Pen.color="@Main.ActiveColor" Pen.width="2"/>
+    </Shape>
+    <Shape name="SomfIconMultiTrackEditMode" size="0,0,20,20">
+      <Rectangle size="2,3,16,3" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+      <Rectangle size="2,8,16,4" style="fill" Brush.color="@Main.ActiveColor"/>
+      <Rectangle size="2,14,16,3" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+    </Shape>
+    <Shape name="SomfIconMultiTrackIsolate" size="0,0,20,20">
+      <Ellipse size="4,4,12,12" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Ellipse size="8,8,4,4" style="fill" Brush.color="@Main.ActiveColor"/>
+    </Shape>
+    <Shape name="SomfIconMultiTrackNext" size="0,0,20,20">
+      <Rectangle size="2,4,9,3" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+      <Rectangle size="2,12,9,4" style="fill" Brush.color="@Main.ActiveColor"/>
+      <Line start="15,4" end="15,13" Pen.color="@Main.LabelColorPrimary" Pen.width="2"/>
+      <Triangle point1="15,17" point2="19,12" point3="11,12" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+    <!-- 轨表顶栏 16x16 极简纯色图标（对齐原生 TrackListIconWhite / LockButtonIcon 线条粗细） -->
+    <Shape name="SomfTlEditModeShape" size="0,0,16,16">
+      <Rectangle size="2,2,12,3" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+      <Rectangle size="2,7,12,3" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+      <Rectangle size="2,12,12,3" style="stroke" Pen.color="@Main.LabelColorSecondary" Pen.width="1"/>
+    </Shape>
+    <Shape name="SomfTlIsolateShape" size="0,0,16,16">
+      <Ellipse size="3,3,10,10" style="stroke" Pen.color="@Main.LabelColorPrimary" Pen.width="1"/>
+      <Ellipse size="6,6,4,4" style="fill" Brush.color="@Main.LabelColorPrimary"/>
+    </Shape>
+  </CommonShapes>
+
+  <CommonResources>
+    <ShapeImage name="SomfTlEditModeIcon" url="SomfTlEditModeShape"/>
+    <ShapeImage name="SomfTlIsolateIcon" url="SomfTlIsolateShape"/>
+  </CommonResources>
+
   <CommonForms>
     <Form name="SomfRoundedCornersMask">
       <ImageView image="skin://hostapp/Shared/SectionOverlayRoundedCorners" attach="all"/>
@@ -389,6 +598,43 @@
             </DialogGroup>
           </using>
         </Vertical>
+      </Form>
+    </Zh>
+  </Shell>
+  <!-- 5. 音符编辑器左侧多轨轨表顶栏（紧挨原生轨表/锁定图标，32x30 纯图标位） -->
+  <Shell id="music_tracklist_header" target="Engine/MusicTrackListInspectorPanel" formName="SomfMusicTrackListInspectorPanel" formAttach="top bottom" variantAttach="all">
+    <En>
+      <Form name="SomfMusicTrackListInspectorPanelEn" sizelimits="158,0,158,-1" attach="top bottom" options="colorize" style="skin://hostapp/StandardBackgroundColorOuterLeft">
+        <using controller="TrackListInspector">
+          <Vertical margin="0" spacing="0" attach="all">
+            <ImageView size="0,0,157,31" style="skin://hostapp/Shared/InspectorSectionHeadline" attach="left right">
+              <Toggle size="0,0,32,30" name="trackListVisible" style="skin://hostapp/Shared/TopButtonSingle" icon="skin://hostapp/Shared/TrackListIconWhite" tooltip="Track List"/>
+              <Toggle size="32,0,32,30" name="trackListLocked" style="skin://hostapp/Shared/TopButtonSingle" icon="skin://hostapp/Shared/LockButtonIcon.NoInvert" tooltip="Lock Track List"/>
+              <!-- @SOMF_SLOT:music_tracklist_header.en -->
+            </ImageView>
+            <View width="157" height="303" attach="all">
+              <ListView name="tracks" size="1,1,154,301" attach="all fill" options="nodrag nofocus extendlastcolumn" scrolloptions="vertical small" style="skin://hostapp/Shared/MusicTrackListInspector.ListView"/>
+            </View>
+          </Vertical>
+        </using>
+        <ImageView style="skin://hostapp/SpecialZoneGapColor" options="colorize" size="157,0,1,333" attach="right top bottom"/>
+      </Form>
+    </En>
+    <Zh>
+      <Form name="SomfMusicTrackListInspectorPanelZh" sizelimits="158,0,158,-1" attach="top bottom" options="colorize" style="skin://hostapp/StandardBackgroundColorOuterLeft">
+        <using controller="TrackListInspector">
+          <Vertical margin="0" spacing="0" attach="all">
+            <ImageView size="0,0,157,31" style="skin://hostapp/Shared/InspectorSectionHeadline" attach="left right">
+              <Toggle size="0,0,32,30" name="trackListVisible" style="skin://hostapp/Shared/TopButtonSingle" icon="skin://hostapp/Shared/TrackListIconWhite" tooltip="轨道列表"/>
+              <Toggle size="32,0,32,30" name="trackListLocked" style="skin://hostapp/Shared/TopButtonSingle" icon="skin://hostapp/Shared/LockButtonIcon.NoInvert" tooltip="锁定轨道列表"/>
+              <!-- @SOMF_SLOT:music_tracklist_header.zh -->
+            </ImageView>
+            <View width="157" height="303" attach="all">
+              <ListView name="tracks" size="1,1,154,301" attach="all fill" options="nodrag nofocus extendlastcolumn" scrolloptions="vertical small" style="skin://hostapp/Shared/MusicTrackListInspector.ListView"/>
+            </View>
+          </Vertical>
+        </using>
+        <ImageView style="skin://hostapp/SpecialZoneGapColor" options="colorize" size="157,0,1,333" attach="right top bottom"/>
       </Form>
     </Zh>
   </Shell>

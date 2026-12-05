@@ -1,0 +1,15 @@
+<Vertical margin="0" spacing="4" attach="left right">
+  <Horizontal margin="0" spacing="10" attach="left right">
+    <Label title="和声助手默认编配:" width="160"/>
+    <SelectBox name="harmonyVoicingStyle" width="155" tooltip="默认 R&amp;B / Jazz 色彩排列风格"/>
+    <SelectBox name="harmonyTensionMode" width="145" tooltip="默认推荐张力音模式（智能模式自动避让不协和音）"/>
+    <SelectBox name="harmonySlashMode" width="125" tooltip="默认斜杠低音（Slash Chord）方式"/>
+    <Space attach="left right"/>
+  </Horizontal>
+  <Horizontal margin="0" spacing="10" attach="left right">
+    <Label title="和声助手聚簇容差:" width="160"/>
+    <SelectBox name="harmonyClusterTol" width="155" tooltip="识别微扫弦/人性化时间偏移音符为同一和弦的时间窗口"/>
+    <CheckBox name="harmonyLockBass" title="自动声部进行时锁定低音" tooltip="保持各和弦最低低音不动，仅平滑优化上方声部"/>
+    <Space attach="left right"/>
+  </Horizontal>
+</Vertical>

@@ -29,7 +29,9 @@
       "localizedNameZh": "浅色钢琴卷帘：切换深浅主题",
       "functionName": "createToggleLightRollTask",
       "commandKey": "light-piano-roll:toggle",
-      "menuGroup": "Scripts",
+      "menuGroup": "MusicGlobal",
+      "menuPriority": 80,
+      "icon": "SomfIconLightTheme",
       "commandCategory": "Musical Functions"
     }
   ]

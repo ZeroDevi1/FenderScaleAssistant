@@ -58,6 +58,7 @@ def collect_native_sources(root: Path, mod_specs: list[dict]) -> tuple[list[Path
         root / "framework/native/src/hook_registry.cpp",
         root / "framework/native/src/host_bridge.cpp",
         root / "framework/native/src/state_store.cpp",
+        root / "framework/native/src/cmd_icon_bridge.cpp",
         root / "framework/native/src/mod_manager.cpp",
         root / "framework/native/src/dllmain.cpp",
     ]
@@ -141,7 +142,8 @@ def build_classfactory_xml(mod_specs: list[dict]) -> str:
         '    name="Studio One Mod Framework: Toggle All Mods (Unload Hooks)"',
         '    sourceFile="StudioOneModFramework.js"',
         '    functionName="createSomfToggleMasterTask">',
-        '    <Attribute id="menuGroup" value="Scripts"/>',
+        '    <Attribute id="menuGroup" value="MusicGlobal"/>',
+        '    <Attribute id="menuPriority" value="90"/>',
         '    <Attribute id="commandCategory" value="Musical Functions"/>',
         '    <?language zh?>',
         '      <Attribute id="Class:LocalizedName" value="Studio One Mod 框架：一键启用/卸载全部 Mod"/>',
@@ -163,7 +165,8 @@ def build_classfactory_xml(mod_specs: list[dict]) -> str:
             name_en = escape(cmd["name"])
             name_zh = escape(cmd.get("localizedNameZh", cmd["name"]))
             fn_name = escape(cmd["functionName"])
-            menu_group = escape(cmd.get("menuGroup", "Scripts"))
+            menu_group = escape(cmd.get("menuGroup", "MusicProcess"))
+            menu_priority = cmd.get("menuPriority")
             cmd_cat = escape(cmd.get("commandCategory", "Musical Functions"))
             sub_cat = escape(cmd.get("subCategory", "MusicEdit"))
             lines.extend([
@@ -175,6 +178,10 @@ def build_classfactory_xml(mod_specs: list[dict]) -> str:
                 '    sourceFile="StudioOneModFramework.js"',
                 f'    functionName="{fn_name}">',
                 f'    <Attribute id="menuGroup" value="{menu_group}"/>',
+            ])
+            if menu_priority is not None:
+                lines.append(f'    <Attribute id="menuPriority" value="{int(menu_priority)}"/>')
+            lines.extend([
                 f'    <Attribute id="commandCategory" value="{cmd_cat}"/>',
                 '    <?language zh?>',
                 f'      <Attribute id="Class:LocalizedName" value="{name_zh}"/>',

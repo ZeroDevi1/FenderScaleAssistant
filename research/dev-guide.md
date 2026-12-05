@@ -120,3 +120,33 @@
 2. **JS 校验**：运行 `node --check extension/scripts/ScaleAssistant.js`，必要时在 Node `vm` 中抽检和声算法输出与拼写。
 3. **原生编译打包**：运行 `python .\build.py`（发版时加 `--release-zip <ver>`），确认 MSVC x64 零警告零错误。
 4. **交付边界**：不直接操作运行中的 Studio Pro 8 或 `%APPDATA%\Fender\Studio Pro 8\Extensions`；提交前检查 `git status`，确保排除 `dist/` 构建产物与临时文件。
+
+---
+
+## 七、UI 宁缺毋滥、菜单图标与多轨控制器踩坑（v1.1 沉淀）
+
+### 1. 左侧检查器（`182px`）拥挤与“AI 拼接感”反模式
+
+- **现象**：早期将和声编配与多轨增强的大量按钮、下拉框与只读状态提示文本直接堆进 `music_editor_inspector.bottom`，不仅挤出滚动条遮挡原生 `长度 / 音阶`，无边框 `ButtonBoxNorm` 文本网格与被截断的状态文字也显得极不原生。
+- **规范**：
+  - **UI 宁缺毋滥**：左侧检查器只放静默属性开关/下拉，严禁堆砌动作按钮墙或“选中音符后点击…”类状态提示条。
+  - **按交互频次归位**：瞬时编辑命令归入 **操作（Musical Functions）菜单 + 键盘快捷键**；默认风格与外观配置收纳到 **选项 → 高级 → 编辑（`editing_options`）**；高频切换开关只以宿主同规格纯图标钮就近嵌入对应原生顶栏（如 `Engine/MusicTrackListInspectorPanel` 顶栏 `x=64 / x=96` 的 `32×30` `Shared/TopButtonSingle`）。
+
+### 2. 音乐函数菜单分组与 `ClassIcon` 图标加载机制
+
+- **菜单分组（已反汇编 `0x105E333..0x105E4CE` 核实）**：
+  - 宿主 `MusicEdit` 内置 8 个原生分组：`MusicGlobal`（全局）、`MusicPitch`（音高）、`MusicVelocity`（力度）、`MusicQuantize`（量化）、`MusicTime`（时间）、`MusicMute`（静音）、`MusicProcess`（处理）、`MusicChords`（和弦）。
+  - 使用未注册分组（如 `Scripts`）会被平铺堆在右栏底部；和弦类命令应使用 `MusicChords` 并配置 `menuPriority`。
+- **图标为何不显示及根治方案（已反汇编 `0x1307CC0` 核实）**：
+  - 宿主通过 `GetClassIcon (0x1307CC0)` 构造 `ClassIcon:<category>:<subCategory>:<name>`（**会将命令名中的 `/` 替换为 `-`**），但只查询 `hostapp` 主主题与默认主题；且 CCL `<Overlay>` 仅拦截 `Form`，不拦截 `Theme::getImage`。
+  - **解决**：框架层通过 `framework/native/src/cmd_icon_bridge.cpp` Hook `GetClassIcon`，仅在宿主返回 `nullptr` 时回退调用 `ThemeManager::getTheme("studioonemodframework.core.retained")->getImage(...)` 读取 `SkinComposer` 生成的 `<ShapeImage>`。
+- **CCL `<Shape>` 语法坑**：`<Line>` 属性为 `start="..." end="..."`（非 `from`/`to`），`<Triangle>` 为 `point1/point2/point3`（非 `p1/p2/p3`），所有坐标与 `Pen.width` 一律用整数。
+
+### 3. `MultiTrackFocusSelector` 与背景音符渲染实测结论
+
+- **切忌凭邻近字符串猜 JS 属性（已反汇编 `0xA7D800..0xA7EF20` 核实）**：
+  - `MusicEditorModel.multiTrackEditor`（`MultiTrackFocusSelector`）在 JS 侧暴露的 8 个真实方法为：`showTrack(track, bool)`、`editTrack(track, bool)`、`showTracks`、`editTracks`、`isVisibleTrack(track)`、`isEditTrack(track)`、`setFocusTrack(track)`、`getFocusTrack()`。
+  - 邻近字符串 `editList` / `backgroundList` / `multiEdit` 仅用于工程 XML 状态序列化（`0xA7D854` / `0xA7DA78`），**并非 JS 属性**；复数 `editTracks` 不接受普通 JS 数组。
+  - **正确用法**：通过 `TrackList.numTracks` + `TrackList.getTrack(i)` 枚举轨道，结合 `isVisibleTrack` / `isEditTrack` 判定当前态，用单数 `editTrack(track, bool)` 与 `showTrack(track, true)` 精准切换“仅编辑当前轨（其余仅作背景防误点）”与“允许编辑多轨”。
+- **背景音符渲染标志位（已反汇编 `0x10F1010` 核实）**：
+  - `MusicEventTheme::computeNoteColors` 第 5 参数 `flags & 0x0C`（`+0x9F7` 探针 `41 F6 C7 0C`）标识多轨非当前活动轨的背景音符（宿主原生按 `0.6f` 填充 / `0.4f` 边框淡化），可经 `HookPolicy::Chainable` 无冲突调节透明度、降饱和/鬼影淡灰与隐藏背景力度条。

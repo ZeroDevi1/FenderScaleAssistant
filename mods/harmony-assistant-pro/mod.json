@@ -1,0 +1,181 @@
+{
+  "id": "harmony-assistant-pro",
+  "name": "Harmony Assistant Pro",
+  "localizedNameZh": "和声编配助手 Pro",
+  "version": "1.0.0",
+  "priority": 55,
+  "enabled": true,
+  "description": "Cubase-style Piano Roll chord editing shortcuts and native Inspector toolbar: instant inversions, Drop 2/3/2&4, Close/Open voicings, R&B/Jazz Neo-Soul & Rootless voicings, Auto Voice Leading, avoid-safe tension recommendations, and Slash Chord bass.",
+  "native": {
+    "sources": []
+  },
+  "js": {
+    "scripts": ["js/harmony_assistant_pro_mod.js"]
+  },
+  "skin": {
+    "slots": [
+      {
+        "slot": "editing_options",
+        "priority": 55,
+        "en": "skin/editing_options.en.xml",
+        "zh": "skin/editing_options.zh.xml"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1001}",
+      "name": "Harmony Pro: Invert Chord Up",
+      "localizedNameZh": "和声助手 Pro：和弦向上转位",
+      "functionName": "createHarmonyInvertUpTask",
+      "commandKey": "harmony-pro:invert-up",
+      "menuGroup": "MusicChords",
+      "menuPriority": 1,
+      "icon": "SomfIconInvertUp",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1002}",
+      "name": "Harmony Pro: Invert Chord Down",
+      "localizedNameZh": "和声助手 Pro：和弦向下转位",
+      "functionName": "createHarmonyInvertDownTask",
+      "commandKey": "harmony-pro:invert-down",
+      "menuGroup": "MusicChords",
+      "menuPriority": 2,
+      "icon": "SomfIconInvertDown",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1003}",
+      "name": "Harmony Pro: Reset to Root Position",
+      "localizedNameZh": "和声助手 Pro：还原密集原位",
+      "functionName": "createHarmonyRootPosTask",
+      "commandKey": "harmony-pro:root-position",
+      "menuGroup": "MusicChords",
+      "menuPriority": 3,
+      "icon": "SomfIconRootPos",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1004}",
+      "name": "Harmony Pro: Drop 2 Voicing",
+      "localizedNameZh": "和声助手 Pro：Drop 2 排列",
+      "functionName": "createHarmonyDrop2Task",
+      "commandKey": "harmony-pro:drop-2",
+      "menuGroup": "MusicChords",
+      "menuPriority": 4,
+      "icon": "SomfIconDrop2",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1005}",
+      "name": "Harmony Pro: Drop 3 Voicing",
+      "localizedNameZh": "和声助手 Pro：Drop 3 排列",
+      "functionName": "createHarmonyDrop3Task",
+      "commandKey": "harmony-pro:drop-3",
+      "menuGroup": "MusicChords",
+      "menuPriority": 5,
+      "icon": "SomfIconDrop3",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1006}",
+      "name": "Harmony Pro: Drop 2 & 4 Voicing",
+      "localizedNameZh": "和声助手 Pro：Drop 2 & 4 排列",
+      "functionName": "createHarmonyDrop24Task",
+      "commandKey": "harmony-pro:drop-2-4",
+      "menuGroup": "MusicChords",
+      "menuPriority": 6,
+      "icon": "SomfIconDrop24",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1008}",
+      "name": "Harmony Pro: Close Voicing (Keep Top)",
+      "localizedNameZh": "和声助手 Pro：密集排列（保留最高音）",
+      "functionName": "createHarmonyCloseVoicingTask",
+      "commandKey": "harmony-pro:close-voicing",
+      "menuGroup": "MusicChords",
+      "menuPriority": 7,
+      "icon": "SomfIconCloseVoice",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1007}",
+      "name": "Harmony Pro: Open / Spread Voicing",
+      "localizedNameZh": "和声助手 Pro：开放声部排列",
+      "functionName": "createHarmonyOpenVoicingTask",
+      "commandKey": "harmony-pro:open-voicing",
+      "menuGroup": "MusicChords",
+      "menuPriority": 8,
+      "icon": "SomfIconOpenVoice",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1009}",
+      "name": "Harmony Pro: Auto Voice Leading",
+      "localizedNameZh": "和声助手 Pro：自动声部进行",
+      "functionName": "createHarmonyVoiceLeadingTask",
+      "commandKey": "harmony-pro:voice-leading",
+      "menuGroup": "MusicChords",
+      "menuPriority": 9,
+      "icon": "SomfIconVoiceLead",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1010}",
+      "name": "Harmony Pro: Apply R&B / Jazz Voicing",
+      "localizedNameZh": "和声助手 Pro：应用 R&B / Jazz 排列",
+      "functionName": "createHarmonyRbJazzVoicingTask",
+      "commandKey": "harmony-pro:rb-jazz-voicing",
+      "menuGroup": "MusicChords",
+      "menuPriority": 10,
+      "icon": "SomfIconRbJazz",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1011}",
+      "name": "Harmony Pro: Add Recommended Tension",
+      "localizedNameZh": "和声助手 Pro：叠加推荐张力音",
+      "functionName": "createHarmonyAddTensionTask",
+      "commandKey": "harmony-pro:add-tension",
+      "menuGroup": "MusicChords",
+      "menuPriority": 11,
+      "icon": "SomfIconTension",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1012}",
+      "name": "Harmony Pro: Apply Slash Bass",
+      "localizedNameZh": "和声助手 Pro：应用斜杠低音 (Slash)",
+      "functionName": "createHarmonyApplySlashBassTask",
+      "commandKey": "harmony-pro:apply-slash-bass",
+      "menuGroup": "MusicChords",
+      "menuPriority": 12,
+      "icon": "SomfIconSlashBass",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1013}",
+      "name": "Harmony Pro: Double Bass Octave (-12)",
+      "localizedNameZh": "和声助手 Pro：低音八度加倍 (-12)",
+      "functionName": "createHarmonyDoubleBassTask",
+      "commandKey": "harmony-pro:double-bass",
+      "menuGroup": "MusicChords",
+      "menuPriority": 13,
+      "icon": "SomfIconDoubleBass",
+      "commandCategory": "Musical Functions"
+    },
+    {
+      "classID": "{C7E4A910-8B2D-4F63-9C15-4E8A7D3B1014}",
+      "name": "Harmony Pro: Revoice From Chord Selector",
+      "localizedNameZh": "和声助手 Pro：按和弦选择器重配",
+      "functionName": "createHarmonyFromSelectorTask",
+      "commandKey": "harmony-pro:apply-chord-selector",
+      "menuGroup": "MusicChords",
+      "menuPriority": 14,
+      "icon": "SomfIconChordSync",
+      "commandCategory": "Musical Functions"
+    }
+  ]
+}

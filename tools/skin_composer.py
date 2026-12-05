@@ -23,6 +23,7 @@ SLOT_TO_SHELL = {
     "music_scale_panel": "music_scale_panel",
     "music_editor_inspector.scale": "music_editor_inspector",
     "music_editor_inspector.bottom": "music_editor_inspector",
+    "music_tracklist_header": "music_tracklist_header",
     "color_scheme_score": "color_scheme_score",
     "editing_options": "editing_options",
 }
@@ -122,7 +123,17 @@ def compose_skin(shells_path: Path, mod_specs: list[dict]) -> str:
     style_owners: dict[str, str] = {}
     form_owners: dict[str, str] = {}
 
-    # 1. 加载框架公共基础 Forms
+    # 1. 加载框架公共基础 Resources / Shapes / Forms
+    common_resources = shells_root.find("CommonResources")
+    if common_resources is not None:
+        _check_symbol_uniqueness("Resource", list(common_resources), resource_owners, "framework.core")
+        resources_blocks.extend(_inner_xml_list(common_resources))
+
+    common_shapes = shells_root.find("CommonShapes")
+    if common_shapes is not None:
+        _check_symbol_uniqueness("Shape", list(common_shapes), shape_owners, "framework.core")
+        shapes_blocks.extend(_inner_xml_list(common_shapes))
+
     common_forms = shells_root.find("CommonForms")
     if common_forms is not None:
         _check_symbol_uniqueness("Form", list(common_forms), form_owners, "framework.core")
@@ -292,6 +303,35 @@ def compose_skin(shells_path: Path, mod_specs: list[dict]) -> str:
             )
         overlays_lines.append(f'    <Overlay target="skin://hostapp/{target}" source="{decl.source}"/>')
         overlays_lines.append(f'    <Overlay target="skin://studioapp/{target}" source="{decl.source}"/>')
+
+    # 4b. 自动为框架与各 Mod 的 EditTask 命令生成 ClassIcon 资源与 Overlay
+    # 注：Studio Pro 宿主在查找 ClassIcon:EditTask:<subCat>:<name> 前会将命令名中的 '/' 替换为 '-'
+    icon_entries: list[tuple[str, str, str]] = [
+        ("MusicEdit", "Studio One Mod Framework: Toggle All Mods (Unload Hooks)", "SomfIconFrameworkMaster"),
+    ]
+    for spec in mod_specs:
+        for cmd in spec.get("commands", []):
+            icon_shape = cmd.get("icon")
+            if not icon_shape:
+                continue
+            sub_cat = cmd.get("subCategory", "MusicEdit")
+            icon_entries.append((sub_cat, cmd["name"], icon_shape))
+
+    for sub_cat, raw_name, icon_shape in icon_entries:
+        if icon_shape not in shape_owners:
+            raise SkinConflictError(
+                f"命令 '{raw_name}' 引用了不存在的图标 Shape: '{icon_shape}'"
+            )
+        sanitized = raw_name.replace("/", "-")
+        icon_key = f"ClassIcon:EditTask:{sub_cat}:{sanitized}"
+        if icon_key in resource_owners:
+            continue
+        resource_owners[icon_key] = "framework.cmdicon"
+        ek = escape(icon_key)
+        es = escape(icon_shape)
+        resources_blocks.append(f'<ShapeImage name="{ek}" url="{es}"/>')
+        overlays_lines.append(f'    <Overlay target="skin://hostapp/{ek}" source="{ek}"/>')
+        overlays_lines.append(f'    <Overlay target="skin://studioapp/{ek}" source="{ek}"/>')
 
     # 5. 拼装最终 skin.xml
     parts: list[str] = [
